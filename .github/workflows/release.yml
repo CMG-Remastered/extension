@@ -15,9 +15,9 @@ jobs:
       attestations: write
     env:
       # Review these together against the tested ZIP before dispatching.
-      VERSION: 0.43.8
-      RELEASE_COMMIT: 83d66fbebbd0510ba80e915301bd52d882915edb
-      ZIP_SHA256: 65e8cfcd2d12afffeed900be34b305e5fbcaec161dad3cdcc41c72c7e98fcd69
+      VERSION: 0.43.9
+      RELEASE_COMMIT: a209f8a507f929737ff7779c37663ff68472ff16
+      ZIP_SHA256: 79707212bd8f62653d5f2a44654cdfbc77fccf01422cebe10ca09e1e7a42895d
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
