@@ -1,0 +1,266 @@
+html[data-tv-view=native] [data-tv-surface=arenaSection] {
+  --panel:var(--tv-panel);
+  --border-control:var(--tv-line);
+  --muted:var(--tv-muted);
+  --arena-width:min(1408px,94%,100% - 40px);
+  min-height:calc(100dvh - 190px);
+  & > .game-nav {
+    width:var(--arena-width);margin:auto;display:flex;flex-wrap:wrap;justify-content:flex-start;
+    min-height:0;gap:0 clamp(16px,3vw,48px);border-bottom:var(--tv-border);
+    background:none;
+  }
+  & .game-nav .game-nav__item {
+    display:flex;align-items:center;padding:0;min-height:48px;justify-content:center;
+    font:600 15px/1.3 var(--tv-font);text-transform:none;color:var(--muted);
+    transition:color .15s;
+    &::after {bottom:0;height:2px;width:100%;left:0;transform:none;background:none}
+    &:is(:hover,:focus-visible,.active) {color:var(--tv-accent)}
+    &.active::after {background:currentColor}
+  }
+  & :focus-visible {outline:2px solid var(--tv-focus);outline-offset:-2px}
+  & > main.skill-play-ad-content {
+    display:flow-root;width:var(--arena-width);margin:32px auto 64px;padding:0;
+  }
+  /* Each 300px rail has 16px of clearance on either side. */
+  @container skill-play-ads (min-width:1932px) {
+    & > main.skill-play-ad-content,& > .game-nav {max-width:calc(100% - 664px)}
+  }
+  & main > .tall-header {
+    display:flex;flex-direction:column-reverse;align-items:flex-start;
+    gap:6px;height:auto;min-height:0;margin:0 0 24px;padding:0;text-align:left;border:0;
+    & h1 {
+      margin:0;font:700 clamp(40px,4vw,60px)/1 var(--tv-heading);text-transform:uppercase;
+      color:var(--tv-ink);letter-spacing:-.015em;
+      &::after {content:".";color:var(--tv-accent)}
+    }
+    & :is(h4,p) {
+      margin:0;font:600 12px/1.5 var(--tv-font);letter-spacing:.1em;
+      text-transform:uppercase;color:var(--muted);
+    }
+  }
+  & :is(.skill-play-rules-section-header h2,.my-rank-title,.arena-ranks-division) {
+    font:600 24px/1.15 var(--tv-heading);text-transform:uppercase;
+  }
+  & .leaderboards-table-block {background:var(--panel);border:var(--tv-border);padding:0;box-sizing:border-box}
+  & :is(.skill-play-matches-table-scroll,.skill-play-ranking-table-scroll) {overflow-x:auto}
+  & .skill-play-matches-empty {margin:0;padding:48px 20px;text-align:center;color:var(--muted);font:500 16px/1.5 var(--tv-font)}
+  & .tv-map-records {
+    font:500 15px/1.4 var(--tv-font);color:var(--tv-ink);margin:0 0 22px;border-block:var(--tv-border);
+    & summary {
+      display:flex;align-items:center;gap:10px;list-style:none;font:600 17px/1.3 var(--tv-font);
+      cursor:pointer;min-height:56px;padding:6px 10px 6px 6px;box-sizing:border-box;
+      & svg {width:21px;height:21px;fill:none;stroke:var(--tv-accent);stroke-width:1.7;stroke-linejoin:round}
+      & small {flex:1;color:var(--muted);font:500 14px/1.4 var(--tv-font);margin-left:6px}
+      &::after {content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;rotate:45deg;margin-bottom:4px}
+      &:hover {color:var(--tv-accent)}
+    }
+    &[open] summary::after {rotate:225deg;margin-bottom:-4px}
+    & > div {
+      display:grid;grid-template-columns:clamp(144px,18%,235px) minmax(0,1fr);align-items:center;
+      gap:16px;padding:10px 6px;border-top:var(--tv-border);
+      & b {font-weight:600;overflow-wrap:anywhere}
+      & .tv-arena-form {
+        display:grid;grid-template-columns:minmax(0,1fr) 78px clamp(180px,22vw,330px);
+        & > div {grid-area:1/1}
+        & > :is(strong,span) {white-space:nowrap;text-align:right}
+        @media(min-width:661px) {
+          & > span {
+            display:grid;align-items:center;grid-template-columns:1fr 72px;margin:0 0 0 12px;
+            &::before {
+              content:"";height:5px;border-radius:2px;
+              background:linear-gradient(90deg,var(--tv-accent) var(--tv-win-rate),var(--tv-control-line) var(--tv-win-rate));
+            }
+          }
+        }
+      }
+    }
+    @media(max-width:660px) {
+      & summary {display:grid;grid-template-columns:auto 1fr auto;gap:1px 10px;padding-block:12px}
+      & summary svg {grid-area:1/1/3/2}
+      & summary small {grid-area:2/2;margin:0}
+      & summary::after {grid-area:1/3/3/4}
+      & > div {grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+      & > div .tv-arena-form {display:contents}
+      & > div .tv-arena-form strong {text-align:right;grid-area:1/2;margin:0}
+      & > div .tv-arena-form span {text-align:right;grid-area:1/3;margin:0}
+      & > div .tv-arena-form > div {grid-area:2/1/3/-1}
+    }
+  }
+  & .leaderboards-table-block table,
+  & .arena-ranks-table {width:100%;font:500 15px/1.4 var(--tv-font);font-variant-numeric:tabular-nums}
+  & table thead th {
+    background:var(--tv-soft);padding-block:14px;color:var(--tv-muted);
+    font:600 12px/1.3 var(--tv-font);text-transform:uppercase;letter-spacing:.06em;
+  }
+  & .arena-ranks-table td {padding-block:12px}
+  & .arena-ranks-accordion summary {padding:16px}
+  & .arena-ranks-current:not(:focus-visible) {outline:0;background:var(--tv-selected)}
+  & .arena-ranks-current > td {background:var(--tv-selected)}
+  & .skill-play-matches-pagination {
+    & a:is(:focus,:hover) {background:var(--tv-soft);border-color:transparent}
+    & .current {border-color:transparent;background:var(--tv-selected);color:var(--tv-accent)}
+  }
+  & .leaderboards-filter {max-width:100%;margin:0;padding:0}
+  & :is(.leaderboards-filter select,.rules-search-form) {
+    background-color:var(--tv-panel);color:var(--tv-ink);border:1px solid light-dark(#a8b5ad,#ffffff30);
+    border-radius:6px;min-height:46px;margin:0;font:500 15px/1.5 var(--tv-font);
+  }
+  & .skill-play-ranking-message {color:var(--muted);margin:12px 0 24px;padding:0}
+  & .skill-play-ranking-table :is(td,a) {font-family:var(--tv-font)}
+  & .skill-play-ranking-player {min-width:0;overflow:hidden;text-overflow:ellipsis}
+  & .leaderboards-view-more {
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;
+    color:var(--tv-accent);font:500 15px/1.5 var(--tv-font);text-transform:none;
+    &:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+    & i[mi-name=arrow_downward] {
+      display:block;width:16px;height:16px;font-size:0;background:currentColor;
+      clip-path:polygon(45% 8%,55% 8%,55% 74%,84% 45%,91% 52%,50% 93%,9% 52%,16% 45%,45% 74%);
+      &::before,&::after {content:none}
+    }
+  }
+  & .rules-search-form {
+    padding:0 14px;box-sizing:border-box;
+    &:has(input:focus) {outline:2px solid transparent;border-color:transparent;box-shadow:var(--tv-field-ring)}
+    & input:focus {outline:none!important;box-shadow:none!important}
+    & input.mdl-textfield__input {font:inherit;color:var(--tv-ink);background:none!important;border:0!important;min-width:0}
+    & .skill-play-rules-search-button .material-icons {color:var(--muted)}
+    & .search-menu {left:0;right:0;background:var(--tv-soft)}
+  }
+  & .skill-play-rules-section {padding:0;margin:28px 0;background:none;border:0}
+  & .skill-play-rules-section-header {padding:0 0 16px;border-bottom:var(--tv-border)}
+  & .skill-play-rule {
+    scroll-margin-top:200px;
+    & summary {color:var(--tv-ink);gap:12px;padding:15px 0;font:500 16px/1.5 var(--tv-font)}
+    &[open] summary,& summary:hover {color:var(--tv-accent)}
+    & .skill-play-rule-content {
+      width:auto;margin:0;padding:0 16px 20px 36px;color:var(--tv-muted);background:none;
+      font:400 15px/1.65 var(--tv-font);
+    }
+    & img {max-width:100%;height:auto}
+  }
+  @media (max-width:767px) {
+    min-height:calc(100dvh - 160px);
+    & > .game-nav {display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+    & .game-nav .game-nav__item {font-size:clamp(12px,3.5vw,15px);min-height:44px}
+    & > main.skill-play-ad-content {margin-top:24px}
+    & .skill-play-ranking-table {border:0;background:transparent}
+    & :is(.skill-play-my-rank,.skill-play-ranking-table) tbody tr {
+      padding-inline:14px;grid-template-columns:1fr 1fr minmax(70px,auto);
+    }
+    & :is(.skill-play-my-rank,.skill-play-ranking-table) table.mdl-data-table td.skill-play-ranking-player {margin-left:0}
+    & .skill-play-rule .skill-play-rule-content {padding-inline:0}
+  }
+}
+
+html[data-tv-view=native] [data-tv-surface=arenaSection] .skill-play-rules-search-button i {
+  display:block;font-size:0;width:19px;height:19px;
+  background:var(--tv-muted);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9c9c9' stroke-width='1.7'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E") center/contain no-repeat
+}
+html[data-tv-view=native] [data-tv-surface=arenaSection] .skill-play-rules-search-button i::before {content:none}
+
+/* Season standings. The personal and public tables use the same column
+   boundaries, even when a different season has no personal record yet. */
+@media (min-width:900px) {
+  html[data-tv-view=native] [data-tv-surface=arenaSection] > main.skill-play-ranking-content {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+    & > :not(.skill-play-ad-slot) {grid-column:1/-1;min-width:0}
+    & > .tall-header {
+      grid-area:1/1/2/2;margin:0;padding-bottom:24px;
+      & h1 {font-size:clamp(38px,3.2vw,50px)}
+      & h4 {font:520 14px/1.35 var(--tv-font);letter-spacing:0;text-transform:none}
+    }
+    & > .leaderboards-filter {
+      grid-area:1/2/2/3;margin:0 0 24px;padding:0;width:206px;
+      & select {width:100%;min-height:42px;padding-left:14px;font-weight:590}
+    }
+    & .my-rank-title {
+      margin:0 0 12px;color:var(--tv-ink);font:630 21px/1.3 var(--tv-font);
+      text-transform:none;letter-spacing:-.03em;
+    }
+    & .skill-play-my-rank {
+      padding:0;margin:0 0 36px;width:100%;border:none;border-radius:10px;
+      background:color-mix(in srgb,var(--tv-selected) 65%,var(--tv-panel));
+    }
+    & .skill-play-ranking-table {border:0;background:none;padding:0;box-shadow:none;border-radius:0}
+    & :is(.skill-play-my-rank,.skill-play-ranking-table) table {
+      width:100%;min-width:0;border-collapse:collapse;border:none;color:var(--tv-ink);background:none;
+      font:550 16px/1.3 var(--tv-font);font-variant-numeric:tabular-nums;
+      &:has(tr > :nth-child(7):last-child) {
+        table-layout:fixed;
+        & tr > :is(th,td):nth-child(1) {width:12%}
+        & tr > :is(th,td):nth-child(2) {width:26%}
+        & tr > :is(th,td):nth-child(3) {width:19%}
+        & tr > :is(th,td):nth-child(4) {width:13%}
+        & tr > :is(th,td):nth-child(n+5) {width:10%}
+      }
+      & tr > :is(td,th) {
+        box-sizing:border-box;padding:12px 6px;text-align:center;vertical-align:middle;
+        border:0;border-bottom:var(--tv-border);height:auto;
+        &:nth-child(2) {text-align:left}
+      }
+      & tr > th {
+        font:550 14px/1.4 var(--tv-font);letter-spacing:0;color:var(--tv-muted);
+        text-transform:none;background:none;
+      }
+      & td.skill-play-ranking-player {
+        & img,& .skill-play-ranking-avatar {
+          width:38px;height:38px;object-fit:cover;border-radius:50%;background:var(--tv-soft);
+          margin-right:10px;vertical-align:middle;box-shadow:none;
+        }
+        & [data-arena-win-streak] {outline:2px solid var(--streak,var(--tv-line));outline-offset:2px}
+        & [data-arena-win-streak=yellow] {--streak:#c29729}
+        & [data-arena-win-streak=purple] {--streak:#ad66de}
+        & [data-arena-win-streak=green] {--streak:#48aa73}
+        & [data-arena-win-streak=blue] {--streak:#359bce}
+        & [data-arena-win-streak=red] {--streak:#e05466}
+        & :is(a,.skill-play-ranking-name) {
+          color:var(--tv-ink);font:610 16px/1.25 var(--tv-font);letter-spacing:-.02em;
+          white-space:normal;overflow-wrap:anywhere;text-wrap:balance;vertical-align:middle;
+          display:inline-block;max-width:calc(100% - 64px);
+        }
+        & a:is(:hover,:focus-visible) {color:var(--tv-accent);text-decoration:underline}
+      }
+      & .skill-play-skill-level {
+        & :is(.arena-rank-badge__icon,.skill-play-top-100-badge) {width:32px;height:32px;object-fit:contain}
+        & .arena-rank-badge[data-tv-tier] {
+          display:inline-flex;align-items:center;gap:7px;vertical-align:middle;
+          &::after {content:attr(data-tv-tier);font:565 14px/1.2 var(--tv-font);white-space:normal}
+        }
+      }
+      & .skill-play-ranking-position {font:600 24px/1 var(--tv-heading);color:var(--tv-muted)}
+      & tr.skill-play-ranking-place--1 .skill-play-ranking-position {color:light-dark(#825d06,#ffda7d)}
+      & tr.skill-play-ranking-place--2 .skill-play-ranking-position {color:light-dark(#435568,#c4d0dc)}
+      & tr.skill-play-ranking-place--3 .skill-play-ranking-position {color:light-dark(#924918,#eda971)}
+      & .skill-play-ranking-stat--rating {font-weight:705}
+      & tbody tr:hover {background:var(--tv-soft)}
+      & tbody tr.skill-play-ranking-self {background:var(--tv-selected)}
+    }
+    & .skill-play-my-rank table {
+      & tbody tr,& tbody tr:hover {background:none}
+      & tr > td {padding-block:20px;border:none}
+      & td.skill-play-ranking-player :is(img,.skill-play-ranking-avatar) {width:46px;height:46px}
+      & td.skill-play-ranking-player :is(a,.skill-play-ranking-name) {font-size:clamp(16px,1.4vw,20px)}
+      & .rank-type {
+        color:var(--tv-muted);font:520 13px/1.3 var(--tv-font);text-transform:none;margin-top:4px;
+      }
+      & .rank-value {
+        display:flex;justify-content:center;align-items:center;min-height:36px;
+        color:var(--tv-ink);font:650 clamp(20px,1.7vw,26px)/1.1 var(--tv-font);letter-spacing:-.03em;
+      }
+      & td:first-child .rank-value {color:var(--tv-accent);font:600 clamp(26px,2.35vw,36px)/1 var(--tv-heading)}
+      & .skill-play-skill-level :is(.arena-rank-badge__icon,.skill-play-top-100-badge) {width:36px;height:36px}
+    }
+  }
+}
+
+html[data-tv-theme=light][data-tv-view=native] [data-tv-surface=arenaSection] {
+  --text:var(--tv-ink);--lime:var(--tv-accent);--border:var(--tv-line);
+  & :is(h2,h3,h4,.my-rank-title,.arena-ranks-division,.skill-play-ranking-player a,.arena-ranks-accordion summary) {color:var(--tv-ink)}
+  & .leaderboards-table-block table {background:var(--tv-panel);color:var(--tv-ink)}
+  & .leaderboards-table-block table tbody tr:hover {background:var(--tv-soft)}
+  & .leaderboards-table-block table tbody tr.skill-play-ranking-self {background:var(--tv-selected)}
+  & .leaderboards-table-block table td {color:var(--tv-ink);border-color:var(--tv-line)}
+  & .skill-play-ranking-avatar {background:var(--tv-soft)}
+  & .skill-play-ranking-load-error {color:#a92139}
+  & .skill-play-matches-table a:is(:focus,:hover),& .skill-play-ranking-player a:hover {color:var(--tv-accent);text-decoration:underline}
+}

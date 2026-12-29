@@ -1,0 +1,83 @@
+@font-face{font-family:"TV Instrument";src:url("instrument-sans-variable.woff2") format("woff2");font-weight:400 700;font-stretch:75% 100%}
+@font-face{font-family:"TV Barlow";src:url("barlow-condensed-semibold.woff2") format("woff2");font-weight:600}
+body:has(> dialog[data-team-view-home]) dialog.skill-play-dialog[aria-labelledby=skill-play-ready-title] {
+  --tv-font:"TV Instrument",system-ui,sans-serif;
+  --tv-heading:"TV Barlow","Arial Narrow",sans-serif;
+  --tv-mw4-art:url("mw4-banner.webp");
+  --tv-cmg-mark:url("cmg-logo.png");
+}
+dialog[data-tv-behind]{z-index:2147483646!important}
+dialog[data-team-view-home][data-tv-inline]{z-index:2147483646!important}
+/* The host keeps its responsive display rules, real dimensions, iframe,
+   focus and close controls. Only its position follows the dashboard. */
+[data-tv-home-slot] {
+  position:fixed!important;inset:var(--tv-slot-y,0) 0 auto!important;z-index:2147483645!important;
+  margin:0 auto!important;text-align:center;background-color:#1a1a1a;
+}
+html[data-tv-theme=light] [data-tv-home-slot]{background-color:#f5f6f2}
+[data-tv-home-slot]:empty {padding-block:0!important}
+[data-tv-review]:popover-open::backdrop{background:#0009;backdrop-filter:blur(5px);pointer-events:auto}
+[data-tv-review]:popover-open{
+  --pad:32px;--side:300px;--indent:29px;
+  position:fixed!important;inset:0!important;margin:auto!important;transform:none!important;
+  box-sizing:border-box!important;width:min(1040px,95vw)!important;min-width:0!important;
+  height:fit-content!important;max-height:92dvh!important;overflow:auto!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) calc(var(--side) + var(--pad))!important;
+  grid-template-areas:"heading heading" "hero hero" "rules team" "rules accept" "info back"!important;
+  align-items:stretch!important;gap:0!important;padding:0 0 24px!important;
+  background:light-dark(#fff,#272827)!important;border:1px solid var(--tv-line)!important;border-radius:16px!important;
+  box-shadow:0 24px 90px #0008!important;color:var(--tv-ink)!important;text-align:left!important;
+  font:400 15px/1.5 "TV Instrument",sans-serif!important;white-space:normal!important;
+  &::before,&::after{content:none!important}
+  & [data-tv-brief],& [data-tv-slot=wrapper]{display:contents!important}
+  & [data-tv-slot=art],& [data-tv-slot=info][data-tv-summarized]{display:none!important}
+  & [data-tv-slot=accept] .wager-hide-tablet {display:inline!important}
+  & .wager-actions[data-tv-slot=wrapper] {display:contents!important}
+  & [data-tv-slot=info] .wager-tooltip {max-width:90vw;white-space:normal}
+  /* Keep the original fields readable by the live offer observer. */
+  & [data-tv-slot]:is([data-tv-slot=entry],[data-tv-slot=size],[data-tv-slot=mode],[data-tv-slot=skill],[data-tv-slot=start],[data-tv-slot=support]){
+    position:absolute!important;inset:0 auto auto 0!important;clip-path:inset(50%)!important;
+    width:1px!important;height:1px!important;overflow:hidden!important;pointer-events:none!important;
+  }
+  & :is([data-tv-slot=accept],[data-tv-slot=info],[data-tv-back],[data-tv-close]){
+    box-sizing:border-box!important;position:static!important;float:none!important;
+    display:flex!important;align-items:center!important;justify-content:flex-start!important;
+    width:auto!important;max-width:none!important;height:auto!important;min-width:0!important;
+    margin:0!important;padding:0!important;border:0!important;background:none!important;
+    color:var(--tv-muted)!important;font:500 14px/1.5 "TV Instrument",sans-serif!important;
+    white-space:normal!important;text-transform:none!important;cursor:pointer;
+  }
+  & [data-tv-slot=accept]{
+    grid-area:accept;align-self:end!important;min-height:48px!important;
+    margin:24px var(--pad) 0 var(--indent)!important;padding:12px 16px!important;border-radius:6px!important;
+    font-weight:600!important;justify-content:space-between!important;background:var(--tv-accent)!important;color:var(--tv-on-accent)!important;
+    &::after{content:"→";font-size:20px;line-height:1}
+    &:is(:disabled,[aria-disabled=true]){opacity:.5!important;cursor:default}
+  }
+  & [data-tv-slot=info]{grid-area:info;margin:8px var(--pad) 0!important;gap:10px;min-height:44px!important;justify-self:start}
+  & .wager-info[data-tv-slot=info] > i.material-icons-outlined{
+    font-size:0!important;display:flex;align-items:center;gap:10px;min-height:44px;
+  }
+  & .wager-info[data-tv-slot=info] > i.material-icons-outlined::before{
+    content:"i";border:1px solid currentColor;border-radius:50%;text-align:center;
+    font:600 12px/16px "TV Instrument",sans-serif;width:16px;height:16px;
+  }
+  & .wager-info[data-tv-slot=info] > i.material-icons-outlined::after{
+    content:"Match info";font:500 14px/1.5 "TV Instrument",sans-serif;
+  }
+  & [data-tv-back]{grid-area:back;margin:8px var(--pad) 0 var(--indent)!important;min-height:44px!important;font-size:13px!important}
+  & [data-tv-close]{grid-area:heading;z-index:1;justify-self:end;align-self:center!important;justify-content:center!important;
+    margin-right:14px!important;width:44px!important;height:44px!important;font:400 25px/1 sans-serif!important}
+  & :is([data-tv-back],[data-tv-close],[data-tv-slot=info]):hover{color:var(--tv-ink)!important}
+  & :focus-visible{outline:2px solid var(--tv-focus)!important;outline-offset:-3px;border-radius:8px!important}
+}
+@media(max-width:900px){[data-tv-review]:popover-open{--pad:24px;--side:260px;--indent:25px}}
+@media(max-width:700px){
+  [data-tv-review]:popover-open{
+    --pad:20px;--indent:20px;grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"heading" "hero" "rules" "info" "team" "accept" "back"!important;
+    padding-bottom:10px!important;
+    & [data-tv-slot=accept]{margin-top:14px!important}
+    & [data-tv-back],& [data-tv-slot=info]{margin-top:0!important}
+  }
+}

@@ -1,0 +1,193 @@
+function showBoard() {
+  const xp=available.has('ladder')
+  const main=$('#workspace')
+  main.innerHTML=`<section class="tv-matches">
+    <div class="browse-toolbar">
+      <div class="filter-tabs" role="group" aria-label="Team size"></div>
+      <label class="tv-find">${icon('search')}<input type="search" aria-label="Search matches" placeholder="Mode, region or entry" maxlength="80"></label>
+    </div>
+    <div class="tv-no-results" hidden><p role="status">No matches fit these filters.</p><button class="quiet-button">Clear filters</button></div>
+    <section class="list-section match-list match-offer-list" aria-label="Available matches"></section>
+    <nav class="tv-list-pages" aria-label="Match pages" hidden>
+      <button class="quiet-button" data-page="prev">Previous</button><span role="status"></span>
+      <button class="quiet-button" data-page="next">Next</button>
+    </nav>
+  </section>`
+  const pages=main.querySelector('.tv-list-pages')
+  pages.onclick=event=>{
+    const button=event.target.closest('[data-page]')
+    if(button && !button.disabled) send({page:button.dataset.page})
+  }
+  browseHeading(main,'MATCHFINDER',xp?'/ladders':'/challenges')
+  const banner=main.querySelector('.browse-banner')
+  const family=banner.querySelector('.eyebrow:not(.tv-compact-platform)')
+  if(family && platform==='Cross-Platform') {
+    banner.querySelector('.tv-compact-platform').remove()
+    family.classList.add('tv-board-family')
+  }
+  const context=document.createElement('section')
+  context.className='team-context-bar tv-board-context'
+  context.setAttribute('aria-label','Matchfinder preferences')
+  context.innerHTML=`<div class="ladder-switch" role="group" aria-label="Matchfinder ladder">
+    <button data-kind="cash">Cash matches</button><button data-kind="xp">XP matches</button></div>
+    <button class="team-context-select" aria-haspopup="dialog">
+      <span class="team-badge team-game-art" aria-hidden="true"><img alt=""><span class="team-game-abbr"></span></span>
+      <span><small>CHOOSE FORMAT</small><strong></strong><em></em></span><span class="tv-format-compact"></span>${icon('down')}</button>`
+  const heading=main.querySelector('.page-heading')
+  heading.classList.add('tv-board-heading')
+  heading.querySelector('.eyebrow').textContent=game.name+' · '+platform
+  heading.prepend(banner.querySelector('img').cloneNode())
+  banner.after(context)
+  const chooser=context.querySelector('.team-context-select')
+  chooser.querySelector('img').src=artFor(game)
+  chooser.querySelector('.team-game-abbr').textContent=game.id==='mw4'?'MW4':game.name.split(' ').map(word=>word[0]).join('').slice(0,5).toUpperCase()
+  const mode=xp?'xp':'cash'
+  for(const button of context.querySelectorAll('[data-kind]')){
+    const kind=button.dataset.kind
+    button.disabled=!game.sourceLinks[kind].length
+    button.setAttribute('aria-pressed',String(kind===mode))
+    button.classList.toggle('selected',kind===mode)
+    button.onclick=()=>{if(kind!==mode) chooseDestination(game,kind)}
+  }
+  const action=main.querySelector('.page-heading button')
+  const rules=document.createElement('a')
+  rules.className='tv-board-rules'
+  rules.target='_blank'
+  rules.rel='noopener'
+  rules.innerHTML=icon('shield')+'Settings &amp; rules'
+  // Leave this verified same-site link to the browser, including middle-click.
+  rules.onclick=e=>e.stopPropagation()
+  const originalAction=action.innerHTML
+  const changeGame=action.onclick
+  function createAction(enabled) {
+    if(action.dataset.create===String(enabled)) return
+    action.dataset.create=String(enabled)
+    action.innerHTML=enabled?icon('plus')+'Create match':originalAction
+    action.onclick=enabled?()=>send({panel:'create'}):changeGame
+  }
+  const list=main.querySelector('.match-offer-list')
+  const cardsById=new Map()
+  const sizes=main.querySelector('.filter-tabs')
+  const key=game.id+':'+platform+':'+(xp?'xp':'cash')
+  const search=main.querySelector('.tv-find input')
+  const empty=main.querySelector('.tv-no-results')
+  let selected=tabChoice(key+'-size') || 'All', current=[]
+  search.value=tabChoice(key+'-query')
+  search.oninput=()=>{tabChoice(key+'-query',search.value);filter()}
+  empty.querySelector('button').onclick=()=>{
+    selected='All'
+    tabChoice(key+'-size','')
+    search.value=''
+    search.oninput()
+    search.focus()
+  }
+  const group=size=>parseInt(size,10)===1?'Solo':parseInt(size,10)===2?'Duo':'Squads'
+  const labels=['All','Solo','Duo','Squads']
+  const formatNames={All:'All formats',Solo:'Singles',Duo:'Doubles',Squads:'Squads'}
+  function choose(label) {
+    selected=label
+    tabChoice(key+'-size',label)
+    filter()
+  }
+  for(const label of labels) {
+    const button=document.createElement('button')
+    button.textContent=label
+    button.dataset.filter=label
+    if(label==='Solo'||label==='Duo') button.setAttribute('aria-label',label+(label==='Solo'?' · 1v1':' · 2v2'))
+    button.onclick=()=>choose(label)
+    sizes.append(button)
+  }
+  chooser.onclick=()=>{
+    const picker=choiceDialog(game.name+' · '+(xp?'XP':'Cash')+' matches','Choose format')
+    const exact=[...new Set(current.map(row=>row.size))].sort((a,b)=>parseInt(a)-parseInt(b))
+    for(const label of (exact.length?['All',...exact]:labels)) {
+      const option=document.createElement('button')
+      option.className='quiet-button'
+      option.innerHTML='<strong></strong><span></span>'
+      option.querySelector('strong').textContent=formatNames[label] || label
+      option.querySelector('span').textContent=labels.includes(label)?'':formatNames[group(label)]
+      if(label===selected) option.insertAdjacentHTML('beforeend',icon('check'))
+      option.onclick=()=>{picker.close();choose(label)}
+      picker.append(option)
+    }
+    showChoices(picker)
+  }
+  function filter() {
+    const tab=labels.includes(selected)?selected:group(selected)
+    for(const button of sizes.children) {
+      const active=button.dataset.filter===tab
+      button.setAttribute('aria-pressed',String(active))
+      button.classList.toggle('selected',active)
+    }
+    chooser.querySelector('.tv-format-compact').textContent=selected==='All'?'Format':formatNames[selected]||selected
+    chooser.querySelector('strong').textContent=formatNames[selected] || selected+' · '+formatNames[tab]
+    chooser.querySelector('em').textContent=[game.name,xp?'XP Matches':'Cash Matches',formatNames[selected]||selected].join(' · ')
+    const terms=search.value.trim().toLowerCase().split(/\s+/)
+    let count=0
+    for(const row of current) {
+      const node=cardsById.get(row.id)
+      const text=(row.region+' '+node.textContent+' '+[row.mode,row.entry,row.skill,row.series,row.start,row.support].join(' ')).toLowerCase()
+      const visible=(selected==='All'||row.size===selected||group(row.size)===selected) && terms.every(term=>text.includes(term))
+      node.style.display=visible?'':'none'
+      if (visible) count++
+    }
+    empty.hidden=!current.length || count>0
+  }
+  function card(row) {
+    const node=document.createElement('article')
+    node.className='match-offer '+(xp?'is-xp':'is-cash')
+    node.innerHTML=`<div class="match-offer-details"><header class="match-offer-heading">
+      <div class="match-offer-heading-meta"><span class="match-offer-format"></span><span class="available"><i class="status-dot"></i></span></div>
+      <h2></h2></header><p class="match-offer-context"></p>
+      <ul class="match-offer-rules" aria-label="Match rules"><li>${icon('shield')}<span></span></li><li>${icon(/^live/i.test(row.support)?'chat':'help')}<span></span></li></ul></div>
+      <footer><div class="match-offer-reward"><span class="match-offer-price-label"></span><strong></strong>${xp?'<span>No cash entry</span>':''}</div>
+      <div class="match-offer-actions"><button class="quiet-button">View match ${icon('arrow')}</button></div></footer>`
+    const set=(selector,text)=>node.querySelector(selector).append(text)
+    set('.match-offer-format',row.size+' · '+row.series)
+    set('.available',row.start)
+    set('h2',row.mode)
+    set('.match-offer-context',({WORLDWIDE:'Worldwide',NA:'North America',EU:'Europe'}[row.region]||row.region))
+    node.querySelector('.match-offer-context').insertAdjacentHTML('beforeend',' <span>·</span> ')
+    set('.match-offer-context',row.skill)
+    set('.match-offer-rules li:first-child span',platform)
+    set('.match-offer-rules li:last-child span',row.support)
+    set('.match-offer-price-label',xp?'Ladder':'Entry')
+    set('strong',row.entry)
+    const review=node.querySelector('button')
+    review.setAttribute('aria-label',['View match',row.size,row.mode,row.entry,row.region].join(', '))
+    review.onclick=()=>send({review:row.id})
+    return node
+  }
+  window.addEventListener('message',event=>{
+    if(event.source!==parent || event.origin!==host || !Array.isArray(event.data?.rows)) return
+    createAction(!!event.data.canCreate)
+    if(/^\/ladder\/[\w-]+\/[\w-]+\/rules\/?$/.test(event.data.rules)) {
+      rules.href=host+event.data.rules
+      if(!rules.isConnected) action.before(rules)
+    } else rules.remove()
+    const rows=event.data.rows
+    const pager=event.data.pager
+    pages.hidden=!pager
+    if(pager) {
+      pages.querySelector('span').textContent=pager.label || ''
+      for(const button of pages.querySelectorAll('button')) button.disabled=!pager[button.dataset.page]
+    }
+    const keep=new Set(rows.map(r=>r.id))
+    for(const [id,node] of cardsById) if(!keep.has(id)){node.remove();cardsById.delete(id)}
+    list.querySelector('[data-empty]')?.remove()
+    if(!rows.length) list.innerHTML='<div data-empty><h2 role="status">No matches to show</h2></div>'
+    rows.forEach((row,i)=>{
+      if(!cardsById.has(row.id)) cardsById.set(row.id,card(row))
+      const node=cardsById.get(row.id)
+      const stamp=node.querySelector('.available').lastChild
+      if(stamp.nodeType===Node.TEXT_NODE && stamp.data!==row.start) stamp.data=row.start
+      if(list.children[i]!==node) list.insertBefore(node,list.children[i]||null)
+    })
+    current=rows
+    if(rows.length && selected!=='All' && !rows.some(row=>row.size===selected || group(row.size)===selected)) {
+      selected='All'
+      tabChoice(key+'-size','')
+    }
+    filter()
+  })
+}

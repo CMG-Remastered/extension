@@ -1,0 +1,1165 @@
+[
+  {
+    "id": "mw4",
+    "name": "Modern Warfare 4",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-modern-warfare-4",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/call-of-duty-modern-warfare-4",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/call-of-duty-modern-warfare-4",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/cross-platform/call-of-duty-modern-warfare-4",
+          "platform": "Cross-Platform"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-91-cover.webp"
+  },
+  {
+    "id": "catalog-85",
+    "name": "Black Ops 7 Zombies",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-black-ops-7-zombies",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/call-of-duty-black-ops-7-zombies",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/call-of-duty-black-ops-7-zombies",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-85-cover.webp"
+  },
+  {
+    "id": "warzone",
+    "name": "Warzone Black Ops Royale",
+    "familyId": "call-of-duty",
+    "slug": "warzone",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/warzone",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/warzone",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/cross-platform/warzone",
+          "platform": "Cross-Platform"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-81-cover.webp"
+  },
+  {
+    "id": "bo7",
+    "name": "Black Ops 7",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-black-ops-7",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/call-of-duty-black-ops-7",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/call-of-duty-black-ops-7",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/cross-platform/call-of-duty-black-ops-7",
+          "platform": "Cross-Platform"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-83-cover.webp"
+  },
+  {
+    "id": "catalog-52",
+    "name": "Black Ops",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-black-ops",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/xbox-one/call-of-duty-black-ops",
+          "platform": "XBOX ONE"
+        },
+        {
+          "url": "https://www.checkmategaming.com/tournament/ps5/call-of-duty-black-ops",
+          "platform": "PS5"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/xbox-one/call-of-duty-black-ops",
+          "platform": "XBOX ONE"
+        },
+        {
+          "url": "https://www.checkmategaming.com/wager/ps5/call-of-duty-black-ops",
+          "platform": "PS5"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/xbox-one/call-of-duty-black-ops",
+          "platform": "XBOX ONE"
+        },
+        {
+          "url": "https://www.checkmategaming.com/ladder/ps5/call-of-duty-black-ops",
+          "platform": "PS5"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-52-cover.webp"
+  },
+  {
+    "id": "catalog-4",
+    "name": "Black Ops II",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-black-ops-ii",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/ps5/call-of-duty-black-ops-ii",
+          "platform": "PS5"
+        },
+        {
+          "url": "https://www.checkmategaming.com/tournament/xbox-one/call-of-duty-black-ops-ii",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/ps5/call-of-duty-black-ops-ii",
+          "platform": "PS5"
+        },
+        {
+          "url": "https://www.checkmategaming.com/wager/xbox-one/call-of-duty-black-ops-ii",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/ps5/call-of-duty-black-ops-ii",
+          "platform": "PS5"
+        },
+        {
+          "url": "https://www.checkmategaming.com/ladder/xbox-one/call-of-duty-black-ops-ii",
+          "platform": "XBOX ONE"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-4-cover.webp"
+  },
+  {
+    "id": "bo6",
+    "name": "Black Ops 6",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-black-ops-6",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/call-of-duty-black-ops-6",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/call-of-duty-black-ops-6",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/cross-platform/call-of-duty-black-ops-6",
+          "platform": "Cross-Platform"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-75-cover.webp"
+  },
+  {
+    "id": "catalog-15",
+    "name": "WWII",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-wwii",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/ps4/call-of-duty-wwii",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/tournament/xbox-one/call-of-duty-wwii",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/ps4/call-of-duty-wwii",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/wager/xbox-one/call-of-duty-wwii",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/ps4/call-of-duty-wwii",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/ladder/xbox-one/call-of-duty-wwii",
+          "platform": "XBOX ONE"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-15-cover.webp"
+  },
+  {
+    "id": "mw3",
+    "name": "Modern Warfare 3",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-modern-warfare-iii",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/call-of-duty-modern-warfare-iii",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/call-of-duty-modern-warfare-iii",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/cross-platform/call-of-duty-modern-warfare-iii",
+          "platform": "Cross-Platform"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-67-cover.webp"
+  },
+  {
+    "id": "catalog-45",
+    "name": "Vanguard",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-vanguard",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/call-of-duty-vanguard",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/call-of-duty-vanguard",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/cross-platform/call-of-duty-vanguard",
+          "platform": "Cross-Platform"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-45-cover.webp"
+  },
+  {
+    "id": "catalog-36",
+    "name": "Black Ops Cold War",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-black-ops-cold-war",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/call-of-duty-black-ops-cold-war",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/call-of-duty-black-ops-cold-war",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/cross-platform/call-of-duty-black-ops-cold-war",
+          "platform": "Cross-Platform"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-36-cover.webp"
+  },
+  {
+    "id": "catalog-10",
+    "name": "Ghosts",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-ghosts",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/ps4/call-of-duty-ghosts",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/tournament/xbox-one/call-of-duty-ghosts",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/ps4/call-of-duty-ghosts",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/wager/xbox-one/call-of-duty-ghosts",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/ps4/call-of-duty-ghosts",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/ladder/xbox-one/call-of-duty-ghosts",
+          "platform": "XBOX ONE"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-10-cover.webp"
+  },
+  {
+    "id": "catalog-12",
+    "name": "Modern Warfare Remastered",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-modern-warfare",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/ps4/call-of-duty-modern-warfare",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/tournament/xbox-one/call-of-duty-modern-warfare",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/ps4/call-of-duty-modern-warfare",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/wager/xbox-one/call-of-duty-modern-warfare",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/ps4/call-of-duty-modern-warfare",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/ladder/xbox-one/call-of-duty-modern-warfare",
+          "platform": "XBOX ONE"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-12-cover.webp"
+  },
+  {
+    "id": "bo4",
+    "name": "Black Ops 4",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-black-ops-4",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/ps4/call-of-duty-black-ops-4",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/tournament/xbox-one/call-of-duty-black-ops-4",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/ps4/call-of-duty-black-ops-4",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/wager/xbox-one/call-of-duty-black-ops-4",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/ps4/call-of-duty-black-ops-4",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/ladder/xbox-one/call-of-duty-black-ops-4",
+          "platform": "XBOX ONE"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-3-cover.webp"
+  },
+  {
+    "id": "catalog-5",
+    "name": "Black Ops III",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-black-ops-iii",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/ps4/call-of-duty-black-ops-iii",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/tournament/xbox-one/call-of-duty-black-ops-iii",
+          "platform": "XBOX ONE"
+        },
+        {
+          "url": "https://www.checkmategaming.com/tournament/pc/call-of-duty-black-ops-iii",
+          "platform": "PC"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/ps4/call-of-duty-black-ops-iii",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/wager/xbox-one/call-of-duty-black-ops-iii",
+          "platform": "XBOX ONE"
+        },
+        {
+          "url": "https://www.checkmategaming.com/wager/pc/call-of-duty-black-ops-iii",
+          "platform": "PC"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/ps4/call-of-duty-black-ops-iii",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/ladder/xbox-one/call-of-duty-black-ops-iii",
+          "platform": "XBOX ONE"
+        },
+        {
+          "url": "https://www.checkmategaming.com/ladder/pc/call-of-duty-black-ops-iii",
+          "platform": "PC"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-5-cover.webp"
+  },
+  {
+    "id": "fortnite",
+    "name": "Fortnite: Battle Royale",
+    "familyId": "fortnite",
+    "slug": "fortnite-battle-royal",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/pc/fortnite-battle-royal",
+          "platform": "PC"
+        },
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-console/fortnite-battle-royal",
+          "platform": "PS4 & XB1"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/pc/fortnite-battle-royal",
+          "platform": "PC"
+        },
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-console/fortnite-battle-royal",
+          "platform": "PS4 & XB1"
+        }
+      ],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-19-cover.webp"
+  },
+  {
+    "id": "catalog-14",
+    "name": "Modern Warfare 3 (2011)",
+    "familyId": "call-of-duty",
+    "slug": "codmw3",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/pc/codmw3",
+          "platform": "PC"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/pc/codmw3",
+          "platform": "PC"
+        }
+      ],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-14-cover.webp"
+  },
+  {
+    "id": "catalog-13",
+    "name": "Modern Warfare 2 (2009)",
+    "familyId": "call-of-duty",
+    "slug": "mw2",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/xbox-one/mw2",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/xbox-one/mw2",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/xbox-one/mw2",
+          "platform": "XBOX ONE"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-13-cover.webp"
+  },
+  {
+    "id": "catalog-30",
+    "name": "Modern Warfare",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-modern-warfare-2019",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/call-of-duty-modern-warfare-2019",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/call-of-duty-modern-warfare-2019",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/cross-platform/call-of-duty-modern-warfare-2019",
+          "platform": "Cross-Platform"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-30-cover.webp"
+  },
+  {
+    "id": "catalog-11",
+    "name": "Infinite Warfare",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-infinite-warfare",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/ps4/call-of-duty-infinite-warfare",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/tournament/xbox-one/call-of-duty-infinite-warfare",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/ps4/call-of-duty-infinite-warfare",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/wager/xbox-one/call-of-duty-infinite-warfare",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/ps4/call-of-duty-infinite-warfare",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/ladder/xbox-one/call-of-duty-infinite-warfare",
+          "platform": "XBOX ONE"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-11-cover.webp"
+  },
+  {
+    "id": "catalog-2",
+    "name": "Advanced Warfare",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-advanced-warfare",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/ps4/call-of-duty-advanced-warfare",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/tournament/xbox-one/call-of-duty-advanced-warfare",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/ps4/call-of-duty-advanced-warfare",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/wager/xbox-one/call-of-duty-advanced-warfare",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/ps4/call-of-duty-advanced-warfare",
+          "platform": "PS4"
+        },
+        {
+          "url": "https://www.checkmategaming.com/ladder/xbox-one/call-of-duty-advanced-warfare",
+          "platform": "XBOX ONE"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-2-cover.webp"
+  },
+  {
+    "id": "catalog-55",
+    "name": "Modern Warfare 2",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-modern-warfare-ii",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/call-of-duty-modern-warfare-ii",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/call-of-duty-modern-warfare-ii",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/cross-platform/call-of-duty-modern-warfare-ii",
+          "platform": "Cross-Platform"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-55-cover.webp"
+  },
+  {
+    "id": "college-football-27",
+    "name": "College Football 27",
+    "familyId": "sports",
+    "slug": "college-football-27",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/college-football-27",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/college-football-27",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-87-cover.webp"
+  },
+  {
+    "id": "madden27",
+    "name": "Madden 27",
+    "familyId": "sports",
+    "slug": "madden27",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/madden27",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/madden27",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-73-cover.webp"
+  },
+  {
+    "id": "catalog-78",
+    "name": "Black Ops 6 Zombies",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-black-ops-6-zombies",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/call-of-duty-black-ops-6-zombies",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/call-of-duty-black-ops-6-zombies",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-78-cover.webp"
+  },
+  {
+    "id": "catalog-39",
+    "name": "Black Ops Cold War Zombies",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-black-ops-cold-war-zombies",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/call-of-duty-black-ops-cold-war-zombies",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/call-of-duty-black-ops-cold-war-zombies",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-39-cover.webp"
+  },
+  {
+    "id": "catalog-70",
+    "name": "Warzone Mobile",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-warzone-mobile",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/mobile/call-of-duty-warzone-mobile",
+          "platform": "Mobile"
+        }
+      ],
+      "cash": [],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-70-cover.webp"
+  },
+  {
+    "id": "catalog-50",
+    "name": "Halo Infinite",
+    "familyId": "more-games",
+    "slug": "halo-infinite",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/halo-infinite",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/halo-infinite",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-50-cover.webp"
+  },
+  {
+    "id": "rocket-league",
+    "name": "Rocket League",
+    "familyId": "rocket-league",
+    "slug": "rocket-league",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/rocket-league",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-27-cover.webp"
+  },
+  {
+    "id": "catalog-7",
+    "name": "Blackout",
+    "familyId": "call-of-duty",
+    "slug": "call-of-duty-blackout",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/pc/call-of-duty-blackout",
+          "platform": "PC"
+        },
+        {
+          "url": "https://www.checkmategaming.com/tournament/xbox-one/call-of-duty-blackout",
+          "platform": "XBOX ONE"
+        },
+        {
+          "url": "https://www.checkmategaming.com/tournament/ps4/call-of-duty-blackout",
+          "platform": "PS4"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/pc/call-of-duty-blackout",
+          "platform": "PC"
+        },
+        {
+          "url": "https://www.checkmategaming.com/wager/xbox-one/call-of-duty-blackout",
+          "platform": "XBOX ONE"
+        },
+        {
+          "url": "https://www.checkmategaming.com/wager/ps4/call-of-duty-blackout",
+          "platform": "PS4"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/pc/call-of-duty-blackout",
+          "platform": "PC"
+        },
+        {
+          "url": "https://www.checkmategaming.com/ladder/xbox-one/call-of-duty-blackout",
+          "platform": "XBOX ONE"
+        },
+        {
+          "url": "https://www.checkmategaming.com/ladder/ps4/call-of-duty-blackout",
+          "platform": "PS4"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-7-cover.webp"
+  },
+  {
+    "id": "catalog-79",
+    "name": "Marvel Rivals",
+    "familyId": "more-games",
+    "slug": "marvel-rivals",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/marvel-rivals",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-79-cover.webp"
+  },
+  {
+    "id": "catalog-34",
+    "name": "Fall Guys: Ultimate Knockout",
+    "familyId": "more-games",
+    "slug": "fallguys",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/fallguys",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-34-cover.webp"
+  },
+  {
+    "id": "catalog-32",
+    "name": "Valorant",
+    "familyId": "more-games",
+    "slug": "valorant",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/pc/valorant",
+          "platform": "PC"
+        }
+      ],
+      "cash": [],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-32-cover.webp"
+  },
+  {
+    "id": "catalog-41",
+    "name": "League of Legends",
+    "familyId": "more-games",
+    "slug": "league-of-legends",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/pc/league-of-legends",
+          "platform": "PC"
+        }
+      ],
+      "cash": [],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-41-cover.webp"
+  },
+  {
+    "id": "catalog-28",
+    "name": "Gears 5",
+    "familyId": "more-games",
+    "slug": "gears5",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/xbox-one/gears5",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/xbox-one/gears5",
+          "platform": "XBOX ONE"
+        }
+      ],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-28-cover.webp"
+  },
+  {
+    "id": "catalog-37",
+    "name": "Rogue Company",
+    "familyId": "more-games",
+    "slug": "rogue-company",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/rogue-company",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/rogue-company",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/cross-platform/rogue-company",
+          "platform": "Cross-Platform"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-37-cover.webp"
+  },
+  {
+    "id": "catalog-63",
+    "name": "Clash Royale",
+    "familyId": "more-games",
+    "slug": "clash-royale",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/mobile/clash-royale",
+          "platform": "Mobile"
+        }
+      ],
+      "cash": [],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-63-cover.webp"
+  },
+  {
+    "id": "catalog-60",
+    "name": "Penguin Paradise",
+    "familyId": "more-games",
+    "slug": "penguin-paradise",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/penguin-paradise",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-60-cover.webp"
+  },
+  {
+    "id": "catalog-86",
+    "name": "MLB The Show 26",
+    "familyId": "sports",
+    "slug": "mlb-the-show-26",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/mlb-the-show-26",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/mlb-the-show-26",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-86-cover.webp"
+  },
+  {
+    "id": "catalog-84",
+    "name": "Battlefield 6: Redsec",
+    "familyId": "more-games",
+    "slug": "battlefield-6-redsec",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/battlefield-6-redsec",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/battlefield-6-redsec",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": [
+        {
+          "url": "https://www.checkmategaming.com/ladder/cross-platform/battlefield-6-redsec",
+          "platform": "Cross-Platform"
+        }
+      ]
+    },
+    "art": "public/assets/catalog/game-84-cover.webp"
+  },
+  {
+    "id": "catalog-77",
+    "name": "FC 27",
+    "familyId": "sports",
+    "slug": "fc-27",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/fc-27",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/fc-27",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-77-cover.webp"
+  },
+  {
+    "id": "catalog-76",
+    "name": "NBA 2K27",
+    "familyId": "sports",
+    "slug": "nba-2k27",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/nba-2k27",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [
+        {
+          "url": "https://www.checkmategaming.com/wager/cross-platform/nba-2k27",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-76-cover.webp"
+  },
+  {
+    "id": "catalog-1",
+    "name": "Apex Legends",
+    "familyId": "more-games",
+    "slug": "apex-legends",
+    "sourceLinks": {
+      "tournaments": [
+        {
+          "url": "https://www.checkmategaming.com/tournament/cross-platform/apex-legends",
+          "platform": "Cross-Platform"
+        }
+      ],
+      "cash": [],
+      "xp": []
+    },
+    "art": "public/assets/catalog/game-1-cover.webp"
+  }
+]

@@ -1,0 +1,240 @@
+/* Keep original alerts, account controls, and artwork in CMG's document. */
+html[data-tv-view=native] [data-tv-surface]:is(
+  [data-tv-surface=company],[data-tv-surface=contact],[data-tv-surface=cards],
+  [data-tv-surface=settings],[data-tv-surface=wallet],[data-tv-surface=arenaGames],
+  [data-tv-surface=purchases],[data-tv-surface=createLadder]
+) {
+  width:min(1408px,calc(100% - max(6vw,40px)))!important;max-width:none!important;
+  margin:0 auto!important;padding:32px 0 60px!important;
+  color:var(--tv-ink);line-height:1.55;
+  & :is(h1, .header-color h1, .header-title-section h1) {
+    font:600 clamp(38px,4vw,48px)/1.05 var(--tv-heading)!important;color:var(--tv-ink);
+    text-transform:uppercase;letter-spacing:-.015em;margin:0 0 24px!important;padding:0;
+    &::after {content:".";color:var(--tv-accent)}
+    & .dash-over {color:inherit;border:0;font:inherit}
+    & .dash-over::before,& .dash-over::after {display:none}
+  }
+  & :is(h2,h3,h4,h5,h6) {font-family:var(--tv-font);text-transform:none;letter-spacing:-.02em}
+  & .header-color {padding:0;background:none;border:none;text-align:left}
+  & :is(.header-hint,.info-block,p) {font:400 15px/1.6 var(--tv-font)}
+  & a:focus-visible,& button:focus-visible {outline:2px solid var(--tv-focus);outline-offset:2px}
+  & :is(input,select,button,textarea) {font-family:var(--tv-font)}
+  & .mdl-button {text-transform:none;letter-spacing:0;border-radius:6px}
+  & img {max-width:100%}
+  @media(max-width:760px) {padding-block:22px 36px!important}
+}
+/* Arena entry. CMG overlays a transparent game logo on the cover. Don't
+   expand those two backgrounds to the width of a single game. */
+html[data-tv-view=native] #skill-play-games-vue[data-tv-surface=arenaGames] {
+  width:min(94%,1480px)!important;padding-top:clamp(18px,2vw,30px)!important;
+  & .games-page {padding:0!important;max-width:none;margin:0;width:100%}
+  & .tall-header {
+    height:auto;min-height:0;margin:0 0 24px;padding:0;border:0;display:grid;gap:6px;
+    text-align:left;justify-items:start;background:none;
+    & h1 {margin:0!important;line-height:1.1!important;display:flex;align-items:center}
+    & h1::after,&::before,&::after {display:none}
+    & > div {width:100%}
+    & > div:empty,& > div:not(:has(.info-box-component,info-box)) {display:none}
+  }
+  & .skill-play-title {font:inherit;color:inherit;display:flex;align-items:center;gap:12px}
+  & .skill-play-beta {
+    position:static;margin:0;color:light-dark(#49574d,#c1c7bf);letter-spacing:0;text-transform:none;
+    font:500 13px/1 var(--tv-font);background:light-dark(#e7ede8,#303130);padding:5px 8px;border-radius:5px
+  }
+  & #skill-play-games,& .info-box-component,& .info-box-component > div {
+    padding:0!important;margin:0!important;width:100%!important;max-width:none!important;
+    min-height:0;float:none;background:none!important;border:0!important;box-shadow:none!important
+  }
+  & #skill-play-games::before,& #skill-play-games::after,& .info-box-component::before,
+  & .info-box-component::after,& .info-box-component .clearfix,& .info-box-component .title-row h6 {display:none!important}
+  & .info-box-component > div:first-child {
+    display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:20px;
+    &::before,&::after {display:none!important}
+  }
+  & .info-box-component .title-row {margin:0;padding:0;float:none;flex:none;width:auto}
+  & .info-box-component-content,& .tall-header info-box {
+    text-align:left;font:400 16px/1.5 var(--tv-font);color:light-dark(#49574d,#c6c9c6);text-wrap:pretty;padding:0;margin:0;max-width:80ch
+  }
+  & .dismiss-button {
+    display:inline-flex;align-items:center;gap:7px;position:static;text-transform:none;
+    font-size:0;color:var(--tv-muted);cursor:pointer;justify-content:center;
+    width:36px;height:36px;border-radius:50%;gap:0;
+    & i {display:none}
+    &::after {content:"";width:16px;height:16px;background:currentColor;mask:var(--tv-dismiss-icon) center / contain no-repeat}
+    &:hover {color:var(--tv-ink);background:light-dark(#112d1d0a,#ffffff0d)}
+    &:focus-visible {outline:2px solid var(--tv-focus)}
+  }
+  & .skill-play-status {font:400 16px/1.5 var(--tv-font);color:var(--tv-muted);padding:22px 0;text-align:left}
+  & .games-page > .col-xs-12 {padding:0;margin:0;float:none;width:100%}
+  & .games-block {
+    margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,510px),1fr));gap:20px;
+    &::before,&::after {display:none}
+    & a {
+      display:block;min-width:0;width:100%;padding:0;margin:0;float:none;position:relative;
+      text-decoration:none!important;border-radius:12px;container-type:inline-size;
+      &:focus-visible {outline:2px solid var(--tv-focus);outline-offset:4px}
+    }
+    & .game-card-cover {
+      color-scheme:dark;box-sizing:border-box;width:100%;margin:0!important;padding:clamp(24px,5cqw,72px)!important;
+      height:auto!important;min-height:clamp(290px,34cqw,456px);display:flex;align-items:start;
+      flex-direction:column;justify-content:center;gap:clamp(24px,3cqw,38px);
+      border:0;box-shadow:none;isolation:isolate;position:relative;overflow:hidden;border-radius:12px;
+      background-color:#0d1010;background-size:0,cover;background-position:center;
+      &::before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0f10 2%,#0b0f10e3 30%,#0b0f1014 77%);z-index:-1}
+      &::after {
+        content:"Open lobby";display:flex;align-items:center;box-sizing:border-box;
+        color:#102011;background:var(--tv-accent) var(--tv-lobby-arrow) right 18px center/20px no-repeat;
+        padding:0 54px 0 20px;height:48px;width:auto;border-radius:7px;
+        font:600 16px/1 var(--tv-font);letter-spacing:0;text-transform:none;position:static
+      }
+    }
+    & a[href^="/cmg-arena/call-of-duty-modern-warfare-4"] .game-card-cover {
+      background:#0c0e0e!important;
+      &::before {
+        background:linear-gradient(90deg,#0c0e0e 4%,#0c0e0eef 20%,#0c0e0eb8 37%,transparent 72%),
+          var(--tv-mw4-hero) no-repeat right 36% / 84% auto;
+      }
+    }
+    & .game-name {
+      display:block!important;position:static!important;float:none;align-self:start;
+      background:none!important;transform:none!important;width:52%!important;height:auto!important;max-height:none;
+      white-space:normal;overflow:visible;text-wrap:balance;color:var(--tv-ink);
+      font:600 clamp(36px,5.6cqw,78px)/.99 var(--tv-heading)!important;letter-spacing:-.014em;
+      text-align:left!important;padding:0!important;margin:0;text-transform:uppercase;text-shadow:none!important;
+      &::before,&::after {display:none!important}
+    }
+    & a:is(:hover,:focus-visible) .game-card-cover::after {background-color:var(--tv-green-hover);background-position:right 14px center}
+    @media(prefers-reduced-motion:no-preference){
+      & .game-card-cover::after {transition:background-color .16s,background-position .16s}
+    }
+    @container (max-width:670px) {
+      & .game-card-cover {min-height:255px}
+      & a[href^="/cmg-arena/call-of-duty-modern-warfare-4"] .game-card-cover::before {background-size:auto,auto 100%;background-position:center,65% center}
+      & .game-name {width:72%!important;font-size:clamp(28px,6cqw,39px)!important}
+    }
+  }
+  --tv-lobby-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23102011' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-7-7 7 7-7 7'/%3E%3C/svg%3E");
+  --tv-dismiss-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='m3 3 10 10M13 3 3 13'/%3E%3C/svg%3E")
+}
+html[data-tv-view=native] [data-tv-surface=company].about-container {
+  & .row {margin-inline:0}
+  & .about-row {margin:0;display:grid;gap:32px;grid-template-columns:1fr 3fr}
+  & .about-row::before,& .about-row::after {display:none}
+  & .about-row > :is(.col-md-3,.col-md-9) {padding:0;width:100%;float:none;min-width:0}
+  & .about-image-box {min-height:280px;height:100%;border-radius:8px;background-size:cover!important}
+  & .col-md-9 {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:24px}
+  & .col-md-9 > div {padding:0;width:auto;float:none}
+  & .col-md-9 > .col-md-12 {grid-column:1/-1}
+  & h5 {font:600 21px/1.35 var(--tv-font);margin:0 0 15px}
+  & p {color:var(--tv-muted);max-width:72ch}
+  & .main-block {padding:20px 0;box-shadow:none;border-top:var(--tv-border);background:none}
+  @media(max-width:880px){
+    & .about-row {grid-template-columns:1fr}
+    & .about-image-box {min-height:130px;max-height:170px}
+  }
+}
+html[data-tv-view=native] #contact-page-vue[data-tv-surface=contact] {
+  & .row {margin-inline:0}
+  & .contact-page-header {background:none;padding:0;border-block:var(--tv-border)}
+  & .contact-page-content {background:none;padding:24px 0}
+  & .contact-page-header .container,& .contact-page-content.container {width:100%;padding:0}
+  & .contact-page-content {
+    & > div {padding-inline:0}
+    & > .row {padding-block:24px;border-bottom:var(--tv-border)}
+    & h5 {margin-bottom:18px}
+    & img {object-fit:contain;max-height:110px}
+    & .material-icons[mi-name=save_alt] {font-size:0}
+    & .material-icons[mi-name=save_alt]::after {content:'↓';font:500 18px var(--tv-font)}
+  }
+  & .contact-page-header .row {margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:22px}
+  & .contact-page-header .row::before,& .contact-page-header .row::after {display:none}
+  & .contact-page-header .row > div {width:100%;padding:0}
+  & .header-block {height:auto;padding:24px 0;text-align:left;border:0;box-shadow:none}
+  & :is(.header-block-top,.header-block-bottom,.header-block-top-content,.header-block-bottom-content,.header-block) {
+    background:none;height:auto;min-height:0;padding-inline:0;align-items:flex-start;justify-content:start;text-align:left;
+  }
+  & h5 {font:600 23px/1.3 var(--tv-font);margin:0}
+  & a {overflow-wrap:anywhere}
+}
+html[data-tv-view=native] #calling-cards-vue[data-tv-surface=cards] {
+  & .main-content, & .tabs-bar-container {width:100%;max-width:none;padding-inline:0;margin-inline:0}
+  & .calling-card-tabs {container:card-tabs / inline-size}
+  & .calling-card-tabs .calling-card-tab-bar {
+    display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:0;
+    width:100%;border:none;box-shadow:none;background:transparent;height:auto;
+    @container card-tabs (width < 690px) {
+      grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));
+      & .calling-card-tab:first-child:nth-last-child(odd) {grid-column:1/-1}
+    }
+  }
+  & .calling-card-tabs .calling-card-tab-bar .calling-card-tab {
+    display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;width:auto;max-width:none;
+    padding:4px;height:auto;min-height:46px;white-space:normal;background:none;border-radius:6px;color:var(--tv-muted);
+    font:600 14px/20px var(--tv-font);text-transform:none;letter-spacing:0;
+    @container card-tabs (width < 325px) {font-size:13px;gap:5px}
+    & br,&::after {display:none}
+    /* CMG prepends All Cards to the four original categories. Resolve the
+       glyph from the destination so categories can move independently. */
+    --category-icon:url("tv-icon:calling-card");
+    &[href="#tournaments"],&:has(.cmgico-tournament) {--category-icon:url("tv-icon:trophy")}
+    &[href="#wagers"],&:has(.cmgico-wager) {--category-icon:url("tv-icon:wallet")}
+    &[href="#ladders"],&:has(.cmgico-ladder) {--category-icon:url("tv-icon:chart")}
+    &[href="#arena"],&:has(.cmgico-games) {--category-icon:url("tv-icon:arena")}
+    & .cmgico {
+      display:block;flex:none;margin:0;width:19px;height:19px;font-size:0;line-height:1;
+      background:currentColor;mask:var(--category-icon) center/contain no-repeat;
+      &::before {display:none}
+    }
+    &:hover {background:light-dark(#f3f5f3,#303030);color:var(--tv-ink)}
+    &.is-active {color:var(--tv-accent);background:var(--tv-selected)}
+    &:focus-visible {outline-offset:-2px}
+  }
+  & .calling-card-status-tabs {display:flex;gap:12px;margin:12px 0 24px;border-bottom:var(--tv-border)}
+  & .calling-card-status-tab {
+    padding:0 8px;height:44px;color:var(--tv-muted);font:600 14px/20px var(--tv-font);text-transform:lowercase;
+    display:block;line-height:44px;
+    &::first-letter {text-transform:uppercase}
+    &:hover,&.is-active {color:var(--tv-ink)}
+    &.is-active::after {background:var(--tv-accent);height:2px}
+  }
+  & .calling-card-filters {margin:0 0 20px}
+  & .calling-card-list {
+    margin-inline:0;gap:28px 32px;
+    & > span > [class*="col-"],& > [class*="col-"] {
+      flex:1 1 100%;padding:0;min-width:0;
+      /* Two columns below this point reduce a desktop banner to ~25px. */
+      @media(min-width:1240px) {flex:0 0 calc(50% - 16px);max-width:calc(50% - 16px)}
+    }
+    & .calling-card-block {margin:0}
+    & .calling-card-header-row {flex-wrap:wrap;gap:4px 12px;margin:0 0 10px}
+    & .calling-card-title:has(> .calling-card-category-badge) {
+      display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0;overflow-wrap:anywhere
+    }
+    & .calling-card-category-badge {
+      display:inline-block;box-sizing:border-box;max-width:100%;margin:0;padding:2px 8px;
+      color:var(--tv-accent);background:var(--tv-selected);border:0;border-radius:4px;
+      font:600 12px/16px var(--tv-font);text-transform:none;white-space:normal;overflow-wrap:anywhere
+    }
+    & .calling-card-cover {
+      /* The equip checkbox sits outside the artwork. Let each picture
+         size itself from its current desktop or mobile image. */
+      position:relative;height:auto;overflow:visible;
+      & picture {display:block}
+      & img {display:block;width:100%;height:auto;object-fit:contain;border-radius:4px}
+      &[style*="url("]:not(:has(img,.calling-card-cover-placeholder)) {
+        aspect-ratio:1255/72;background-size:contain;background-position:center;background-repeat:no-repeat;
+      }
+    }
+    & .calling-card-title {color:var(--tv-ink);font:600 16px/1.4 var(--tv-font)}
+    & .calling-card-progress-container {
+      display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;
+      color:var(--tv-ink);font:600 14px/1.4 var(--tv-font);font-variant-numeric:tabular-nums
+    }
+    & .calling-card-progress-bar {width:100%;height:5px;background:light-dark(#dce2df,#414542)}
+    & .calling-card-progress-fill {background:var(--tv-accent)}
+    & :is(.calling-card-available-until,.calling-card-completed-at) {
+      grid-column:1/-1;margin:0;color:var(--tv-muted);font:400 13px/1.4 var(--tv-font);white-space:normal
+    }
+  }
+  & .select-group {margin:24px 0}
+}

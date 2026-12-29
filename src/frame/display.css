@@ -1,0 +1,51 @@
+body:has(.tv-display[open]) {overflow:hidden}
+.tv-display::backdrop {background:#070807b8;backdrop-filter:blur(6px)}
+dialog.tv-display[open] {
+  width:min(454px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 28px);
+  margin:auto;padding:clamp(18px,4vw,26px);overflow:auto;overscroll-behavior:contain;
+  background:var(--tv-panel);color:var(--tv-ink);font:500 15px/1.4 var(--sans);
+  border:var(--tv-border);border-radius:16px;box-shadow:0 26px 80px #0005;box-sizing:border-box;
+  & header {display:flex;align-items:start;justify-content:space-between;gap:6px}
+  & h2 {font:650 26px/1.2 var(--sans);letter-spacing:-.035em;margin:3px 0 0}
+  & small {display:block;font:465 14px/1.45 var(--sans);color:var(--tv-muted)}
+  & header small {font-weight:590;font-size:13px;color:var(--tv-accent)}
+  & button {
+    display:grid;place-items:center;width:36px;height:36px;flex:none;cursor:pointer;margin:-5px -6px 0 0;
+    padding:0;background:none;border:0;border-radius:7px;color:var(--tv-muted);
+    &:hover {color:var(--tv-ink);background:var(--tv-soft)}
+  }
+  & :is(input,button):focus-visible {outline:2px solid var(--tv-focus);outline-offset:3px}
+  & label {cursor:pointer}
+  & b,& legend {font:610 16px/1.4 var(--sans);letter-spacing:-.01em}
+  & > label {
+    border-top:var(--tv-border);padding-top:18px;display:flex;align-items:start;justify-content:space-between;gap:18px;
+    & + label {margin-top:18px}
+    & small {margin-top:4px;text-wrap:pretty}
+  }
+  & fieldset {padding:0;min-inline-size:0;border:0;margin:24px 0 22px}
+  & legend {padding:0;margin:0 0 10px}
+  & fieldset > div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  & fieldset label {
+    padding:13px;display:grid;grid-template-columns:1fr auto;gap:11px 4px;align-items:center;
+    border:1px solid var(--tv-control-line);border-radius:10px;color:var(--tv-muted);
+    &:hover {background:var(--tv-soft)}
+    &:has(:checked) {background:var(--tv-selected);border-color:var(--tv-accent);color:var(--tv-accent)}
+    & b {grid-row:2;grid-column:1;font-size:14px}
+    & input {grid-area:2/2;accent-color:var(--tv-accent);margin:0;width:16px;height:16px;cursor:pointer}
+    & span {grid-area:1/1/2/-1;display:flex;flex-direction:column;justify-content:space-between;height:50px}
+    /* A miniature of the player rail, with the same footprint for each density. */
+    & i {
+      display:flex;gap:6%;align-items:center;margin-left:8px;height:22px;background:color-mix(in srgb,currentColor 10%,transparent);
+      border-radius:4px;--avatar:14px;
+      &::before {content:"";margin-left:-7px;width:var(--avatar);height:var(--avatar);border-radius:50%;background:currentColor}
+      &::after {content:"";width:85%;height:3px;border-radius:1px;opacity:.65;
+        background:linear-gradient(90deg,currentColor 40%,transparent 40% 69%,currentColor 69% 91%,transparent 91%)}
+    }
+    &:has([value=compact]) i {height:14px;--avatar:10px}
+  }
+  & [role=switch] {
+    flex:none;cursor:pointer;margin:0;accent-color:var(--tv-accent);
+  }
+  & [role=status] {margin:16px 0 0;color:var(--tv-negative);font-size:14px}
+  & [role=status]:empty {display:none}
+}

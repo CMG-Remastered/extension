@@ -1,0 +1,88 @@
+/* CMG supplies the square poster, both buttons and the destination. */
+#pop-up-vue [data-tv-promo] .tv-promo-brief {display:none}
+@media (min-width:740px) {
+  #pop-up-vue dialog.cmg-dialog.popup-dialog[data-tv-promo][open] {
+    --offer-art:clamp(220px,58dvh,306px);
+    --offer-type:"TV Instrument",sans-serif;
+    display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
+    position:fixed;inset:0;margin:auto;box-sizing:border-box;
+    width:448px;max-width:calc(100vw - 40px);height:fit-content;max-height:calc(100dvh - 40px);
+    overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+    padding:0;background:var(--tv-panel);color:var(--tv-ink);
+    text-align:left;border:var(--tv-border);border-radius:16px;
+    box-shadow:0 20px 72px #0006,0 4px 16px #0002;
+    &::backdrop {background:light-dark(#13211970,#070907bc);backdrop-filter:blur(4px)}
+    & > .popup-dialog-image {display:none}
+    &[data-tv-promo=poster] {
+      width:calc(var(--offer-art) + 396px);grid-template-columns:var(--offer-art) minmax(0,1fr);
+      & > .popup-dialog-image {
+        display:block;grid-column:1;grid-row:1;width:100%;height:auto;aspect-ratio:1;
+        align-self:center;background-position:center;background-repeat:no-repeat;background-size:contain;
+      }
+      & > .popup-dialog-content {grid-column:2}
+    }
+    & > .popup-dialog-content {
+      display:flex;flex-direction:column;min-width:0;box-sizing:border-box;
+      position:relative;width:100%;height:auto;max-height:calc(100dvh - 42px);
+      padding:26px 28px 0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;
+      color:inherit;font:480 16px/1.45 var(--offer-type);text-align:left;overflow-wrap:anywhere;
+      & > :is(.dialog-title,p,.tv-promo-brief) {flex:none;margin:0;padding:0;white-space:normal}
+      & > .dialog-title {
+        color:inherit;font:670 23px/1.12 var(--offer-type);font-stretch:92%;
+        letter-spacing:-.035em;text-align:left;text-transform:none;text-wrap:balance;
+      }
+      & > .dialog-title + p {margin-top:12px;color:var(--tv-muted);font:inherit;text-wrap:pretty}
+      &:has(> .tv-promo-brief) > :is(.dialog-title,p) {display:none}
+      & > .tv-promo-brief {
+        display:grid;gap:8px;
+        & > div {
+          display:flex;align-items:center;gap:10px;color:var(--tv-ink);
+          font:540 15px/1.35 var(--offer-type);letter-spacing:-.01em;
+          &::before {
+            content:"";flex:0 0 17px;height:17px;background:var(--tv-muted);mask:var(--symbol) center/contain no-repeat;
+          }
+        }
+        & .tv-promo-prize {
+          color:var(--tv-accent);font-weight:670;font-size:16px;
+          --symbol:url("tv-icon:trophy");
+          &::before {background:currentColor}
+        }
+        & .tv-promo-name {
+          margin:0 0 12px;padding:0;text-transform:none;color:var(--tv-ink);
+          font:690 31px/1.08 var(--offer-type);font-stretch:94%;letter-spacing:-.033em;
+        }
+        & .tv-promo-start {
+          font-variant-numeric:tabular-nums;
+          --symbol:url("tv-icon:clock");
+        }
+        & .tv-promo-skill {--symbol:url("tv-icon:people")}
+        & .tv-promo-format {--symbol:url("tv-icon:arena")}
+      }
+    }
+    & .dialog-actions {
+      display:grid;grid-template-columns:minmax(100px,2fr) minmax(0,3fr);gap:12px;
+      position:sticky;inset:auto 0 0;flex:none;width:auto;height:auto;
+      margin:0;padding:24px 0;background:var(--tv-panel);text-align:left;
+      & a {display:flex;align-items:stretch;text-decoration:none;min-width:0;border-radius:8px}
+      & button.mdl-button {
+        display:flex;align-items:center;justify-content:center;gap:10px;
+        margin:0;padding:9px 12px;box-sizing:border-box;width:100%;min-width:0;
+        height:auto;min-height:44px;white-space:normal;word-break:normal;overflow-wrap:anywhere;
+        border:0;border-radius:8px;box-shadow:none;text-transform:none;
+        font:640 15px/1.25 var(--offer-type);letter-spacing:-.015em;
+        background:var(--tv-soft);color:var(--tv-ink);
+        &:hover {background:var(--tv-menu-hover)}
+        &:active {filter:brightness(.92)}
+        &.dark-button-primary {
+          background:var(--tv-accent);color:var(--tv-on-accent);
+          &:hover {background:color-mix(in srgb,var(--tv-accent),var(--tv-ink) 12%)}
+          &::before {
+            content:"";order:1;flex:0 0 15px;height:15px;background:currentColor;
+            mask:url("tv-icon:external") center/contain no-repeat;
+          }
+        }
+      }
+      & :is(a,button):focus-visible {outline:2px solid var(--tv-focus);outline-offset:3px}
+    }
+  }
+}

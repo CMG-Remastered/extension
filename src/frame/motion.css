@@ -1,0 +1,184 @@
+/* Loaded by both the dashboard frame and the host document. Keep animation
+   off the hit targets of timed actions. No handler waits for a transition. */
+.tv-copy-id.tv-copied > svg {
+  & > g {display:none}
+  & > path {display:inline}
+}
+/* Both the host and its dashboard can opt out independently of OS settings. */
+@media (prefers-reduced-motion:no-preference) {
+  :where(html:not([data-tv-reduce])) .tv-copy-id.tv-copied > svg > path {
+    stroke-dasharray:1;
+    animation:tv-copy-check 180ms ease-out;
+  }
+  @keyframes tv-copy-check {from {stroke-dashoffset:1}}
+
+  :where(html[data-tv-app],html[data-tv-view=native],[data-tv-panel],[data-tv-review]):where(:not([data-tv-reduce],[data-tv-reduce] *)) {
+    --tv-ease-out:cubic-bezier(.18,.78,.24,1);
+    --tv-feedback:background-color 130ms ease-out,color 120ms ease-out,border-color 130ms ease-out;
+  }
+
+  /* The fixed navigation stays in place across sections. */
+  html:where(:not([data-tv-reduce]))[data-tv-app] .cmg-shell .experience-header {
+    & .global-navigation > .nav-item {
+      transition:color 120ms ease-out;
+      & > .icon {transition:color 130ms ease-out}
+      &::before {transition:scale 165ms var(--tv-ease-out),opacity 120ms ease-out}
+      &:not(.active)::before {scale:0 1}
+      &:not(.active):is(:hover,:focus-visible)::before {scale:.54 1;opacity:.45}
+      &.active::before {animation:tv-underline-in 220ms var(--tv-ease-out)}
+    }
+    & :is(#current-game,.top-actions > button) {transition:var(--tv-feedback)}
+    & .top-actions > button > .icon {transition:scale 140ms var(--tv-ease-out)}
+    & .top-actions > button:enabled:active > .icon {scale:.87;transition-duration:60ms}
+  }
+  @keyframes tv-underline-in {from {scale:.22 1;opacity:.25}}
+  html:where(:not([data-tv-reduce]))[data-tv-app] {
+    & :is(.tv-platform,.tv-search,.tv-menu,.game-picker) :is(button,a),
+    & .cmg-shell :is(.competition-switch button,.quiet-button,.primary-button) {
+      transition:var(--tv-feedback);
+    }
+    & .tv-platform .quiet-button > svg:last-child {transition:translate 155ms var(--tv-ease-out)}
+    & .tv-platform .quiet-button:is(:hover,:focus-visible) > svg:last-child {translate:3px 0}
+  }
+
+  /* Align each entrance with where the item opens. Native dialogs and
+     popovers close immediately, including during an interrupted entrance. */
+  html:where(:not([data-tv-reduce]))[data-tv-app] :is(dialog.tv-search[open],dialog.tv-platform[open],#overlay-root .game-picker),
+  html:where(:not([data-tv-reduce]))[data-tv-view=native] dialog[open]:is(.tv-veto-history,.map-veto-dialog,[data-tv-match-dialog]),
+  :where(html:not([data-tv-reduce])) #chat-component[data-tv-panel=chat] dialog[open][class*="escalate-"][class*="-confirmation-dialog"],
+  :where(html:not([data-tv-reduce])) [data-tv-panel]:popover-open,
+  :where(html:not([data-tv-reduce])) [data-tv-review]:popover-open {
+    animation:tv-dialog-in 185ms var(--tv-ease-out);
+    &::backdrop {animation:tv-scrim-in 150ms ease-out}
+  }
+  @keyframes tv-dialog-in {from {opacity:.45;scale:.982;translate:0 7px}}
+  @keyframes tv-scrim-in {from {opacity:0}}
+  :where(html:not([data-tv-reduce])) [data-tv-panel=chat]:popover-open {
+    animation:tv-chat-in 265ms cubic-bezier(.22,.72,.18,1) backwards;
+    &::backdrop {animation-duration:210ms}
+  }
+  @keyframes tv-chat-in {from {opacity:0;translate:24px 0}}
+  /* Leave the transcript and scroll anchor in place as messages arrive.
+     Only reveal a newly opened list or conversation once. */
+  :where(html:not([data-tv-reduce])) #chat-component[data-tv-panel=chat]:popover-open {
+    & :is(.chat-search,.chat-textarea-container) {
+      transition:border-color 140ms ease,box-shadow 160ms ease;
+    }
+    & :is(.chat-search-icon,.chat-menu-button,.close-chat-window,.escalate-button,.chat-accordion-menu) {
+      transition:var(--tv-feedback);
+    }
+    & .chat-accordion-menu::after {transition:transform 190ms var(--tv-ease-out),color 140ms}
+    & .chat-accordion-menu::before {transition:background-color 140ms}
+    & .chat-accordion-menu.is-opened + .chat-accordion-content:not(:empty),
+    & .chat-menu-options {
+      animation:tv-chat-list-in 165ms var(--tv-ease-out);
+    }
+    & .chat-window:not(.minimized-window,.chat-panel-closed) .chat-window-messages {
+      animation:tv-thread-in 170ms var(--tv-ease-out);
+    }
+    & :is(.chat-textarea-send-message,.chat-textarea-translation-toggle) {
+      transition:var(--tv-feedback),opacity 140ms,scale 130ms var(--tv-ease-out);
+      &:is(.valid-input,.chat-textarea-translation-toggle):active {scale:.92}
+    }
+    & .chat-textarea-send-message::before {transition:translate 150ms var(--tv-ease-out)}
+    & .chat-textarea-send-message.valid-input:hover::before {translate:2px 0}
+    & .tv-chat-match-details span::after {transition:translate 150ms var(--tv-ease-out)}
+    & .tv-chat-match-details:is(:hover,:focus-visible) span::after {translate:1px -1px}
+  }
+  @keyframes tv-chat-list-in {from {opacity:0;translate:0 -4px}}
+  @keyframes tv-thread-in {from {opacity:.45;translate:6px 0}}
+  :where(html:not([data-tv-reduce])) [data-tv-panel=notifications]:popover-open {
+    animation-name:tv-notices-in;transform-origin:calc(100% - 32px) 0;
+  }
+  @keyframes tv-notices-in {from {translate:0 -5px;scale:.975}}
+  @keyframes tv-playlist-check {from {opacity:.3;scale:.65}}
+  @keyframes tv-ready-mark {from {opacity:0;translate:-7px 0}}
+  @keyframes tv-ready-line {from {transform:scaleX(0)}}
+  html:where(:not([data-tv-reduce])):is([data-tv-view=native],:has(> body > dialog[data-team-view-home])) dialog.skill-play-dialog[open][aria-labelledby=skill-play-ready-title] {
+    &::backdrop {animation:tv-scrim-in 135ms ease-out}
+    & #skill-play-ready-title::before {animation:tv-ready-mark 215ms ease-out}
+    & #skill-play-ready-title::after {
+      content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;
+      background:linear-gradient(90deg,var(--tv-green),transparent 80%);transform-origin:left;
+      animation:tv-ready-line 380ms cubic-bezier(.2,.8,.28,1);
+    }
+    & .skill-play-ready-accept {transition:background-color 100ms ease-out}
+  }
+  :where(html:not([data-tv-reduce])) [data-tv-panel]:popover-open {
+    & :is([data-tv-panel-close],.mdl-navigation__link,.chat-accordion-menu,.tv-chat-match-details) {
+      transition:var(--tv-feedback);
+    }
+    & [data-tv-panel-close]:is(:hover,:focus-visible) {background:var(--tv-soft);color:var(--tv-accent)}
+  }
+
+  html:where(:not([data-tv-reduce]))[data-tv-view=native] {
+    & :is(.tv-team-match,.tv-history-match,.tv-history-link,.game-nav[data-tv-links=open] .game-nav__item,
+        .tv-arena-actions > :is(a,button),.tv-match-filters select) {
+      transition:var(--tv-feedback);
+    }
+    & :is(.tv-team-match .tv-result-arrow,.tv-history-match > [aria-hidden],.tv-history-link span,.tv-map-review svg) {
+      transition:translate 165ms var(--tv-ease-out),color 130ms ease-out;
+    }
+    & .tv-team-match:is(:hover,:focus-visible) .tv-result-arrow,
+    & .tv-history-match:is(:hover,:focus-visible) > [aria-hidden],
+    & .tv-history-link:is(:hover,:focus-visible) span {translate:3px 0}
+    & .tv-room-map:is(:hover,:focus-visible) .tv-map-review svg {translate:2px -2px}
+    & .tv-map-review {transition:color 120ms ease-out}
+    & .skill-play-match-actions button:enabled:not([aria-disabled=true]),
+    & #skill-play-join-queue:enabled:not([aria-disabled=true]) {
+      transition:background-color 120ms ease-out,border-color 120ms ease-out;
+    }
+
+    & [data-tv-surface=lobby] {
+      & .tv-party-invite {transition:var(--tv-feedback)}
+      & .tv-party-invite::after,& .how-panel summary::after {transition:transform 175ms var(--tv-ease-out)}
+      & .invite-panel:not([data-tv-collapsed]):has(#skill-play-username:focus) {
+        @starting-style {opacity:.5;translate:0 -4px}
+        transition:opacity 140ms ease-out,translate 165ms var(--tv-ease-out);
+      }
+      & .player[data-tv-vacant]:has(.tv-slot-invite) {
+        transition:var(--tv-feedback);
+        & .player__avatar::before {transition:scale 160ms var(--tv-ease-out)}
+        &:is(:hover,:focus-within) .player__avatar::before {scale:1.18}
+      }
+      & .queue-panel .mode-card:not(.mode-card--readonly,.mode-card--unavailable,.skill-play-sign-in) {
+        transition:var(--tv-feedback),filter 140ms ease-out;
+        &::before,& .mode-card__size {transition:var(--tv-feedback)}
+        &.selected .mode-card__size::after {
+          animation:tv-playlist-check 145ms var(--tv-ease-out);
+        }
+      }
+    }
+  }
+}
+
+/* Component sheets also ship on their own. Stop only the effects they add,
+   preserving native controls, progress values and the static result marks. */
+html[data-tv-reduce] {
+  & .tv-arena-finish {display:none!important}
+  & .tv-award :is(.tv-cup-glint,.tv-guard-left,.tv-guard-right),
+  & .tv-odds-panel:popover-open,
+  & .tv-footer-path,
+  & .faq-article-top[aria-expanded=true] + .faq-article-content,
+  & [data-tv-panel=chat] [data-copied] svg > path,
+  & .tv-chat-rate::before,
+  & dialog[aria-labelledby=skill-play-ready-title] .ready-progress::before {animation:none!important}
+
+  & dialog[aria-labelledby=skill-play-ready-title] .ready-progress__fill,
+  & .game-nav[data-tv-links=open],
+  & .leaderboards-tab-bar::before,
+  & .tv-ranking-toggle input::before,
+  & [data-tv-surface=settings] .mdl-tabs__tab::after,
+  & .game-card-cover::after {transition:none!important}
+  & .arena-rank-badge__progress::-webkit-progress-value {transition:none!important}
+  & :is(.skill-play-stat-reset > button,.skill-play-stat-reset__button,.skill-play-stat-reset__link,button:has(+ dialog.statistics-reset-dialog))::before {transition:none!important;rotate:none!important}
+  & .tv-footer-top svg,
+  & .tournament-details-enroll-now-button::before {transition:none!important;translate:none!important}
+  & .tv-report-mark,
+  & .competition-desk:has(.tv-home-party) .competition-desk-route > .icon,
+  & .catalog-game .game-art-tile img {transition:none!important;transform:none!important}
+  & :is([data-tv-panel],[data-tv-review],[data-tv-promo]),&:is([data-tv-view=native],[data-tv-app]) {
+    & select::picker(select) {animation:none!important}
+    & select::picker-icon {transition:none!important}
+  }
+}

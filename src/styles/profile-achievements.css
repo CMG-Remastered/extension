@@ -1,0 +1,62 @@
+@media (min-width:768px) {
+  html[data-tv-view=native][data-tv-theme=light] #profile-page-container[data-tv-surface=profile] #achievements {
+    --tv-trophy-blend:screen;
+  }
+  html[data-tv-view=native] #profile-page-container[data-tv-surface=profile] #achievements {
+    & .achievements-header {
+      float:none;padding:0;margin:26px 0 16px;
+      & h5 {font:600 24px/1.3 var(--tv-font);letter-spacing:-.02em;text-transform:none;margin:0}
+      & p {color:var(--tv-muted);font:400 14px/1.5 var(--tv-font);margin:5px 0 0}
+    }
+    /* Vue wraps each collection and its show-all control in a plain div. */
+    & > div:has(> :is(.custom-achievements-container,.trophies-achievements-container)) {
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,204px),1fr));gap:16px;
+      & > * {width:auto;min-width:0;padding:0;float:none}
+    }
+    & :is(.custom-achievements,.trophies-achievements) {
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;
+      align-content:start;justify-items:center;row-gap:6px;box-sizing:border-box;
+      height:100%;min-height:190px;padding:10px 14px 18px;
+      background-color:light-dark(#fff,#212121);border:var(--tv-border);border-radius:8px;text-align:center;
+      & > .clearfix {display:none}
+      & > * {grid-column:1/-1;min-width:0;max-width:100%;overflow-wrap:anywhere}
+      & > :is(.fav-left,.fav-right) {grid-row:1;width:auto;padding:0;float:none}
+      & > .fav-left {grid-column:1;justify-self:start}
+      & > .fav-right {grid-column:2;justify-self:end}
+      & > .fav-right span,& > .fav-left span:not(dialog *) {
+        display:grid;place-items:center;float:none;margin:0;width:32px;height:32px;border-radius:6px;
+        &:hover {background:light-dark(#eef2ef,#ffffff0e)}
+        & > i.material-icons {color:var(--tv-ink);display:grid;place-items:center;width:20px;height:20px;font-size:0}
+        & > i.material-icons::before {font:600 14px/1 var(--tv-font);content:"i";border:1.5px solid;border-radius:50%;width:18px;line-height:16px}
+        & > i[mi-name=cancel]::before {content:"×";font-size:20px;font-weight:400;border:0}
+        & > i[mi-name=star]::before {color:light-dark(#8b5700,#f8c658);content:"★";font-size:19px;border:0}
+      }
+      & > :is(.custom-achievements-icon-background,.trophies-achievements-icon-background) {
+        background-image:none!important;
+        &:empty {display:none}
+        & img {width:96px;height:96px;object-fit:contain;margin:0;padding:0}
+      }
+      & > :is(.custom-achievements-name,.trophies-achievements-name,.custom-trophies-achievements-name) {
+        margin:2px 0 0;padding:0;color:light-dark(#19211d,#f7f7f7);font:600 16px/1.35 var(--tv-font);text-wrap:balance;
+      }
+      & > :is(.custom-achievements-date,.trophies-achievements-date,.custom-achievements-description) {
+        color:light-dark(#56625c,#c6c6c6);font:400 14px/1.45 var(--tv-font);margin:0;text-wrap:pretty;
+      }
+      & > .trophies-achievements-platform-img {
+        position:static;transform:none;border-radius:50%;margin-top:6px;
+        & img {display:block;margin:8px;width:20px;height:20px;object-fit:contain}
+      }
+      &.trophies-background-image {
+        background-color:light-dark(#ffffffe6,#161616cd);background-blend-mode:var(--tv-trophy-blend,multiply);
+      }
+    }
+    & .missions-show-all-button {
+      grid-column:1/-1;margin:0;display:flex;justify-content:center;
+      & button {
+        min-width:130px;min-height:40px;height:auto;padding:8px 16px;font:500 14px/1.4 var(--tv-font);
+        text-transform:none;color:light-dark(#19211d,#eee);background:transparent;border:1px solid light-dark(#a7b5ad,#ffffff35);border-radius:6px;box-shadow:none;
+        &:hover {color:var(--tv-accent);border-color:light-dark(#738379,#ffffff66)}
+      }
+    }
+  }
+}

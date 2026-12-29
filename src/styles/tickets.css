@@ -1,0 +1,102 @@
+/* Keep Vue's ticket rows, reply forms and mobile chat state intact. */
+html[data-tv-view=native] #tickets-page[data-tv-surface=tickets] {
+  width:min(1408px,94%,100% - 40px);
+  margin:0 auto;
+  padding:0 0 40px;
+  overflow-wrap:anywhere;
+  color:var(--tv-ink);
+
+  & .tickets-flexible-panels {
+    gap:clamp(24px,3vw,48px);
+    margin:0;
+  }
+  & :is(.my-tickets-panel,.ticket-component-panel) {
+    min-width:0;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+  }
+  & .my-tickets-panel>.col-xs-12 {padding:0}
+  & h1 {font:600 32px/1.3 var(--tv-heading);margin:0 0 20px;color:var(--tv-ink)}
+  & select {
+    max-width:100%;min-height:44px;padding:0 14px;
+    border:var(--tv-border);border-radius:8px;background:var(--tv-panel);
+    font:500 14px var(--tv-font);color:var(--tv-ink);
+  }
+  & .mdl-tabs__tab-bar {flex-wrap:wrap;height:auto;border-bottom:var(--tv-border);justify-content:flex-start}
+  & .mdl-tabs__tab {color:var(--tv-muted);min-width:0;font:500 14px/44px var(--tv-font);padding-inline:14px}
+  & .mdl-tabs__tab.is-active {color:var(--tv-accent)}
+  & .add-proof-container {min-height:44px;padding:0 14px;border:var(--tv-border);border-radius:8px;background:var(--tv-panel);color:var(--tv-ink)}
+  & .ticket-container {
+    padding:16px 50px 16px 16px;
+    background:transparent;border:none;border-radius:8px;
+    text-align:left;color:var(--tv-ink);
+  }
+  & .ticket-container:hover {background:var(--tv-soft)}
+  & .ticket-container.active-ticket {background:light-dark(#def3e2,#292929);box-shadow:inset 3px 0 var(--tv-accent)}
+  & .ticket-title {font:600 16px/1.4 var(--tv-font)}
+  & .ticket-time {font:400 13px/1.5 var(--tv-font);margin:4px 0;color:var(--tv-muted)}
+  & .ticket-container .ticket-description {
+    display:block;max-height:none;padding:0;word-break:normal;
+    font:400 14px/1.55 var(--tv-font);color:var(--tv-muted);
+  }
+  & .ticket-component-panel {width:60%;border-left:var(--tv-border);padding-left:clamp(24px,3vw,48px)}
+  & .ticket-chat-container {
+    min-height:0;background:transparent!important;color:var(--tv-ink);
+    & .ticket-chat-header {margin:0;padding:0 0 20px;background:none;border-bottom:var(--tv-border)}
+    & h3 {font:600 32px/1.3 var(--tv-heading);color:var(--tv-ink);margin:8px 0 0}
+    & .ticket-chat {background:transparent;padding:24px 0 0;overflow:auto}
+    & .ticket-single-post {padding:0;margin:0 0 20px;gap:14px}
+    & .poster-avatar {flex-basis:36px;margin:0;padding:0}
+    & .poster-avatar img {width:36px;height:36px;border-radius:50%}
+    & .ticket-single-post .ticket-content {
+      min-width:0;padding:0;background:transparent;
+      font:400 14px/1.75 var(--tv-font);
+    }
+    & .ticket-content-header {
+      gap:4px 12px;flex-wrap:wrap;margin:0 0 6px;
+      color:var(--tv-ink);font:600 15px/1.5 var(--tv-font);
+    }
+    & .not-poster .ticket-content-header {color:var(--tv-accent)}
+    & .ticket-chat-time {color:var(--tv-muted)!important;font:400 13px/1.5 var(--tv-font);margin:0}
+    & .ticket-content-description, & .ticket-content-description * {
+      color:var(--tv-ink);line-height:1.75;max-width:100%;
+    }
+    & .ticket-content-description a {color:var(--tv-accent);text-decoration:underline}
+    & .ticket-content-description pre {white-space:pre-wrap;background:var(--tv-soft)}
+    & .ticket-links {padding:0 0 0 50px!important;margin:0 0 24px;gap:8px}
+    & .quote-message {position:static;float:none;margin-top:10px}
+    & :is(.quote-message,.ticket-links a button,.closed-ticket-info) {
+      background:var(--tv-panel);border:var(--tv-border);color:var(--tv-ink);
+      border-radius:8px;font:500 14px/1.5 var(--tv-font);min-height:44px;
+    }
+    & .closed-ticket-info {margin:0 0 20px}
+    & .ticket-reply-box {height:auto;background:none;border:0}
+    & .ticket-reply-input {
+      display:block;box-sizing:border-box;background:var(--tv-panel);color:var(--tv-ink);
+      border:var(--tv-border);border-radius:8px;resize:vertical;
+      font:400 16px/1.5 var(--tv-font);min-height:100px;
+    }
+    & .ticket-reply-input::placeholder {color:var(--tv-muted)}
+    & :is(.escalate-button,.send-message-icon) {
+      border-radius:8px;background:var(--tv-accent);color:light-dark(#fff,#141414);
+      min-height:44px;min-width:44px;
+    }
+    & .send-message-icon {width:44px;height:44px}
+    & .send-message-icon:disabled {background:light-dark(#dfe5e1,#383838);color:var(--tv-muted)}
+    & .close-ticket-chat {min-height:44px;color:var(--tv-accent)}
+  }
+  & :focus-visible {outline:2px solid var(--tv-focus)!important;outline-offset:-2px}
+
+  @media(max-width:992px) {
+    /* Remove the inactive offscreen panel from the tab sequence. */
+    & .mobile-chat-background,
+    & .ticket-component-panel:not(.active-chat),
+    & :has(> .ticket-component-panel.active-chat)>.my-tickets-panel {display:none}
+    & .my-tickets-panel, & .ticket-component-panel.active-chat {
+      position:static;width:100%;padding:0;border:0;
+    }
+    & .ticket-chat-container h3 {font-size:29px}
+    & select {width:100%;font-size:16px}
+  }
+}

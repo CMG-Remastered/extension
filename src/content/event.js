@@ -1,0 +1,375 @@
+// Leave Vue's tournament data, countdown, enrollment and MDL tabs in place.
+// The shared native controller owns the surface attribute and its removal.
+function tvEvent() {
+  const page = document.querySelector('#tournament-details-page-container')
+  const title = page?.querySelector('#tournament-details-info-block .tournament-details-info-header h4')
+  if (!title?.textContent.trim() || !page.querySelector('.tournament-details-tabs')) return null
+  // CMG may render the schedule before its local-time component mounts.
+  // Only format an explicit event timestamp on the unmounted placeholder.
+  const start=page.querySelector('.time-info current-member-time[format*="LT"]')
+  const stamp=start?.getAttribute(':unix-timestamp')
+  if(/^\d{10}$/.test(stamp) && !start.textContent.trim() && !start.childElementCount) {
+    start.dataset.tvLocalTime=new Date(Number(stamp)*1000).toLocaleString(undefined,{
+      month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'
+    })
+  }
+  const reader=tvRulesReader(page,'event')
+  const bracket=tvEventBracket(page)
+  return {
+    root: page.closest('.page-content') || page,
+    destroy() {reader();bracket();start?.removeAttribute('data-tv-local-time')}
+  }
+}
+
+// CMG owns the draw, division toggles, navigation and match URLs. Search
+// the visible tree in place so a team can be followed through every round.
+function tvEventBracket(page) {
+  const panel=page.querySelector('#brackets')
+  if(!panel) return ()=>{}
+  const toolbar=document.createElement('div')
+  toolbar.className='tv-draw-tools'
+  toolbar.hidden=true
+  toolbar.innerHTML=`<label><input type="search" aria-label="Find team in bracket" placeholder="Find team" maxlength="90">
+    <output aria-live="polite"></output></label>
+    <button type="button" aria-label="Previous appearance" hidden></button>
+    <button type="button" aria-label="Next appearance" hidden></button>
+    <button type="button" hidden>My team</button>
+    <button type="button" class="tv-draw-path" aria-pressed="false" hidden>Team path</button>
+    <select aria-label="Jump to round" hidden></select>
+    <button type="button" class="tv-draw-current" title="Show one round at a time" aria-pressed="false" hidden>Round view</button>`
+  const [prev,next,mine,path,current]=toolbar.querySelectorAll('button')
+  const input=toolbar.querySelector('input')
+  const counter=toolbar.querySelector('output')
+  const jump=toolbar.querySelector('select')
+  const waiting=document.createElement('div')
+  waiting.className='tv-draw-wait'
+  waiting.textContent='Matchups will appear here when CMG posts the draw.'
+  const controls='.tournament-details-tab-bracket-buttons > div.mdl-button,.bracket-division-toggle'
+  const name=el=>el.textContent.trim()
+  let entries=[],matches=[],active,own,frame,rounds=[]
+  const teams=new Map()
+  const matchClass='.cmg-tournament-bracket-match-wrapper'
+  let traced,chosen,focused,hovered,expandedName,viewport,undecided,roundView
+  const url=row=>row?.querySelector('.bracket-team-name-wrapper a[href]')?.href
+  const edges=new Map()
+  // The native draw may include repeated round sizes and suppressed byes.
+  // Only connect a confirmed winner to the same linked team in its next match.
+  function trace(key) {
+    if(traced===key) return
+    for(const row of teams.get(traced)||[]) {
+      row.removeAttribute('data-tv-follow')
+      const edge=edges.get(row)
+      edge?.from.removeAttribute('data-tv-out')
+      edge?.to.removeAttribute('data-tv-in')
+    }
+    traced=key
+    for(const row of teams.get(key)||[]) {
+      row.dataset.tvFollow=''
+      const edge=edges.get(row)
+      if(!edge) continue
+      edge.from.dataset.tvOut=''
+      edge.to.dataset.tvIn=''
+    }
+  }
+  function closeName() {
+    expandedName?.removeAttribute('data-tv-full')
+    expandedName=null
+  }
+  function track(event) {
+    const target=event.type==='pointerout' || event.type==='focusout'?event.relatedTarget:event.target
+    const row=target?.closest?.('.cmg-tournament-bracket-team-wrapper')
+    const link=row && panel.contains(row)?url(row):null
+    if(event.type.startsWith('pointer')) hovered=link
+    else focused=link
+    // Inspecting an opponent in the focused view must not erase the path.
+    trace(pathKey||hovered||focused||chosen)
+    if(row===expandedName) return
+    closeName()
+    const label=link && row.querySelector('.bracket-team-name')
+    if(label && (label.scrollWidth>label.clientWidth+1 || label.scrollHeight>label.clientHeight+1)) {
+      row.dataset.tvFull=name(label)
+      expandedName=row
+    }
+  }
+  function navigation() {
+    jump.hidden=!viewport || !!pathKey || rounds.length<2 || (!roundView && viewport.scrollWidth<=viewport.clientWidth+1)
+    current.hidden=!undecided || !!pathKey || !!input.value.trim()
+    toolbar.hidden=!entries.length && jump.hidden
+  }
+  const resized=new ResizeObserver(navigation)
+  let pathKey
+  function showRound(col) {
+    roundView?.removeAttribute('data-tv-single')
+    roundView=col
+    if(col) col.dataset.tvSingle=''
+    panel.toggleAttribute('data-tv-round-view',!!col)
+    current.setAttribute('aria-pressed',String(!!col))
+    current.textContent=col?'Full bracket':'Round view'
+    current.title=col?'Show all rounds':'Show one round at a time'
+    jump.options[0].hidden=!!col
+    jump.selectedIndex=col?rounds.indexOf(col)+1:0
+    navigation()
+  }
+  function showPath(key) {
+    if(key && roundView) showRound(null)
+    pathKey=key
+    for(const el of panel.querySelectorAll('[data-tv-step]')) el.removeAttribute('data-tv-step')
+    for(const row of teams.get(key)||[]) {
+      const match=row.closest(matchClass)
+      match.dataset.tvStep=''
+      match.parentElement.dataset.tvStep=''
+    }
+    panel.toggleAttribute('data-tv-path',!!key)
+    path.setAttribute('aria-pressed',String(!!key))
+    path.textContent=key?'Full bracket':'Team path'
+    navigation()
+  }
+  function reveal(row) {
+    const viewport=row?.closest('.tournament-details-tab-bracket')
+    if(!viewport) return
+    const box=viewport.getBoundingClientRect(),target=row.getBoundingClientRect()
+    viewport.scrollBy({
+      left:target.left-box.left+(target.width-box.width)/2,
+      top:target.top-box.top+(target.height-box.height-40)/2,
+      behavior:document.documentElement.hasAttribute('data-tv-reduce') || matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'
+    })
+  }
+  function select(index,scroll) {
+    active?.removeAttribute('data-tv-hit')
+    active=matches[index]
+    if(active) active.dataset.tvHit=''
+    counter.textContent=active?(index+1)+' / '+matches.length:input.value.trim()?'No team':''
+    if(scroll && active) reveal(active)
+  }
+  function find(scroll,exact=false) {
+    const query=input.value.trim().toLowerCase()
+    matches=[]
+    for(const entry of entries) {
+      const found=query && (exact?entry.href===own?.closest('a').href:entry.key.includes(query))
+      entry.row.toggleAttribute('data-tv-found',!!found)
+      if(found) matches.push(entry.row)
+    }
+    prev.hidden=next.hidden=matches.length<2
+    const ids=new Set(matches.map(url))
+    chosen=query ? ids.size===1?url(matches[0]):null : own?.closest('a').href
+    path.hidden=!chosen || !teams.has(chosen) || !viewport
+    path.title=path.hidden?'':name(teams.get(chosen)[0].querySelector('.bracket-team-name'))
+    if(pathKey && (path.hidden || pathKey!==chosen)) showPath(null)
+    trace(chosen)
+    select(exact?matches.length-1:scroll?0:Math.max(0,matches.indexOf(active)),scroll)
+    navigation()
+  }
+  function advance(step) {
+    if(matches.length) select((matches.indexOf(active)+step+matches.length)%matches.length,true)
+  }
+  prev.onclick=()=>advance(-1)
+  next.onclick=()=>advance(1)
+  path.onclick=()=>{
+    const entering=!pathKey
+    showPath(entering?chosen:null)
+    const rows=teams.get(chosen)
+    if(!rows?.length) return
+    reveal(active || (entering?rows[0]:rows.at(-1)))
+  }
+  jump.onchange=()=>{
+    const round=rounds[jump.selectedIndex-1]
+    if(roundView && round) {
+      showRound(round)
+      viewport.scrollTop=0
+      return
+    }
+    reveal(round?.querySelector('[data-tv-found],.bracket-team-name-current') || round?.querySelector(matchClass))
+    jump.selectedIndex=0
+  }
+  current.onclick=()=>{
+    const previous=roundView
+    showRound(previous?null:undecided?.parentElement)
+    if(previous) reveal(previous.querySelector('[data-tv-found],.bracket-team-name-current') || previous.querySelector(matchClass))
+    else if(undecided) reveal(undecided)
+  }
+  mine.onclick=()=>{
+    if(!own) return
+    if(roundView) showRound(null)
+    input.value=name(own)
+    find(true,true)
+  }
+  input.oninput=()=>{
+    if(roundView) showRound(null)
+    find(true)
+  }
+  input.onkeydown=e=>{
+    if(e.key==='Enter') {e.preventDefault();advance(e.shiftKey?-1:1)}
+    if(e.key==='Escape' && input.value && !pathKey) {e.preventDefault();input.value='';find(false)}
+  }
+  function onKey(e) {
+    if(e.key==='Escape') {
+      closeName()
+      if(roundView) {e.preventDefault();current.click()}
+      else if(pathKey) {e.preventDefault();path.click()}
+    }
+    if(e.target.matches('[data-tv-draw-key]') && (e.key==='Enter' || e.key===' ')) {
+      e.preventDefault()
+      if(!e.repeat) e.target.click()
+    }
+  }
+  // CMG supplies a heading inside the first match. Keep it in the native
+  // markup and make the visible copy sticky across the entire round.
+  const cards=col=>[...col.querySelectorAll(':scope > '+matchClass)]
+  function describeRound(col,index,round,final,champion) {
+    const label=col.querySelector('.round-name')
+    const title=label && name(label) || 'Round '+(index+1)
+    col.dataset.tvRound=title
+    col.toggleAttribute('data-tv-title-match',final)
+    col.toggleAttribute('data-tv-champion',champion)
+    let heading=col.querySelector(':scope > .tv-draw-heading')
+    if(!heading) {
+      heading=document.createElement('div')
+      heading.className='tv-draw-heading'
+      heading.append(document.createElement('b'),document.createElement('span'),document.createElement('small'))
+      col.append(heading)
+    }
+    if(label) heading.setAttribute('aria-hidden','true')
+    else heading.removeAttribute('aria-hidden')
+    const text=[champion?'':String(index+1).padStart(2,'0'),title,
+      champion?'':final?'Title match':round.length===1?'1 match':round.length+' matches']
+    text.forEach((value,i)=>{
+      if(heading.children[i].textContent!==value) heading.children[i].textContent=value
+    })
+    const code=/^quarter[ -]?finals?$/i.test(title)?'QF':/^semi[ -]?finals?$/i.test(title)?'SF':'Match'
+    for(const [j,card] of round.entries()) {
+      if(champion) continue
+      const details=card.querySelector('.cmg-tournament-bracket-match-details')
+      if(details) details.dataset.tvSeries=final?'Final':code+' '+(j+1)
+      card.toggleAttribute('data-tv-decided',!!card.querySelector('.is-match-winner'))
+      card.toggleAttribute('data-tv-bye',[...card.querySelectorAll('.bracket-team-name')].some(team=>
+        !team.closest('a') && /^bye$/i.test(name(team))))
+    }
+  }
+  function refresh() {
+    frame=0
+    if(!panel.isConnected || !panel.classList.contains('is-active')) return
+    for(const button of panel.querySelectorAll(controls)) {
+      if(!button.hasAttribute('tabindex') && !button.hasAttribute('role')) {
+        button.tabIndex=0
+        button.setAttribute('role','button')
+        button.dataset.tvDrawKey=''
+      }
+      if(button.hasAttribute('data-tv-draw-key') && button.classList.contains('mdl-button'))
+        button.setAttribute('aria-pressed',String(button.classList.contains('bracket-color-button')))
+    }
+    const previous=pathKey
+    if(pathKey) showPath(null)
+    const previousRound=roundView
+    if(roundView) showRound(null)
+    closeName()
+    trace(null)
+    hovered=focused=null
+    teams.clear()
+    edges.clear()
+    for(const entry of entries) entry.row.removeAttribute('data-tv-found')
+    entries=[]
+    own=null
+    undecided=null
+    const trees=[...panel.querySelectorAll('.cmg-tournament-bracket')].filter(tree=>tree.getClientRects().length)
+    // Empty Vue app while the draw is pending. Don't overwrite division
+    // messages, errors or a loading state supplied by CMG.
+    const app=panel.querySelector('#tournament-details-bracket-app-vue')
+    if(app && !trees.length && !app.querySelector(':scope > :not(.tournament-details-tab-bracket-buttons,template)') &&
+       ![...app.childNodes].some(el=>el.nodeType===3 && name(el))) {
+      if(!waiting.isConnected) panel.append(waiting)
+    } else waiting.remove()
+    for(const tree of trees) {
+      const columns=[...tree.querySelectorAll(':scope > .cmg-tournament-bracket-round')]
+      const draw=columns.map(cards)
+      const champion=draw.at(-1)?.length===1 && !!draw.at(-1)[0].querySelector(':scope > .is-match-winner')
+      const last=columns.length-(champion?2:1)
+      const title=last>=0 && draw[last].length===1 &&
+        (champion || /^(?:grand )?finals?$/i.test(columns[last].querySelector('.round-name')?.textContent.trim()))
+      // Only fold a standalone winner under the final when at least four
+      // opening matches provide enough vertical space for the podium.
+      if(champion && title && draw[0].length>=4) tree.dataset.tvPodium=String(last+1)
+      else tree.removeAttribute('data-tv-podium')
+      for(const [i,col] of columns.entries()) {
+        describeRound(col,i,draw[i],title && i===last,i>last)
+        if(trees.length===1 && draw[0].length>8 && !undecided)
+          undecided=draw[i].find(card=>!card.hasAttribute('data-tv-decided') &&
+            card.querySelectorAll('.bracket-team-name-wrapper a[href]').length===2)
+        // Don't invent a path when the source omits a round or suppresses
+        // its connectors (for example, successive elimination rounds).
+        const to=draw[i+1]
+        const count=draw[i].length
+        col.dataset.tvLines=!to || col.querySelector('.hide-bracket-lines')?'none':
+          count && count===2*to.length?'pair':count===1 && to.length===1?'final':'none'
+        for(const team of col.querySelectorAll('.bracket-team-name-wrapper a[href] .bracket-team-name')) {
+          const row=team.closest('.cmg-tournament-bracket-team-wrapper')
+          if(!row) continue
+          if(team.classList.contains('bracket-team-name-current')) own=team
+          const href=team.closest('a').href
+          if(href) {
+            if(!teams.has(href)) teams.set(href,[])
+            teams.get(href).push(row)
+          }
+          entries.push({row,href,key:name(team).toLowerCase()})
+        }
+      }
+      if(trees.length===1 && draw[0]?.length>8 && !undecided) undecided=draw[last]?.[0]
+      for(const [index,col] of columns.entries()) {
+        if(col.dataset.tvLines==='none') continue
+        for(const [i,from] of draw[index].entries()) {
+          const winner=from.querySelector('.is-match-winner')
+          const id=url(winner)
+          if(!id) continue
+          const to=draw[index+1][Math.floor(i/2)]
+          if(to && teams.get(id)?.some(row=>row.closest(matchClass)===to)) edges.set(winner,{from,to})
+        }
+      }
+    }
+    mine.hidden=!own
+    rounds=trees.length===1?[...trees[0].querySelectorAll('[data-tv-round]')]:[]
+    const box=rounds[0]?.closest('.tournament-details-tab-bracket')
+    if(viewport!==box) {
+      resized.disconnect()
+      viewport=box
+      if(viewport) resized.observe(viewport)
+    }
+    if(jump.options.length!==rounds.length+1 || rounds.some((col,i)=>jump.options[i+1].text!==col.dataset.tvRound)) {
+      jump.replaceChildren(new Option('Jump to round',''),...rounds.map(col=>new Option(col.dataset.tvRound)))
+    }
+    if(toolbar.parentElement!==panel) panel.prepend(toolbar)
+    find(false)
+    if(previous && previous===chosen && !path.hidden) showPath(chosen)
+    else if(undecided && rounds.includes(previousRound)) showRound(previousRound)
+  }
+  const observer=new MutationObserver(records=>{
+    if(frame || !panel.classList.contains('is-active') || !records.some(r=>!toolbar.contains(r.target) &&
+      !r.target.closest?.('.tv-draw-heading') &&
+      !(r.type==='childList' && r.addedNodes.length===1 && !r.removedNodes.length && r.addedNodes[0].classList?.contains('tv-draw-heading')) &&
+      (r.type!=='attributes' || r.target.matches('#brackets,.cmg-tournament-bracket,.bracket-division-content,.bracket-team-name,.cmg-tournament-bracket-team-wrapper,.bracket-team-name-wrapper a,.mdl-button')))) return
+    frame=requestAnimationFrame(refresh)
+  })
+  panel.addEventListener('keydown',onKey)
+  const events=['pointerover','pointerout','focusin','focusout']
+  for(const type of events) panel.addEventListener(type,track)
+  observer.observe(panel,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','href'],characterData:true})
+  refresh()
+  return ()=>{
+    observer.disconnect()
+    cancelAnimationFrame(frame)
+    resized.disconnect()
+    trace(null)
+    closeName()
+    if(pathKey) showPath(null)
+    if(roundView) showRound(null)
+    for(const type of events) panel.removeEventListener(type,track)
+    panel.removeEventListener('keydown',onKey)
+    toolbar.remove()
+    waiting.remove()
+    for(const el of panel.querySelectorAll('[data-tv-draw-key]')) {
+      for(const attr of ['data-tv-draw-key','tabindex','role','aria-pressed']) el.removeAttribute(attr)
+    }
+    for(const heading of panel.querySelectorAll('.tv-draw-heading')) heading.remove()
+    for(const attr of ['data-tv-round','data-tv-lines','data-tv-hit','data-tv-found','data-tv-series',
+      'data-tv-title-match','data-tv-decided','data-tv-bye','data-tv-champion','data-tv-podium'])
+      for(const el of panel.querySelectorAll('['+attr+']')) el.removeAttribute(attr)
+  }
+}

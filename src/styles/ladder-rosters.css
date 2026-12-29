@@ -1,0 +1,218 @@
+/* CMG provides team tables at desktop width and duplicate roster cards below 992px. */
+html[data-tv-view=native] #match-details-page[data-tv-surface=ladderMatch] .teams-info-container {
+  --line:1px solid var(--tv-line);
+  --type:var(--tv-font,"TV Instrument",system-ui,sans-serif);
+  font:500 14px/1.4 var(--type);font-variant-numeric:tabular-nums;color:var(--tv-ink);
+  min-width:0;margin:28px 0 40px;
+  --team-panel:light-dark(#fff,#202120);
+  --roster-gap:clamp(12px,1.4vw,22px);
+  & .row {margin:0}
+  & :is(.col-md-12,.col-xs-12) {padding:0}
+  & .teams-row {background:var(--team-panel);margin:0;border:0;border-radius:10px 10px 0 0}
+  & .teams-row .left-team {
+    display:flex;align-items:center;gap:14px;margin:0;padding:18px var(--roster-gap);min-height:0;width:100%;float:none;
+  }
+  & .left-team > div:first-child {flex:none}
+  & .left-team :is(img,.team-logo-item,.disbanded-team-img) {
+    width:48px;height:48px;min-height:0;object-fit:cover;margin:0;box-shadow:none
+  }
+  & .left-team .team-info-item {
+    flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:3px 12px;margin:0;align-items:center;position:relative;
+    color:var(--tv-muted);font:475 14px/1.4 var(--type);
+  }
+  & .team-info-item h5 {
+    width:100%;margin:0;color:var(--tv-ink);font:645 clamp(20px,1.6vw,26px)/1.2 var(--type);
+    text-transform:none;letter-spacing:-.02em;overflow-wrap:anywhere;
+  }
+  & .team-info-item > a:has(h5) {width:100%}
+  & .team-info-item h5 a,& .team-info-item > a h5 {color:var(--tv-ink);display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+  & .team-info-item h5 a {font:inherit}
+  & .team-info-item .winner-or-loser {margin-left:auto;font:630 18px/1.3 var(--type);letter-spacing:-.015em;text-transform:none}
+  @media(min-width:900px) {
+    & .team-info-item:has(.winner-or-loser .tv-outcome) {
+      padding-right:160px;
+      & .winner-or-loser {
+        display:flex;align-items:center;justify-content:end;position:absolute;inset:0 0 0 auto;
+        font:660 24px/1.18 var(--type);font-variation-settings:"wdth" 92;
+      }
+      & .winner-or-loser :is(.winner,.loser) {display:flex;flex-direction:column;align-items:end;gap:2px}
+      & .tv-outcome {font:560 14px/1.4 var(--type);letter-spacing:normal}
+    }
+  }
+  & .winner {color:var(--tv-accent)}
+  & .loser {color:light-dark(#a02831,#ff9994)}
+  & .team-records {font-weight:540;color:var(--tv-ink)}
+  & .team-info-item > div:has(+ .team-records) {color:var(--tv-muted)}
+  & .team-info-item > div + .team-records {border-left:1px solid var(--tv-control-line);padding-left:12px}
+  & .vs-mobile {margin:24px 0;border-top:var(--line);height:0}
+  & .vs-mobile h5 {margin:-11px 0 0;font:600 16px/22px var(--tv-heading);color:var(--tv-muted)}
+  & .vs-mobile h5 span {padding:0 16px;background:var(--tv-canvas)}
+  & a:hover {color:var(--tv-accent)}
+  & :is(a,[tabindex]):focus-visible {outline:2px solid var(--tv-focus);outline-offset:2px}
+  /* Retain all eight columns on compact desktop windows. */
+  @media(min-width:900px) and (max-width:991px) {
+    & > .hidden-sm.hidden-xs:has(.team-table) {
+      display:block!important;
+      & tr.roster-row {display:table-row!important}
+      & ~ .row.visible-sm {display:none!important}
+    }
+  }
+  & .team-table {
+    table-layout:fixed;width:100%;min-width:0;margin:0;border:0;background:none;
+    border-collapse:separate;border-spacing:0;box-shadow:none;white-space:normal;
+  }
+  & .team-table :is(td,th) {
+    box-sizing:border-box;height:auto;white-space:normal;overflow-wrap:anywhere;text-align:left;
+    border:0;border-bottom:var(--line);color:var(--tv-ink);vertical-align:middle;text-transform:none;
+    padding:12px 8px;font:500 14px/1.4 var(--type);
+  }
+  & .team-table th {background:light-dark(#e9eee9,#282928);color:var(--tv-muted);font-size:13px;padding-block:9px}
+  & .team-table :is(th,td):first-child {width:20%;padding-left:var(--roster-gap)!important}
+  & .team-table th:nth-child(2) {width:21%}
+  & .team-table th:nth-child(5) {width:11%}
+  & .team-table th:nth-child(8) {width:11%}
+  & .team-table .elo-skill-level-block {
+    width:fit-content;min-width:58px;max-width:100%;gap:4px;
+    & .elo-skill-level {
+      background-clip:text;padding:0;font:595 14px/1.3 var(--type);text-transform:none;text-align:left;
+      color:var(--tv-ink);
+    }
+    /* CMG supplies each tier's hue as an inline background. Darken that
+       same hue on light panels without maintaining a second tier palette. */
+    & .elo-skill-level[style*="background-color: rgb("] {
+      color:transparent;
+      &:where(html[data-tv-theme=light] *) {filter:brightness(.5)}
+    }
+    @media(forced-colors:active) {
+      & .elo-skill-level[style] {color:CanvasText;filter:none}
+    }
+    & .elo-skill-sub-level {padding:0!important;gap:3px}
+    & .elo-skill-sub-level .level-dash {flex:1;height:3px;border-radius:2px;background:light-dark(#c9d1cb,#494c49)}
+    & .one .level-dash:first-child,& .two .level-dash:nth-child(2),& .three .level-dash:last-child {
+      background:light-dark(#344d3e,#d6dbd6)
+    }
+  }
+  @media(min-width:900px) and (max-width:1079px) {
+    & .team-table :is(th,td) {padding-inline:6px}
+    & .team-table th:nth-child(3),& .team-table th:nth-child(4) {width:10%}
+    & .team-table td:nth-child(4) {font-size:13px}
+    & .team-table th:nth-child(8) {width:11%}
+    & .team-table th {font-variation-settings:"wdth" 85}
+    & .team-table .username-row {gap:8px}
+    & .team-table .member-gamertag {font-size:13px}
+  }
+  /* Reserve the full height of CMG's 1255 × 72 banner before art loads.
+     Table rows can still grow for wrapped gamertags on narrow screens. */
+  & .team-table .roster-row {
+    --team-panel:light-dark(var(--tv-roster-light),#202120);
+    background-color:var(--team-panel);background-size:cover!important;
+    background-position:center;background-repeat:no-repeat;height:calc(100cqw * 72 / 1255 + 1px);
+  }
+  & .team-table .roster-row td {background:var(--team-panel)!important;padding-block:14px}
+  & .team-table .roster-row:last-child td {border-bottom:none}
+  & .team-table .roster-row:last-child td:first-child {border-radius:0 0 0 10px}
+  & .team-table .roster-row:last-child td:last-child {border-radius:0 0 10px}
+  & .team-table .roster-row:is(:hover,:focus-within) td {background:light-dark(var(--tv-roster-hover-light),#282a28)!important}
+  & .team-table .roster-row[style*="url("] {
+    /* Use the same dark backing as Arena, even while the image loads. */
+    color-scheme:dark;--tv-muted:#e8eeeb;--row-shade:#111714b8;--tv-social-filter:none;
+    &:is(:hover,:focus-within) {--row-shade:#18201db0}
+    & .elo-skill-level[style],& img[src*="/actia-svg.svg"] {filter:none}
+    & td {background:var(--row-shade)!important}
+    & td:first-child {
+      background:linear-gradient(90deg,transparent,var(--row-shade) 56px)!important;
+    }
+    & .circle {box-shadow:0 0 0 2px var(--team-panel)}
+    & .elo-skill-level-block {
+      background:var(--team-panel);border-radius:2px;box-shadow:0 0 0 4px var(--team-panel)
+    }
+  }
+  & .team-table .roster-row td:is(:nth-child(4),:nth-child(5)) {font-weight:595}
+  & .team-table :is(th,td):last-child {text-align:right;padding-right:var(--roster-gap)!important}
+  & .team-table .networks-icons {justify-content:flex-end;gap:3px}
+  /* The native card trigger belongs to the last cell. Give it a column
+     inside that cell so it never covers a social link or changes its order. */
+  &:has(.team-table .calling-card-info-cell .calling-card-info) .team-table {
+    & th:nth-child(8):last-child {
+      position:relative;width:calc(152px + var(--roster-gap));
+      &::before {
+        content:"Card";position:absolute;left:6px;top:50%;translate:0 -50%;
+        width:36px;text-align:center;
+      }
+    }
+    & td.calling-card-info-cell {position:relative;padding-left:48px}
+    & td.calling-card-info-cell .calling-card-info {inset:50% auto auto 8px;translate:0 -50%}
+    & .trophy-stats-container {white-space:nowrap}
+    @media(max-width:1199px) {
+      & th:nth-child(8):last-child {width:calc(134px + var(--roster-gap))}
+      & .networks-icons a.network-icon {width:26px;height:28px}
+      & :is(th,td):first-child {width:19%}
+      & th:nth-child(2) {width:18.5%}
+      & th:is(:nth-child(3),:nth-child(4),:nth-child(5)) {width:auto}
+      & .trophy-stats-container {gap:4px}
+      & tr.roster-row td:nth-child(5) {font-size:13px}
+    }
+  }
+  & .username-row,& .roster-member-header .left-part {display:flex;align-items:center;gap:12px}
+  & .username-row > div,& .roster-info {min-width:0;margin:0}
+  & .username-row > div:first-child {flex:none}
+  & .circle {width:36px;height:36px;object-fit:cover;margin:0}
+  & :is(.username-row,.roster-info) a {color:var(--tv-ink);font:600 15px/1.4 var(--type);overflow-wrap:anywhere}
+  & :is(.username-row,.roster-info) a:hover {color:var(--tv-accent)}
+  & :is(.username-row,.roster-info):has(img.user-status-elite) a[href*="/profile/"] {
+    color:light-dark(#715315,#ffda7c)
+  }
+  & .username-row > div:last-child > div:last-child,& .roster-info > span:last-child {
+    font:400 12px/1.4 var(--type);color:var(--tv-muted);margin-top:2px
+  }
+  & .gamertag-row,& .gamertag-row > span:first-child {min-width:0;max-width:100%}
+  & .member-gamertag {
+    display:flex;align-items:center;gap:6px;background:none!important;
+    padding:0;margin:0;height:auto;width:auto;max-width:100%;min-width:0;
+    white-space:normal;overflow-wrap:anywhere;word-break:normal;color:var(--tv-muted);font:400 14px/1.4 var(--type);
+  }
+  & .member-gamertag img {background:light-dark(#37493f,transparent);border-radius:3px;width:16px;height:16px;margin:0;flex:none}
+  & .trophy-stats-container {display:flex;align-items:center;justify-content:flex-start;gap:6px;font:500 14px/1.4 var(--type)}
+  & .trophy-stats-container img {width:22px;height:22px;margin:0;object-fit:contain}
+  & .team-table .trophy-stats-container > span {color:var(--tv-ink);font-weight:550}
+  & .networks-icons {display:flex;gap:6px;flex-wrap:wrap;padding:0;margin:0;flex:none}
+  & .networks-icons .clearfix {display:none}
+  & .no-links {font-size:0}
+  & .no-links i {display:none}
+  & .no-links::after {content:"\2014";font:400 14px/1.4 var(--type);color:var(--tv-muted)}
+  & .roster-item {
+    margin:0;padding:16px 0;border-radius:0;background:none!important;
+    border:0;border-top:var(--line);box-shadow:none;min-width:0;
+  }
+  /* Use the full native gamertag even on narrow phones. */
+  & .roster-item:has(.roster-member-header) .roster-member-header-mobile {display:none!important}
+  & .roster-item .roster-member-header {
+    display:flex!important;align-items:center;flex-wrap:wrap;gap:8px 16px;height:auto;
+    padding:0;margin:0;background:none!important;box-shadow:none;border:0;
+  }
+  & .roster-member-header .divider-triangle {display:none}
+  & .roster-member-header :is(.left-part,.right-part) {
+    padding:0;margin:0;background:none!important;height:auto;width:auto;min-width:0;max-width:100%;
+  }
+  & .roster-member-header .right-part {
+    flex:1 1 264px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  & .roster-item .roster-member-stats:not(.visible-xs) {
+    background:none;box-shadow:none;border:0;
+    margin:16px 0 0;padding:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+  }
+  & .roster-item .roster-member-stats:not(.visible-xs) > div {width:auto;margin:0;padding:0;min-width:0;text-align:left;align-items:flex-start}
+  & .member-stat-header {color:var(--tv-muted);font:400 13px/1.4 var(--type);text-transform:none;margin:0 0 4px}
+  & .member-stat-value {color:var(--tv-ink);font:600 16px/1.4 var(--type);overflow-wrap:anywhere}
+  & .member-trophies {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:4px}
+  & .member-trophies .trophy-stats-container {width:auto;padding:0;margin:0;min-width:0}
+  & .roster-member-stats .member-stat-value-wrapper {justify-content:flex-start}
+  & .roster-item:has(.roster-member-stats.hidden-xs) .roster-member-stats.visible-xs {display:none!important}
+  & .roster-item .roster-member-stats.hidden-xs {display:grid!important}
+  @media(max-width:600px) {
+    & .teams-row .left-team {gap:12px}
+    & .team-info-item h5 {font-size:18px}
+    & .team-info-item .winner-or-loser {font-size:14px;margin-left:0}
+    & .roster-item .roster-member-stats.hidden-xs {grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+}

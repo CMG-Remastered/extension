@@ -1,0 +1,248 @@
+/* The lobby sends rank after the other stats. Give each block its own
+   place without moving Vue's nodes or replacing its progress element. */
+html[data-tv-view=native] #skill-play-game-vue [data-tv-surface=lobby] .sidebar {
+  container:arena-sidebar / inline-size;
+}
+html[data-tv-view=native] #skill-play-game-vue [data-tv-surface=lobby] .sidebar > .stats-panel {
+  --record-loss:light-dark(#77867f,#89948e);
+  --rank-color:var(--tv-accent);
+  order:-1;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
+  gap:0;min-width:0;padding-top:0!important;font-variant-numeric:tabular-nums;
+  & > * {grid-column:1/-1;min-width:0}
+  & > h2 {
+    grid-row:1;display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    font:640 20px/1.25 var(--tv-font)!important;margin:0 0 18px!important;
+    &[data-tv-games]::after {
+      content:attr(data-tv-games);font:520 13px/1.35 var(--tv-font);
+      color:var(--tv-muted);letter-spacing:normal;text-transform:none;
+    }
+  }
+  & .stats-row {
+    display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;
+    margin:0;gap:8px;border:0;padding:0;text-align:left;
+    & > div {min-width:0;border:0;padding:0;gap:3px;display:flex;flex-direction:column}
+    & small {font:500 13px/1.35 var(--tv-font);color:var(--tv-muted);text-transform:none}
+    & strong {margin:0;font:650 22px/1.15 var(--tv-font);color:var(--tv-ink);letter-spacing:-.02em;overflow-wrap:anywhere}
+  }
+
+  /* Prefer CMG's actual emblem. Unranked players keep the season position or XP. */
+  & > :is(.sp-row,.arena-rank-badge,.stats-row--single-column,.stats-row--two-columns:not(.stats-row--streaks)) {
+    grid-row:2;margin:0;
+  }
+  & .stats-row--two-columns:not(.stats-row--streaks) > div:last-child {text-align:right}
+  & .sp-row {
+    padding:0;
+    & small {font:500 13px/1.35 var(--tv-font);color:var(--tv-muted);text-transform:none}
+    & strong {font:650 21px/1.2 var(--tv-font);color:var(--tv-ink)}
+  }
+  & .arena-rank-badge--progress {
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 11px;
+    grid-template-rows:minmax(18px,auto) minmax(26px,auto);align-items:center;
+    /* CMG uses the same badge filenames for Elo and XP. Keep the meter
+       in the badge's palette and reserve green for wins. */
+    &:has(> img[src*="/rookie-"]) {--rank-color:light-dark(#616967,#c2c8c6)}
+    &:has(> img[src*="/prospect-"]) {--rank-color:light-dark(#07796f,#60d6ca)}
+    &:has(> img[src*="/challenger-"]) {--rank-color:light-dark(#086ba0,#63c4ff)}
+    &:has(> img[src*="/contender-"]) {--rank-color:light-dark(#b83447,#ff7c89)}
+    &:has(> img[src*="/elite-"]) {--rank-color:light-dark(#8438b1,#cd91ff)}
+    &:has(> img[src*="/top-100."]) {--rank-color:light-dark(#976509,#f3c15b)}
+    & .arena-rank-badge__icon {
+      grid-area:1/1/3/2;width:clamp(36px,18cqi,58px);height:auto;aspect-ratio:1;object-fit:contain;
+    }
+    & .arena-rank-badge__details {display:contents}
+    & .arena-rank-badge__caption,& .arena-rank-badge__hint {
+      color:var(--tv-muted);text-transform:none;font:500 13px/1.4 var(--tv-font)
+    }
+    & .arena-rank-badge__caption {grid-area:1/2;align-self:start}
+    & .arena-rank-badge__details strong {
+      grid-area:2/2;align-self:start;font:665 clamp(17px,7cqi,22px)/1.25 var(--tv-font);
+      color:var(--tv-ink);text-transform:none;letter-spacing:-.025em;overflow-wrap:anywhere;text-wrap:balance;
+    }
+    & .arena-rank-badge__progress {
+      grid-column:1/-1;display:block;appearance:none;
+      width:100%;height:6px;margin:12px 0 0;border:0;border-radius:3px;overflow:hidden;
+      background:var(--tv-line);box-shadow:none;--rank-progress-fill:var(--rank-color);
+      &::-webkit-progress-bar {background:transparent}
+      &::-webkit-progress-value {background:var(--rank-progress-fill);border-radius:3px}
+      @media (prefers-reduced-motion:no-preference) {
+        &::-webkit-progress-value {transition:width 220ms ease-out}
+      }
+    }
+    & .arena-rank-badge__hint {grid-column:1/-1;text-align:left;margin-top:7px}
+  }
+  &:has(> .arena-rank-badge--progress):has(> .stats-row--single-column) {
+    --rating-height:clamp(30px,11cqi,36px);
+    grid-template-columns:auto minmax(0,1fr) auto;
+    & > .arena-rank-badge--progress {
+      grid-template-columns:subgrid;align-self:start;
+      grid-template-rows:19px minmax(var(--rating-height),auto);
+      & .arena-rank-badge__caption,& .arena-rank-badge__details strong {padding-right:6px}
+      & .arena-rank-badge__details strong {font-size:clamp(19px,7.5cqi,24px);line-height:var(--rating-height)}
+    }
+    & > .stats-row--single-column {
+      grid-area:2/3;align-self:start;z-index:1;max-width:9ch;
+      & > div {text-align:right;gap:0}
+      & small {line-height:19px}
+      & strong {font:650 var(--rating-height)/1 var(--tv-heading);letter-spacing:.015em}
+    }
+  }
+
+  /* The two swatches match the two arcs. If CMG has no record, keep
+     the native text and don't draw a zero-percent chart. */
+  & > .stats-row:not(.stats-row--two-columns,.stats-row--single-column,.stats-row--streaks) {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;
+    margin:18px 0;gap:6px;
+    & > div {flex-direction:column-reverse;align-items:flex-start;gap:4px}
+    & strong {font:650 clamp(28px,11cqi,36px)/1 var(--tv-heading);letter-spacing:0}
+    & > div:last-child {align-items:center;justify-content:center;justify-self:end}
+  }
+  &:has(> h2[data-tv-games]) > .stats-row:not(.stats-row--two-columns,.stats-row--single-column,.stats-row--streaks) {
+    /* The two totals form a legend for the win-rate ring. Reserve one
+       shared numeric edge even when either count has thousands separators. */
+    grid-template-columns:minmax(0,1fr) auto;grid-template-rows:repeat(2,1fr);
+    column-gap:clamp(16px,8cqi,24px);row-gap:0;
+    & > div:nth-child(-n+2) {
+      grid-column:1;flex-direction:row;align-items:center;justify-content:space-between;
+      & strong {font-size:clamp(23px,9cqi,28px)}
+    }
+    & > div:nth-child(-n+2) small {
+      display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--tv-ink);
+      &::before {content:"";width:9px;height:4px;border-radius:2px;background:var(--tv-accent)}
+    }
+    & > div:nth-child(2) small::before {background:var(--record-loss)}
+    & > div:last-child {
+      grid-area:1/2/3/3;position:relative;width:clamp(72px,29cqi,86px);aspect-ratio:1;gap:1px;
+      & strong {font:670 clamp(18px,6.5cqi,21px)/1.15 var(--tv-font);letter-spacing:-.03em}
+      & small {font-size:12px}
+      &::before {
+        content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+        --cut:min(1%,var(--tv-win-split) / 4,(100% - var(--tv-win-split)) / 4);
+        background:conic-gradient(transparent var(--cut),var(--tv-accent) var(--cut) calc(var(--tv-win-split) - var(--cut)),
+          transparent 0 calc(var(--tv-win-split) + var(--cut)),var(--record-loss) 0 calc(100% - var(--cut)),transparent 0);
+        mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));
+      }
+    }
+  }
+  & .stats-row--streaks {
+    border-top:var(--tv-border);padding-top:14px;grid-auto-flow:row;
+    grid-template-columns:minmax(0,1fr);grid-auto-columns:auto;gap:10px;
+    & > div {flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+    & small {
+      display:flex;align-items:center;gap:8px;
+      &::before {
+        content:"";width:17px;height:17px;flex:none;background:currentColor;
+        mask:var(--stat-mark,url("tv-icon:streak")) center/contain no-repeat;
+      }
+    }
+    & > div:only-child,& > div:nth-child(2) {--stat-mark:url("tv-icon:best-streak")}
+    & > div:nth-child(3) {--stat-mark:url("tv-icon:chart")}
+    & strong {font-size:16px;text-align:right}
+  }
+  /* Only the reset component goes last. Its dialog stays with the trigger. */
+  & > :is(.skill-play-stat-reset,.skill-play-stat-reset-box,.skill-play-stat-reset__button,
+          .skill-play-stat-reset__link,:has(.skill-play-stat-reset,button.skill-play-stat-reset__button,dialog.statistics-reset-dialog)) {
+    order:1;margin:0;text-align:start;
+  }
+  &:has(> .stats-row--streaks) {
+    & > .stats-row--streaks {padding-bottom:14px;border-bottom:var(--tv-border)}
+    --tv-reset-gap:12px;
+  }
+  &:has(.skill-play-stat-reset__button,.skill-play-stat-reset__link,dialog.statistics-reset-dialog) {padding-bottom:10px!important}
+  @container arena-sidebar (min-width:610px) {
+    &:has(> :is(.arena-rank-badge,.sp-row,.stats-row--two-columns:not(.stats-row--streaks),.stats-row--single-column)) {
+      grid-template-columns:auto minmax(0,1fr) auto 48%;
+      & > :is(.arena-rank-badge,.sp-row,.stats-row--two-columns:not(.stats-row--streaks)) {grid-column:1/4}
+      &:not(:has(.arena-rank-badge)) > .stats-row--single-column {grid-column:1/4}
+      & > .stats-row:not(.stats-row--two-columns,.stats-row--single-column,.stats-row--streaks) {
+        --record-inset:clamp(12px,calc(10cqi - 50px),28px);
+        grid-area:2/4;margin:0 0 0 var(--record-inset);padding:0 0 0 var(--record-inset);border-left:var(--tv-border);
+      }
+      & > .stats-row--streaks {grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px 36px;margin-top:18px}
+      & > .stats-row--streaks > div {justify-content:flex-start}
+    }
+  }
+}
+
+/* Keep record management in the lobby. CMG also inserts the control in
+   the match overview, the viewer's own record cell and the rankings. */
+html[data-tv-view=native] :is([data-tv-surface=room],[data-tv-surface=arenaSection]) {
+  & :is(.skill-play-stat-reset-box,.skill-play-stat-reset):not(:has(dialog[open])),
+  & button:is(.skill-play-stat-reset__link,.skill-play-stat-reset__button):not(dialog *) {display:none!important}
+}
+
+/* Never obscure a confirmation that's already open when the view changes. */
+html[data-tv-view=native] :is(#skill-play-game-vue [data-tv-surface=lobby],[data-tv-surface=room],[data-tv-surface=arenaSection]) {
+  & .skill-play-stat-reset-box {
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:4px 16px;margin:12px 0 20px;padding:6px 0;border:0;border-block:var(--tv-border);
+    color:var(--tv-muted);background:none;border-radius:0;text-align:start;
+    & > span {font:500 14px/1.5 var(--tv-font);overflow-wrap:anywhere}
+    & .skill-play-stat-reset {max-width:100%;min-width:0}
+  }
+  & :is(.skill-play-stat-reset > button,button.skill-play-stat-reset__button,
+        button.skill-play-stat-reset__link,button:has(+ dialog.statistics-reset-dialog)):not(dialog *) {
+    display:inline-flex;align-items:center;justify-content:flex-start;gap:8px;
+    box-sizing:border-box;width:fit-content;min-width:0;max-width:100%;min-height:44px;height:auto;
+    padding:8px 0;margin:var(--tv-reset-gap,0px) 0 0;border:0!important;background:none!important;box-shadow:none!important;
+    border-radius:5px;
+    color:var(--tv-muted)!important;font:540 14px/1.4 var(--tv-font);cursor:pointer;
+    white-space:normal;overflow-wrap:anywhere;letter-spacing:normal;text-align:start;text-transform:none;text-decoration:none;
+    &::before {
+      content:"";width:17px;height:17px;flex:none;background:currentColor;
+      mask:url("tv-icon:reset") center/contain no-repeat;
+    }
+    &:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) {
+      color:var(--tv-ink)!important;text-decoration:underline;text-underline-offset:4px;
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      &::before {transition:rotate 180ms ease-out}
+      &:enabled:not([aria-disabled=true]):is(:hover,:focus-visible)::before {rotate:-42deg}
+    }
+    &:focus-visible {outline:2px solid var(--tv-focus);outline-offset:4px}
+    &:is(:disabled,[aria-disabled=true]) {cursor:not-allowed;opacity:.65}
+    &[hidden] {display:none!important}
+  }
+  & dialog.cmg-dialog.statistics-reset-dialog[open] {
+    --reset-inset:clamp(16px,4vw,26px);
+    box-sizing:border-box;width:min(480px,calc(100vw - 32px));height:fit-content;min-height:0;max-height:calc(100dvh - 40px);
+    overflow:auto;padding:0;margin:auto;inset:0;position:fixed;
+    border:var(--tv-border);border-radius:14px;box-shadow:var(--tv-menu-shadow);
+    background:var(--tv-panel);color:var(--tv-ink);text-align:start;font:500 15px/1.5 var(--tv-font);
+    &::backdrop {background:#060b08a8}
+    & .dialog-title {
+      text-transform:none;text-align:start;color:var(--tv-ink);margin:0;
+      font:660 22px/1.25 var(--tv-font);letter-spacing:-.025em;padding:var(--reset-inset) var(--reset-inset) 12px;
+    }
+    & .dialog-content {height:auto;min-height:0;max-height:none;margin:0;text-align:start;padding:0 var(--reset-inset) var(--reset-inset);overflow-wrap:anywhere}
+    & .dialog-content p {color:var(--tv-muted);font:inherit;margin:0 0 10px}
+    & .dialog-content .trophy-reset-warning {color:var(--tv-negative);gap:8px}
+    & .reset-all-games-block {background:var(--tv-soft)}
+    & .reset-games-block {
+      align-items:stretch;justify-content:flex-start;min-height:0;height:auto;margin:12px 0 0;
+      & label {width:100%;min-height:0;height:auto;white-space:normal;box-sizing:border-box}
+      & .mdl-checkbox > input + .reset-all-games-text-content {padding-left:42px}
+      & .reset-arena-logo + .reset-all-games-text-content {padding-left:14px}
+      & label:not(.mdl-checkbox) > .reset-arena-logo {margin-left:0}
+      & .reset-arena-logo {display:inline-grid;justify-items:center;gap:4px}
+      & .reset-arena-logo img {height:auto;max-height:58px;max-width:68px;object-fit:contain}
+      & .reset-arena-logo .reset-arena-badge {
+        position:static;white-space:nowrap;background:none;padding:0;
+        color:var(--tv-accent);font:680 11px/1.4 var(--tv-font);letter-spacing:.05em;
+      }
+      & .reset-label-title {color:var(--tv-ink);font:600 16px/1.4 var(--tv-font)}
+      & .reset-label-info {color:var(--tv-muted);font:500 14px/1.4 var(--tv-font)}
+    }
+    & .dialog-actions {
+      position:static;display:flex;flex-wrap:wrap;flex-direction:row-reverse;margin:0;height:auto;
+      gap:10px;padding:16px var(--reset-inset);border-top:var(--tv-border);
+      & > div {flex:1 1 102px;min-width:0;padding:0;border:0}
+      & > div:first-child button:enabled {color:var(--tv-negative)}
+      & button {
+        width:100%;min-width:0;min-height:44px;height:auto;padding:9px 12px;
+        white-space:normal;overflow-wrap:anywhere;text-transform:none;font:600 15px/1.4 var(--tv-font);
+        color:var(--tv-ink);background:var(--tv-soft);border:0;border-radius:7px;box-shadow:none;
+        &:enabled:hover {background:var(--tv-menu-hover)}
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+/* Keep the site's banner, grids, visibility rules and interactive elements. */
+html[data-tv-view] #team-profile-page[data-team-id] {
+  --tv-active: 1;
+  --tv-lime: var(--tv-accent,#8aff80);
+  --tv-line: var(--tv-control-line,#414143);
+  --tv-panel: light-dark(#fff,#292929);
+  --tv-type: "TV Instrument", "Segoe UI", Arial, sans-serif;
+  background-color: var(--tv-canvas,#1a1a1a);
+
+  & .profile-header {
+    box-shadow: inset 0 -85px 85px -35px var(--tv-canvas,#1a1a1a);
+  }
+
+  & .team-profile-top-info {
+    background-color: light-dark(#fff,#202021) !important;
+    border-bottom: 1px solid var(--tv-line);
+  }
+
+  & .team-type-info, & .stat-header, & .profile-header-text {
+    font: 700 12px/1.4 var(--tv-type);
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--tv-muted,#bec0c3);
+  }
+
+  & .profile-header-data {
+    background: linear-gradient(108deg, light-dark(#ffffffed,#202021fa) 45%, light-dark(#ffffffed,#202021db));
+    box-shadow: inset 3px 0 var(--tv-lime);
+    border-radius: 6px;
+  }
+
+  & .profile-avatar img.circle {
+    box-shadow: 0 0 0 3px light-dark(#fff,#202021), 0 0 0 5px var(--tv-lime);
+  }
+
+  & .profile-header-name {
+    color: var(--tv-ink,#fafafa);
+    font: 800 clamp(24px, 3vw, 44px)/1.1 "TV Barlow", "Arial Narrow", var(--tv-type);
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+    text-shadow: none;
+  }
+
+  & .profile-header-gamertags, & .stat-small-desc {
+    color: var(--tv-muted,#bec0c3);
+    font-family: var(--tv-type);
+  }
+
+  & .profile-page-stats-block {
+    background: var(--tv-panel);
+    border-radius: 6px;
+    box-shadow: inset 0 1px var(--tv-line);
+  }
+
+  & .stats-col-wrapper, & .stats-col-container {
+    background-color: transparent;
+    border-color: var(--tv-line);
+  }
+
+  & .stat-contents h3:not(.profile-page-recent-matches) {
+    font: 750 clamp(18px, 2vw, 30px)/1.2 var(--tv-type);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.03em;
+    color: var(--tv-ink,#fafafa);
+  }
+
+  & .career-wrapper .stat-small-desc, & .team-type-info {
+    color: var(--tv-lime);
+  }
+
+  & .roster-col .description h5 {
+    font: 800 22px/1.2 var(--tv-type);
+    color: var(--tv-ink,#fafafa);
+  }
+
+  & .roster-col .description p, & .roster-info > span {
+    color: var(--tv-muted,#bec0c3);
+  }
+
+  & .roster-item {
+    background-color: var(--tv-panel);
+    border-color: var(--tv-line);
+    border-radius: 6px;
+  }
+
+  & .roster-member-header, & .roster-member-header-mobile {
+    background: light-dark(#e7ede8,#303031);
+    color: var(--tv-ink,#fafafa);
+    border-color: var(--tv-line);
+  }
+
+  & .roster-item a[href*="/profile/"] {
+    font: 700 16px/1.3 var(--tv-type);
+    color: var(--tv-ink,#fafafa);
+    &:hover, &:focus-visible {
+      color: var(--tv-lime);
+      text-decoration: underline;
+    }
+  }
+
+  & :is(a, button):focus-visible {
+    outline: 2px solid var(--tv-lime);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    & .roster-item a[href*="/profile/"] { transition: color 140ms ease; }
+  }
+}

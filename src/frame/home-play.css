@@ -1,0 +1,47 @@
+.cmg-shell #workspace .competition-desk {
+  --lime:#8fff85;
+  /* Keep feedback on the arrow. The party and its action are separate
+     targets, even when the roster wraps to a second line. */
+  & .competition-desk-route {
+    &::before {content:none}
+    & > .icon {
+      box-sizing:border-box;padding:7px;border-radius:50%;width:42px;height:42px;
+      transform:none;transition:none;
+    }
+    &:is(:hover,:focus-visible) > .icon {background:#142116;color:var(--tv-green)}
+    &:focus-visible {outline:2px solid #142116;outline-offset:3px}
+    @media(prefers-reduced-motion:no-preference) {
+      &:where(html:not([data-tv-reduce]) *) > .icon {transition:color 140ms,background-color 140ms,transform 180ms cubic-bezier(.2,.75,.25,1)}
+      &:where(html:not([data-tv-reduce]) *):is(:hover,:focus-visible) > .icon {transform:translateX(3px)}
+    }
+  }
+  & .competition-desk-arena-block:has(.tv-home-party) > .competition-desk-route {border-bottom:0}
+  & .tv-home-party {
+    display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding:8px 0 24px;min-width:0;
+  }
+  & .tv-home-members {
+    display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;color:#152216;min-width:0;
+    font:560 15px/1.4 var(--sans);letter-spacing:-.015em;
+    & strong {font-weight:720;padding-right:14px;border-right:1px solid #14211645}
+    & span {display:inline-flex;position:relative;gap:8px;align-items:center;overflow-wrap:anywhere;min-width:0}
+    & span + span {margin-left:3px}
+    & i {
+      display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;overflow:hidden;
+      font:670 14px/1 var(--sans);color:#152216;background:#15221618;
+      & img {width:100%;height:100%;object-fit:cover}
+      & .icon {color:inherit;width:18px;height:18px}
+    }
+    & span > svg {
+      position:absolute;top:-3px;left:17px;box-sizing:border-box;padding:2px;border-radius:50%;
+      background:#152216;color:var(--tv-green);box-shadow:0 0 0 2px var(--tv-green);
+    }
+  }
+  & .tv-home-party button {
+    display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:0 16px;
+    border:0;border-radius:7px;cursor:pointer;background:#142116;color:#fff;
+    font:590 14px/1.4 var(--sans);letter-spacing:-.01em;
+    &:hover {background:#273b2b}
+    &:focus-visible {outline:2px solid #142116;outline-offset:3px}
+  }
+  & .tv-home-party .icon {margin:0;color:var(--tv-green)}
+}

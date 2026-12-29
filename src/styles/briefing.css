@@ -1,0 +1,117 @@
+/* A CMG match sheet: match and stake above, rules and the next team action below.
+ * Craft direction informed by unslop by Damir Sokolovsky, CC BY 4.0. */
+.modal.experience-dialog.listing-match-sheet{--briefing-side:300px;--briefing-gap:32px;width:1040px;padding:0;background:#272827;scrollbar-width:thin;scrollbar-gutter:auto;isolation:isolate}
+.listing-match-sheet>.dialog-header{top:0!important;min-height:64px;margin:0!important;padding:12px 88px 12px 32px!important;background:#272827!important;box-shadow:none;border-bottom:1px solid #ffffff0c}
+.listing-match-sheet>.dialog-header h2{display:flex;align-items:center;gap:16px;font:500 15px/1.5 var(--sans);letter-spacing:0;color:#d4d6d2}
+.listing-match-sheet>.dialog-header h2:before{content:"";display:block;width:44px;height:16px;flex:none;background:url('public/assets/cmg-logo.png') left center/contain no-repeat;opacity:.85}
+.listing-match-sheet>.dialog-header .modal-close{top:10px;right:20px!important}
+.listing-match-identity{display:grid;grid-template-columns:minmax(0,1fr) var(--briefing-side);gap:var(--briefing-gap);position:relative;isolation:isolate;padding:32px;background:#20221f;border-bottom:1px solid #ffffff0c}
+.listing-match-identity:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('public/assets/cmg-camo.svg') 70% 50%/480px 320px;opacity:.18;mask-image:linear-gradient(100deg,transparent 20%,#000 70%)}
+.listing-match-sheet .listing-match-context{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;margin:0;padding:0;border:0;min-width:0}
+.listing-match-sheet .listing-match-context>.eyebrow{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin:0;font:400 14px/1.5 var(--sans);letter-spacing:0;text-transform:none;color:#bec2ba}
+.listing-match-ladder{color:#bec2ba}
+.listing-match-ladder{color:#a9afa3}
+.listing-match-sheet .listing-match-context h3{margin:0;max-width:100%;font:600 48px/1.05 var(--display);letter-spacing:0;color:#f3f5ef;text-wrap:balance;overflow-wrap:normal}
+.listing-match-sheet .listing-match-context p{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;margin:0;font:400 14px/1.5 var(--sans);color:#bec2ba}
+.listing-match-sheet .listing-match-size{font:500 16px/1.5 var(--sans);color:#f3f5ef;white-space:nowrap}
+.listing-entry-cost{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;min-width:0;padding-left:28px;border-left:1px solid #ffffff14}
+.listing-entry-label,.listing-entry-unit{display:block;font:400 13px/1.5 var(--sans);color:#bec2ba}
+.listing-entry-value{display:block;margin:4px 0;font:600 48px/1 var(--display);font-variant-numeric:tabular-nums;color:#f3f5ef;overflow-wrap:anywhere}
+.listing-entry-value.is-unpriced{font:500 22px/1.4 var(--sans)}
+.listing-entry-cost>.match-support-channel{max-width:100%;font-size:13px;line-height:1.5;color:#bec2ba}
+.listing-entry-cost>.match-support-channel>.icon{color:#bec2ba;width:14px;height:14px}
+.listing-briefing-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--briefing-side);gap:var(--briefing-gap);align-items:start;min-width:0;padding:28px 32px 24px}
+.listing-briefing-rules{min-width:0}
+.listing-match-sheet .match-rules-overview{margin:0}
+.listing-match-sheet .match-rules-overview>h3{align-items:baseline;gap:12px;margin-bottom:8px;font:500 18px/1.5 var(--sans)}
+.listing-match-sheet .match-rules-overview>h3>small{font:400 13px/1.5 var(--sans)}
+.listing-match-sheet .match-rules-overview>dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.listing-match-sheet .match-rules-overview>dl>div{padding:12px 0;border-bottom:1px solid #ffffff0d}
+.listing-match-sheet .match-rules-overview dt{font-size:13px;line-height:1.5;margin-bottom:4px;color:#b5b9b1}
+.listing-match-sheet .match-rules-overview dd{font-size:16px;line-height:1.5;font-weight:500}
+.listing-match-sheet .match-rules-overview dd>small{font-size:13px;line-height:1.5;font-weight:400;margin-top:4px}
+.listing-match-sheet .match-map-summary{margin-top:20px;padding:0;background:none;border-radius:0}
+.listing-match-sheet .match-map-summary>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.listing-match-sheet .match-map-summary strong{font-size:16px;line-height:1.5;font-weight:500}
+.listing-match-sheet .match-map-summary>div>span{font-size:13px;line-height:1.5;color:#b5b9b1}
+.listing-match-sheet .match-map-summary>.match-veto-timing{margin:8px 0 4px;max-width:46ch;font-size:13px;line-height:1.5;color:#b5b9b1}
+.listing-match-sheet .match-map-disclosure{margin-top:4px}
+.listing-match-sheet .match-map-disclosure>summary{justify-content:space-between;gap:16px;min-height:44px;padding:8px 0;font-size:14px;line-height:1.5;color:var(--text)}
+.listing-match-sheet .match-map-disclosure>summary:hover{color:var(--lime)}
+.listing-match-sheet .match-map-disclosure>summary>.icon{transition:transform .18s ease}
+.listing-match-sheet .match-map-disclosure[open]>summary>.icon{transform:rotate(180deg)}
+.listing-match-sheet .match-map-disclosure ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin-top:4px}
+.listing-match-sheet .match-map-disclosure li{grid-template-columns:20px minmax(0,1fr);gap:0 8px;align-items:baseline;padding:12px 0;border-top:1px solid #ffffff0d}
+.listing-match-sheet .match-map-disclosure li>span{grid-row:auto;font-size:12px}
+.listing-match-sheet .match-map-disclosure li>strong{font-size:14px;line-height:1.5}
+.listing-briefing-entry{min-width:0;padding-left:28px;border-left:1px solid #ffffff14}
+.listing-match-sheet .entry-team-summary--briefing{margin:0;padding:0;border:0;border-radius:0;background:none}
+.listing-match-sheet .entry-team-summary--briefing>.eyebrow{margin:0 0 16px;font:400 13px/1.5 var(--sans);color:#b5b9b1}
+.listing-match-sheet .entry-team-summary--briefing>strong{margin:0;font:500 21px/1.35 var(--sans)}
+.listing-match-sheet .entry-team-summary--briefing>.entry-roster-explanation{margin:12px 0 0;font:400 14px/1.6 var(--sans);color:#b5b9b1;text-wrap:pretty}
+.listing-match-sheet .entry-team-summary--briefing .team-identity-card{grid-template-columns:48px minmax(0,1fr);gap:12px}
+.listing-match-sheet .entry-team-summary--briefing .team-identity-card>.team-badge.team-game-art{width:48px;min-width:48px;height:64px}
+.listing-match-sheet .entry-team-summary--briefing .team-game-abbr{overflow-wrap:anywhere;white-space:normal;max-width:100%;line-height:1.2}
+.listing-match-sheet .entry-team-summary--briefing .team-game-name{font-size:12px;line-height:1.5}
+.listing-match-sheet .entry-team-summary--briefing .team-identity-name{font-size:17px;line-height:1.4}
+.listing-match-sheet .entry-team-summary--briefing .team-identity-meta{gap:4px 8px}
+.listing-match-sheet .entry-team-summary--briefing :is(.team-ladder-label,.team-format-label){font-size:12px;line-height:1.5}
+.listing-match-sheet .entry-team-summary--briefing>.primary-button{height:auto;min-height:48px;margin-top:24px;padding:12px 16px;font-size:14px;line-height:1.5;justify-content:space-between;gap:12px;white-space:normal;text-align:left}
+.listing-match-sheet .listing-briefing-back{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:44px;width:100%;margin-top:8px;padding:8px 0;font-size:13px;line-height:1.5;color:#b5b9b1;white-space:normal;text-align:left}
+.listing-match-sheet .listing-briefing-back>.icon{width:16px;height:16px;transform:rotate(180deg);order:-1}
+.listing-match-sheet .listing-briefing-back:hover{color:var(--text)}
+@media(max-width:900px){
+ .modal.experience-dialog.listing-match-sheet{--briefing-side:260px;--briefing-gap:24px}
+ .listing-match-identity{padding:24px}
+ .listing-briefing-grid{padding:24px}
+ .listing-match-sheet>.dialog-header{padding-left:24px!important}
+ .listing-match-sheet .listing-match-context h3{font-size:40px}
+ .listing-entry-cost,.listing-briefing-entry{padding-left:24px}
+}
+@media(max-width:700px){
+ .modal.experience-dialog.listing-match-sheet{width:100%;padding:0}
+ .listing-match-sheet>.dialog-header{min-height:56px;padding:8px 72px 8px 20px!important;margin:0!important}
+ .listing-match-sheet>.dialog-header .modal-close{top:6px;right:12px!important}
+ .listing-match-identity{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 20px}
+ .listing-match-identity:before{opacity:.14}
+ .listing-match-sheet .listing-match-context{gap:12px}
+ .listing-match-sheet .listing-match-context h3{font-size:40px}
+ .listing-match-sheet .listing-match-context>.eyebrow{gap:4px 12px;font-size:13px}
+ .listing-match-sheet .listing-match-context p{font-size:13px}
+ .listing-entry-cost{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;padding:16px 0 0;border:0;border-top:1px solid #ffffff14}
+ .listing-entry-cost>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:baseline}
+ .listing-entry-label{grid-column:1/-1;font-size:12px}
+ .listing-entry-value{margin:4px 0 0;font-size:36px}
+ .listing-entry-unit{font-size:12px}
+ .listing-entry-cost>.match-support-channel{font-size:12px}
+ .listing-briefing-grid{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 20px 16px}
+ .listing-briefing-entry{padding:24px 0 0;border:0;border-top:1px solid #ffffff14}
+ .listing-match-sheet .entry-team-summary--briefing>.eyebrow{margin-bottom:12px}
+ .listing-match-sheet .entry-team-summary--briefing>.primary-button{margin-top:20px}
+ .listing-match-sheet .entry-team-summary--briefing .team-identity-card{grid-template-columns:48px minmax(0,1fr)}
+ .listing-match-sheet .entry-team-summary--briefing>.entry-roster-explanation{max-width:44ch}
+}
+@media(max-width:380px){
+ .listing-match-sheet>.dialog-header{padding-left:16px!important}
+ .listing-match-identity{padding:20px 16px}
+ .listing-match-sheet .listing-match-context h3{font-size:36px}
+ .listing-match-sheet .listing-match-context p{gap:8px 12px}
+ .listing-briefing-grid{padding:20px 16px 12px;gap:20px}
+ .listing-match-sheet .match-rules-overview>dl{gap:0 16px}
+ .listing-match-sheet .match-rules-overview dd{font-size:15px}
+ .listing-match-sheet .match-map-summary>div{gap:4px 8px}
+ .listing-match-sheet .match-map-disclosure ol{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.listing-match-sheet .match-map-disclosure>summary>.icon{transition:none}}
+.roster-review .lineup-next-step{margin:16px 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.roster-review #edit-match-lineup{justify-content:flex-start;min-height:44px;margin-top:8px;padding:8px 0;font-size:14px;color:var(--muted);white-space:normal;text-align:left}
+/* Keep the original camouflage artwork, with warm paper and ink for Light. */
+:root[data-theme=light] #overlay-root .listing-match-sheet .listing-match-identity{--text:#252923;--white:#252923;--muted:#535c4e;--lime:#26753b;background:#f0f1eb;color:var(--text);border-color:#cbd0c5}
+:root[data-theme=light] #overlay-root .listing-match-sheet .listing-match-identity:before{opacity:.12}
+:root[data-theme=light] #overlay-root .listing-match-sheet .listing-match-context :is(h3,.listing-match-size),
+:root[data-theme=light] #overlay-root .listing-match-sheet .listing-entry-value{color:var(--text)}
+:root[data-theme=light] #overlay-root .listing-match-sheet .listing-match-context :is(.eyebrow,.listing-match-ladder,p),
+:root[data-theme=light] #overlay-root .listing-match-sheet :is(.listing-entry-label,.listing-entry-unit),
+:root[data-theme=light] #overlay-root .listing-match-sheet .listing-entry-cost>.match-support-channel,
+:root[data-theme=light] #overlay-root .listing-match-sheet .listing-entry-cost>.match-support-channel>.icon{color:var(--muted)}
+:root[data-theme=light] #overlay-root .listing-match-sheet :is(.listing-entry-cost,.listing-briefing-entry){border-color:#cbd0c5}

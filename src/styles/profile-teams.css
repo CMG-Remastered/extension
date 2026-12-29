@@ -1,0 +1,362 @@
+/* The sidebar changes width with zoom. Size the team list from its panel. */
+@media (min-width:768px) {
+  html[data-tv-view=native] #profile-page-container[data-tv-surface=profile] #teams {
+    /* Before MDL upgrades the tabs, preceding panels still have floating columns. */
+    clear:both;
+    & .team-panels-container {
+      box-sizing:border-box;clear:both;width:100%;
+      container:team-list / inline-size;display:grid;grid-template-columns:minmax(0,1fr);
+      gap:10px;padding:20px 0 32px;margin:0;
+      &::before,&::after,& > .clearfix {display:none}
+      & > :not(.team-panel-container) {grid-column:1/-1}
+    }
+    & :is(.team-creation,.teams-action-container):not(:has(a,button,input)) {display:none}
+    & .team-filters-container {
+      display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1.25fr) minmax(0,1fr);
+      gap:12px;padding:0;margin:0 0 6px;
+      &::before,&::after {display:none}
+      & .filter-container {
+        position:relative;float:none;margin:0;border:0;width:100%;min-width:0;padding:0;
+        &::after {
+          content:"";position:absolute;right:17px;top:calc(50% - 5px);pointer-events:none;
+          width:7px;height:7px;border:solid var(--tv-muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);
+        }
+      }
+      & select.mdl-select-filters {
+        box-sizing:border-box;appearance:none;display:block;width:100%;min-width:0;height:42px;
+        padding:0 32px 0 12px;margin:0;cursor:pointer;color:light-dark(#19211d,#f5f5f5);
+        background:light-dark(#fff,#222);border:1px solid light-dark(#a7b5ad,#ffffff29);border-radius:6px;box-shadow:none;
+        font:500 14px/1.4 var(--tv-font);text-transform:none;
+        &:hover {border-color:light-dark(#738379,#ffffff55)}
+      }
+    }
+    @container team-list (max-width:660px) {
+      & .team-filters-container {
+        grid-template-columns:minmax(0,1.1fr) 292px minmax(0,1fr);gap:8px;
+        & select.mdl-select-filters {padding-inline:10px 26px}
+        & .filter-container::after {right:12px}
+      }
+    }
+    /* Leave enough room for the native picker arrow alongside All Team Sizes. */
+    @container team-list (max-width:610px) {
+      & .team-filters-container {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        & .filter-container:nth-child(2) {grid-area:2/1/3/-1}
+      }
+    }
+    & .team-panel-container {
+      box-sizing:border-box;padding:0;margin:0;width:100%;min-width:0;float:none;container:roster / inline-size;
+    }
+    & .team-panel-container div.team-panel {
+      display:grid;grid-template-columns:68px minmax(0,1fr);gap:16px;align-items:center;
+      box-sizing:border-box;position:relative;min-height:0;height:auto;width:100%;
+      margin:0;padding:10px 12px;background:light-dark(#fff,#202120);border:var(--tv-border);
+      border-radius:8px;box-shadow:none;font-family:var(--tv-font);text-align:left;
+      &:hover,&:focus-within {background:light-dark(#eef2ef,#252625);border-color:light-dark(#738379,#ffffff40)}
+      & > .clearfix {display:none}
+      & .cover-container {
+        width:100%;height:auto;aspect-ratio:1;margin:0;border-radius:5px;background-color:#303131;
+        background-position:center;background-size:cover;align-items:flex-end;justify-content:flex-end;
+      }
+      & .platform-background {
+        display:grid;place-items:center;box-sizing:border-box;width:24px;height:24px;
+        padding:0;margin:0 4px 4px 0;border-radius:50%;
+        & img {width:14px;height:14px;object-fit:contain}
+      }
+      & .team-info {
+        display:grid;grid-template-columns:minmax(0,1fr) auto 24px;align-items:center;
+        column-gap:10px;row-gap:5px;padding:0;min-width:0;width:auto;position:static;
+        background:none;border:0;border-radius:0;
+      }
+      & .team-name {
+        grid-area:1/1;min-width:0;margin:0;font:600 16px/1.3 var(--tv-font);letter-spacing:-.02em;
+        & a {font:inherit;margin:0;white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip;color:var(--tv-ink)}
+      }
+      & .checkbox-actions {position:static;grid-area:3/1}
+      & .checkbox-actions:not(:has(*)) {display:none}
+      & .game-and-platform {
+        grid-area:2/1;min-width:0;height:auto;white-space:pre-line;overflow-wrap:anywhere;
+        font:400 14px/1.48 var(--tv-font);color:var(--tv-muted);
+      }
+      & .team-type-stats {
+        grid-area:1/2/3;display:flex;flex-direction:column;align-items:flex-end;gap:5px;
+        min-width:0;height:auto;flex-wrap:nowrap;white-space:nowrap;font:600 17px/1.35 var(--tv-font);
+        font-variant-numeric:tabular-nums;color:var(--tv-ink);
+        & i {display:none}
+        & span {order:1;font:400 14px/1.4 var(--tv-font);color:var(--tv-muted)}
+      }
+      & .team-actions {
+        grid-area:1/3/3;display:flex;align-items:center;justify-content:flex-end;margin:0;
+        & a {display:flex;align-items:center;color:var(--tv-muted)}
+        & a:only-child > button.left-button:only-child {
+          display:flex;align-items:center;justify-content:center;min-width:0;width:24px;height:44px;margin:0;
+          padding:0;border:none;box-shadow:none;background:none;font-size:0;line-height:0;color:inherit;
+          &::before {content:"";display:block;width:9px;height:9px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+          &::after {content:none}
+        }
+      }
+      &:is(:hover,:focus-within) .team-actions a {color:var(--tv-accent)}
+      &:not(:has(.checkbox-actions *,form,.team-actions > :nth-child(2))) .team-name a::after {
+        content:"";position:absolute;inset:0 38px 0 0;border-radius:8px;
+      }
+      &:has(.team-actions > :nth-child(2),.team-actions form) .team-actions {
+        grid-area:4/1/5/-1;flex-wrap:wrap;justify-content:flex-start;gap:8px;
+      }
+    }
+    @container roster (min-width:820px) {
+      & .team-panel-container div.team-panel {
+        & .team-info {grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(112px,auto) 24px;gap:16px}
+        & .game-and-platform {grid-area:1/2}
+        & .team-type-stats {grid-area:1/3}
+        & .team-actions {grid-area:1/4}
+      }
+    }
+    @container roster (max-width:478px) {
+      & .team-panel-container div.team-panel {
+        grid-template-columns:52px minmax(0,1fr);gap:12px;padding-inline:12px 8px;
+        & .team-info {column-gap:8px}
+      }
+    }
+    & .no-teams-found-container {
+      margin:0;border:0;border-top:var(--tv-border);padding:32px 0;
+      & .no-teams-found-text {display:flex;align-items:center;justify-content:center;gap:20px;margin:0;color:light-dark(#56625c,#c0c0c0);font:500 15px/1.5 var(--tv-font)}
+      & .create-team-button {margin:0;background:var(--tv-accent);color:light-dark(#fff,#111);border:0;border-radius:6px;box-shadow:none;font:600 14px var(--tv-font);text-transform:none}
+    }
+  }
+}
+
+/* A public profile can contain dormant toolbar slots. Only switch populated
+   lists to the management grid when the rows have management controls. */
+@media (min-width:768px) {
+  html[data-tv-view=native] :is(#profile-page-container[data-tv-surface=profile] #teams:is(
+      :has(.checkbox-actions input,.team-actions > :nth-child(2)),:not(:has(.team-panel))),
+      [data-tv-surface=teams][data-tv-management=directory])
+  .team-panels-container:has(.team-creation,.teams-action-container,.checkbox-actions input) {
+    container:team-list / inline-size;display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 12px;
+    padding:20px 0 32px;box-sizing:border-box;clear:both;width:100%;margin:0;
+    &::before,&::after,& > .clearfix {display:none}
+    & > * {grid-column:1/-1;min-width:0}
+    & > :is(.team-creation,.teams-action-container,.team-filters-container) {
+      float:none;margin:0 0 18px;padding:0;display:flex;align-items:center;width:auto;gap:10px;
+      &::after,&::before {display:none}
+    }
+    & > .team-filters-container {
+      grid-area:1/1;display:grid;grid-template-columns:1fr minmax(278px,1.4fr) 1fr;
+      &:has(> .filter-container:nth-child(2):last-child) {grid-template-columns:minmax(150px,1fr) minmax(230px,1.4fr)}
+      & .filter-container {width:100%;min-width:0;padding:0;margin:0;border:0}
+      & select {min-width:0;width:100%;height:42px;min-height:42px;font:520 14px/1.4 var(--tv-font)}
+    }
+    & .team-creation {grid-area:1/3;justify-content:end}
+    & .teams-action-container {
+      grid-area:1/2;flex-wrap:wrap;
+      & .button-with-confirmation {margin:0}
+    }
+    & :is(.create-team-link,.teams-action-container button,.team-actions button):not(dialog *) {
+      box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
+      width:auto;min-width:0;height:42px;min-height:0;border:0;border-radius:7px;
+      padding:0 15px;margin:0;gap:8px;background:none;box-shadow:none;
+      font:590 14px/1.3 var(--tv-font);text-decoration:none;text-transform:none;
+      letter-spacing:normal;white-space:nowrap;cursor:pointer;
+      &:disabled {opacity:.52;cursor:default}
+    }
+    & :is(.team-creation .create-team-link,.team-creation.create-team-link,.team-creation .create-team-button) {
+      color:var(--tv-on-accent)!important;background:var(--tv-accent);white-space:nowrap;
+      width:max-content;flex:none;padding-inline:18px;
+      & .cmgico-add-circle {display:none}
+      &:hover {background:light-dark(#095426,var(--tv-green-hover))}
+    }
+    & .teams-action-container button:not(dialog *) {
+      color:var(--tv-ink)!important;background:var(--tv-soft);font-weight:530;
+      &:enabled:hover {background:var(--tv-menu-hover)}
+    }
+    & .teams-action-container .button-with-confirmation-disband-leave button:not(dialog *) {
+      color:var(--tv-negative)!important
+    }
+    & .team-panel-container {
+      container:roster / inline-size;box-sizing:border-box;margin:0;padding:0;width:100%;float:none;
+    }
+    & .team-panel-container div.team-panel:has(.checkbox-actions *,.team-actions > :nth-child(2)) {
+      display:grid;align-items:center;text-align:left;box-sizing:border-box;
+      grid-template-columns:24px clamp(80px,8cqi,92px) minmax(0,1fr) minmax(108px,auto) auto;
+      grid-template-areas:"pick cover name score actions" "pick cover game score actions";
+      gap:0 16px;width:100%;height:auto;min-height:0;position:relative;
+      margin:0;padding:14px 10px;background:none;border:none;border-top:var(--tv-border);
+      box-shadow:none;border-radius:0;font-family:var(--tv-font);
+      &:hover,&:focus-within {background:light-dark(#ecf0ec,#202220)}
+      &:has(.checkbox-actions input:checked) {background:var(--tv-selected)}
+      & > .clearfix {display:none}
+      & .team-info {display:contents}
+      & .checkbox-actions {
+        grid-area:pick;position:static;margin:0;display:flex;align-items:center;justify-content:center;
+        & input[type=checkbox] {
+          margin:0;width:17px;height:17px;cursor:pointer;accent-color:var(--tv-accent);
+          &:focus-visible {outline:2px solid var(--tv-focus);outline-offset:4px}
+        }
+      }
+      & .cover-container {
+        /* CMG's game covers are square. A wide strip cropped faces and titles. */
+        grid-area:cover;width:100%;height:auto;aspect-ratio:1;margin:0;border-radius:6px;
+        background-position:center;background-size:cover;align-items:flex-end;justify-content:flex-end;
+      }
+      &[data-tv-platform-text] .platform-background {display:none}
+      & .platform-background {width:22px;height:22px;padding:0;margin:0 4px 4px 0;border-radius:50%;display:grid;place-items:center}
+      & .platform-background img {width:13px;height:13px;object-fit:contain}
+      & .team-name {
+        grid-area:name;display:flex;align-items:center;gap:5px;align-self:end;min-width:0;margin:0;
+        font:620 17px/1.32 var(--tv-font);letter-spacing:-.02em;
+        & a:first-child {
+          min-width:0;margin:0;white-space:normal;overflow:visible;text-overflow:clip;
+          font:inherit;overflow-wrap:anywhere;color:var(--tv-ink);
+          &:hover {text-decoration:underline;text-underline-offset:3px}
+        }
+        & :is(button,a:not([href])) {
+          display:grid;place-items:center;flex:none;width:30px;height:30px;min-width:0;
+          padding:0;margin:0;border:0;border-radius:5px;background:none;box-shadow:none;
+          &:hover {background:var(--tv-soft)}
+        }
+        & :is(i[mi-name=edit],.cmgico-pencil,button > i) {
+          display:inline-block;flex:none;vertical-align:middle;width:16px;height:16px;
+          font-size:0;cursor:pointer;color:var(--tv-muted);background:currentColor;
+          mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 13.5 13.6 2.9a1.5 1.5 0 0 1 2.1 0l1.4 1.4a1.5 1.5 0 0 1 0 2.1L6.5 17 2 18zM12 4.5 15.5 8' fill='none' stroke='black' stroke-width='1.65' stroke-linejoin='round'/%3E%3C/svg%3E");
+          &:hover {color:var(--tv-ink)}
+        }
+      }
+      & .game-and-platform {
+        grid-area:game;align-self:start;height:auto;min-width:0;white-space:normal;
+        overflow-wrap:anywhere;color:var(--tv-muted);font:465 14px/1.46 var(--tv-font);
+      }
+      & .team-type-stats {
+        grid-area:score;display:flex;align-items:flex-end;justify-content:center;flex-direction:column;gap:3px;
+        margin:0;height:auto;flex-wrap:nowrap;color:var(--tv-ink);font:635 18px/1.35 var(--tv-font);
+        font-variant-numeric:tabular-nums;white-space:nowrap;
+        & i {display:none}
+        & span {order:1;font:465 14px/1.46 var(--tv-font);color:var(--tv-muted)}
+      }
+      & .team-info .team-actions {
+        grid-area:actions;display:flex;align-items:center;justify-content:flex-end;
+        flex-wrap:wrap;gap:8px;margin:0 0 0 10px;
+        & .button-with-confirmation {margin:0}
+        & button:not(dialog *) {
+          height:38px;min-width:0;min-height:0;padding:0 12px;border:0;color:var(--tv-muted)!important;
+          font-weight:520;
+          &:enabled:hover,&:focus-visible {color:var(--tv-negative)!important;background:light-dark(#fbe4e6,#40282b)}
+        }
+        & button.left-button:not(dialog *) {
+          background:var(--tv-soft);color:var(--tv-ink)!important;font-weight:600;
+          &:enabled:hover,&:focus-visible {background:var(--tv-menu-hover);color:var(--tv-accent)!important}
+        }
+      }
+    }
+    /* Bulk actions appear beside Select All after the first check. Leave
+       them their own row before they can shrink the game's longest title. */
+    &:has(.teams-action-container button ~ button,.teams-action-container > :nth-child(2)) {
+      & > .team-filters-container {grid-area:1/1/2/-1;margin-bottom:12px}
+      & > .team-creation {grid-area:2/3}
+      & > .teams-action-container {grid-area:2/1/3/3}
+    }
+    @container team-list (max-width:905px) {
+      & > .team-filters-container {grid-area:1/1/2/-1;margin-bottom:12px}
+      & > .team-creation {grid-area:2/3}
+      & > .teams-action-container {grid-area:2/1/3/3}
+    }
+    @container team-list (max-width:620px) {
+      & > .team-filters-container {grid-template-columns:repeat(2,minmax(0,1fr))}
+      & > .team-filters-container .filter-container:nth-child(2) {grid-area:2/1/3/-1}
+    }
+    /* My Teams can put filters above this grid as a sibling. */
+    &:not(:has(> .team-filters-container)) {
+      & > .teams-action-container {grid-area:1/1/2/3}
+      & > .team-creation {grid-area:1/3}
+    }
+    & > .team-filters-container:has(.team-creation,.create-team-link,.create-team-button) {
+      display:flex;flex-wrap:wrap;gap:12px;
+      &:not(:has(~ .teams-action-container)) {grid-column:1/-1}
+      & > .filter-container {flex:1 1 150px;width:auto}
+      & > .filter-container:nth-child(2) {flex:1.4 1 220px}
+      & :is(.team-creation:not(.create-team-link,.create-team-button),.teams-action-container) {
+        width:auto;float:none;padding:0;margin:0;flex:none;
+      }
+      & .teams-action-container {display:flex;align-items:center;gap:8px}
+    }
+    @container roster (max-width:796px) {
+      & .team-panel-container div.team-panel:has(.checkbox-actions *,.team-actions > :nth-child(2)) {
+        grid-template-columns:20px 76px minmax(0,1fr) auto;gap:2px 12px;padding-inline:6px;
+        grid-template-areas:"pick cover name score" "pick cover game score" "pick cover actions actions";
+        & .team-info .team-actions {justify-content:flex-start;margin:6px 0 0}
+        & .team-name {font-size:16px}
+      }
+    }
+  }
+}
+
+/* Keep the same photo and focal point in My Teams and the profile Teams tab.
+   The badge is a separate child. Never transform it with the background. */
+@media (min-width:768px) {
+  html[data-tv-view=native] :is(#profile-page-container[data-tv-surface=profile] #teams,
+      [data-tv-surface=teams][data-tv-management=directory]) .team-panel[data-tv-roster-art] {
+    &[data-tv-roster-art=mw4] {--tv-roster-cover:var(--tv-mw4-poster);--tv-roster-focus:50% 45%}
+    &[data-tv-roster-art=mw3] {--tv-roster-cover:var(--tv-mw3-poster);--tv-roster-focus:65% 50%}
+    &[data-tv-roster-art=bo7] {--tv-roster-cover:var(--tv-bo7-poster);--tv-roster-focus:60% 40%}
+    &[data-tv-roster-art=bo6] {--tv-roster-cover:var(--tv-bo6-poster);--tv-roster-focus:40% 45%}
+    &[data-tv-roster-art=bo4] {--tv-roster-cover:var(--tv-bo4-poster);--tv-roster-focus:60% 45%}
+    /* CMG's 500px Zombies file already has the landscape photo squeezed
+       into a square. Correct only that file, then crop the sides. */
+    &[data-tv-roster-art=bo7z] {
+      --tv-roster-cover:var(--tv-catalog-85-art);--tv-roster-focus:43% center;
+      --tv-roster-cover-size:calc(100% * 16 / 9) 100%;
+    }
+    & .cover-container {
+      background-image:var(--tv-roster-cover)!important;
+      background-position:var(--tv-roster-focus)!important;
+      background-size:var(--tv-roster-cover-size,cover)!important;
+    }
+  }
+}
+
+/* My Teams can nest the creation control in the filters' Bootstrap row. */
+html[data-tv-view=native] :is(#my-teams-page-container,#my-teams-page)[data-tv-management=directory] .team-panels-container {
+  & .team-filters-container {
+    align-items:center;
+    & .filter-container {min-width:0}
+    & select {box-sizing:border-box;width:100%;margin:0;height:42px;min-height:42px}
+  }
+  & .team-creation {
+    box-sizing:border-box;display:flex;align-items:center;flex:none;
+    width:max-content;max-width:100%;padding:0;margin-top:0;
+  }
+  & .teams-action-container .button-with-confirmation {margin:0}
+  & :is(.create-team-link,.create-team-button) {
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
+    box-sizing:border-box;width:max-content;max-width:100%;min-width:0;
+    height:42px;min-height:42px;padding:0 18px;margin:0;
+    white-space:nowrap;letter-spacing:normal;text-transform:none;
+    border:0;border-radius:7px;box-shadow:none;
+    font:600 14px/1.3 var(--tv-font);background:var(--tv-accent);color:var(--tv-on-accent)!important;
+    &:hover {background:light-dark(#095426,var(--tv-green-hover))}
+  }
+  & .no-teams-found-container {
+    border:0;border-top:var(--tv-border);margin:0;padding:32px 0;
+    & .no-teams-found-text {
+      display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px;
+      margin:0;color:var(--tv-muted);font:500 16px/1.5 var(--tv-font);
+    }
+  }
+  @media(max-width:767px) {
+    display:flex;align-items:center;flex-wrap:wrap;gap:12px;
+    margin:0;padding:16px 0;
+    &::before,&::after,& .team-filters-container::before,& .team-filters-container::after {display:none}
+    & .team-filters-container {width:100%;margin:0;padding:0;gap:12px}
+    & .filter-container {flex:1 1 148px;margin:0;padding:0;border:0}
+    @media(max-width:347px) { & .filter-container {flex-basis:100%} }
+    & :is(.team-creation:not(.create-team-link,.create-team-button),.teams-action-container) {padding:0;margin:0;width:auto}
+    & .team-creation .cmgico-add-circle {display:none}
+    & .teams-action-container button:not(dialog *) {
+      background:var(--tv-soft);color:var(--tv-ink);border:0;border-radius:7px;
+      font:600 14px/1.3 var(--tv-font);height:42px;padding:0 15px;
+    }
+    & :is(.team-panel-container,.no-teams-found-container) {width:100%;padding-inline:0}
+    & .team-panel .team-info .team-name {font-size:18px;padding-right:26px}
+    & .team-panel .team-type-stats {gap:8px}
+  }
+}

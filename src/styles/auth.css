@@ -1,0 +1,447 @@
+/* Shipped alone on the five CMG account entry pages. All controls belong to CMG. */
+@media screen {
+  html:has(body:is(.login,.register,.forgot-password) :is(.login-layout,.register-layout,.forgot-psw-layout)) {
+    color-scheme: light dark;
+    --auth-bg: light-dark(#fafbf9,#191a19);
+    --auth-text: light-dark(#171c19,#f6f8f5);
+    --auth-label: light-dark(#58615c,#b4bcb6);
+    --auth-line: light-dark(#cdd4ce,#414641);
+    --auth-green: #89e887;
+    --auth-accent: light-dark(#176930,var(--auth-green));
+    --auth-focus: light-dark(#326446,#8cb89b);
+    --auth-face: "TV Instrument",system-ui,sans-serif;
+    background: var(--auth-bg) !important;
+    height: auto !important;
+    overflow: auto !important;
+
+    & body {
+      height: auto !important;
+      overflow: visible !important;
+      background: var(--auth-bg) !important;
+      color: var(--auth-text);
+      margin: 0;
+      font: 500 15px/1.45 var(--auth-face);
+    }
+
+    & .container-fluid:is(.left-image-layout,.right-image-layout) {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) max(460px,48%);
+      align-items: start;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: none;
+      height: auto;
+      min-height: 100dvh;
+      &::before, &::after, & .page-background {display: none}
+      & > .row {
+        grid-column: 2;
+        grid-row: 1;
+        margin: 0;
+        width: 100%;
+        min-width: 0;
+      }
+      & > .row > .col-xs-12.col-md-3 {
+        float: none;
+        width: 100%;
+        padding: 0;
+      }
+      & > picture {
+        grid-area: 1 / 1;
+        display: block;
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        overflow: clip;
+        isolation: isolate;
+        background:
+          radial-gradient(ellipse at 48% 48%,#314630 0%,transparent 65%),
+          linear-gradient(145deg,#101611,#0e100f 80%);
+        &::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: url("cmg-camo.svg") center / 410px auto;
+          mask-image: linear-gradient(145deg,#0005,transparent 48%,#0004);
+        }
+        &::after {
+          content: "";
+          position: absolute;
+          left: clamp(24px,3vw,64px);
+          top: clamp(24px,4vh,48px);
+          width: clamp(84px,7.5vw,132px);
+          height: 34px;
+          background: url("cmg-logo.png") left center / contain no-repeat;
+        }
+        /* The 1920px illustrations have transparent margins. Their centres are
+           at x=450 and x=1470. Preserve aspect ratio even on short desktops. */
+        & .page-image {
+          display: block !important;
+          position: absolute !important;
+          z-index: auto !important;
+          inset: 50% auto auto 50% !important;
+          width: min(222%,204dvh,1920px) !important;
+          max-width: none !important;
+          height: auto !important;
+          max-height: none !important;
+          margin: 0 !important;
+          transform: translate(-23.4375%,-50%) !important;
+        }
+      }
+      &.right-image-layout > picture .page-image {transform: translate(-76.5625%,-50%) !important}
+    }
+
+    & :is(.login-layout,.register-layout,.forgot-psw-layout) {
+      box-sizing: border-box;
+      display: flex;
+      position: static;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: auto;
+      min-height: 100dvh;
+      overflow: visible;
+      padding: clamp(24px,5vh,56px) clamp(24px,4vw,84px);
+    }
+    & :is(.login-box,.register-box,.forgot-psw-box) {
+      box-sizing: border-box;
+      width: min(100%,456px);
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      color: var(--auth-text);
+      font-family: var(--auth-face);
+      & :is(.login-box-heading,.register-box-heading,.forgot-psw-box-heading) {
+        text-align: left;
+        margin-bottom: clamp(18px,3vh,30px);
+        & h4 {
+          margin: 0 0 10px;
+          color: var(--auth-text);
+          font: 600 clamp(48px,6.9vh,68px)/.96 "TV Barlow",sans-serif;
+          letter-spacing: -.018em;
+          text-transform: uppercase;
+          text-wrap: balance;
+          &::after {content: "."; color: var(--auth-accent)}
+        }
+        & p {margin: 0; color: var(--auth-label); font: 500 15px/1.5 var(--auth-face)}
+        & p a {color: var(--auth-accent); font-weight: 650; text-decoration: none}
+      }
+      & .login-box-heading {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+        justify-content: space-between;
+        align-items: baseline;
+        & h4 {margin: 0}
+        & p a {margin-left: 4px}
+      }
+      & :is(.login-form,.register-form,.forgot-psw-form,form) {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      & .social-login-container {
+        display: grid;
+        grid-template-columns: minmax(0,1fr);
+        padding: 0;
+        margin: 0 0 clamp(12px,2vh,20px);
+        gap: 9px;
+        &::after {
+          content: "or";
+          margin-top: clamp(5px,1vh,12px);
+          text-align: center;
+          color: var(--auth-label);
+          font: 530 14px/1.4 var(--auth-face);
+          background: linear-gradient(90deg,var(--auth-line) calc(50% - 22px),transparent 0 calc(50% + 22px),var(--auth-line) 0) center/100% 1px no-repeat;
+        }
+        & a, & a:last-of-type {display: block; width: 100%; margin: 0; text-decoration: none}
+        & button.connection-button {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          width: 100%;
+          max-width: none;
+          height: 46px;
+          margin: 0;
+          padding: 0 16px 0 54px;
+          color: var(--auth-text);
+          font: 610 15px/1.25 var(--auth-face);
+          background: light-dark(white,#232624);
+          border: 1px solid var(--auth-line);
+          border-radius: 8px;
+          box-shadow: none;
+          &:hover {background: light-dark(#f3f5f3,#2d312e); border-color: var(--auth-label)}
+          & img {
+            position: absolute;
+            inset: auto auto auto 14px;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 3px;
+            width: 24px !important;
+            height: 24px !important;
+            object-fit: contain;
+            background: white;
+            border-radius: 6px;
+          }
+          &.facebook-connection img {background: #1568d8}
+          &.twitch-connection img {background: #7637d5}
+        }
+      }
+      & .mdl-textfield:has(> .mdl-textfield__input) {
+        position: relative;
+        display: block;
+        width: 100%;
+        margin: 0 0 15px;
+        padding: 23px 0 0;
+        height: auto;
+        & > .mdl-textfield__label {
+          position: absolute;
+          inset: 0 0 auto !important;
+          transform: none !important;
+          margin: 0;
+          padding: 0;
+          height: auto;
+          color: var(--auth-text);
+          font: 610 14px/18px var(--auth-face) !important;
+          &::after {display: none}
+        }
+        & > .mdl-textfield__input {
+          box-sizing: border-box;
+          width: 100%;
+          height: 48px;
+          padding: 0 14px;
+          border-radius: 8px;
+          background: light-dark(white,#111412);
+          color: var(--auth-text);
+          border: 1px solid var(--auth-line);
+          font: 500 16px/1.35 var(--auth-face);
+          &:focus {
+            border-color: transparent;
+            outline: 2px solid transparent;
+            outline-offset: 0;
+            box-shadow: 0 0 0 2px var(--auth-focus);
+          }
+        }
+        &.is-invalid {
+          --auth-focus: light-dark(#b52938,#ff949d);
+          & > .mdl-textfield__input:not(:focus) {border-color:var(--auth-focus)}
+        }
+        & .mdl-textfield__error {position: static; font-family: var(--auth-face)}
+      }
+      & .login-form {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) auto;
+        gap: 0 12px;
+        & > * {grid-column: 1/-1}
+        & .mdl-textfield {
+          /* Draw at the rendered 20px size so 2px strokes land on pixel edges at 1x. */
+          --field-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='6' r='3'/%3E%3Cpath d='M4 17a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5'/%3E%3C/svg%3E");
+          &:has(> input[type=password]) {
+            --field-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='9' width='14' height='9' rx='2'/%3E%3Cpath d='M6 9V6a4 4 0 0 1 8 0v3m-4 4v1'/%3E%3C/svg%3E");
+          }
+          &::before {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            pointer-events: none;
+            top: 37px;
+            left: 14px;
+            width: 20px;
+            height: 20px;
+            background: var(--auth-label);
+            mask: var(--field-icon) center/contain no-repeat;
+          }
+          &:focus-within::before {background: var(--auth-focus)}
+          & > .mdl-textfield__input {padding-left: 46px}
+        }
+        /* CMG renders the spacer and checkbox as siblings. Keep the real
+           checkbox visible before and after Material upgrades the label. */
+        & .checkbox-spacer:empty {display: none}
+        & .checkbox-spacer:not(:empty), & > label[for=remember] {
+          grid-area: 3/1; align-self: center; height: auto; margin: 0; min-width: 0;
+        }
+        & label.mdl-checkbox[for=remember]:has(> #remember[type=checkbox]) {
+          display: inline-flex; align-items: center; gap: 10px;
+          width: fit-content; max-width: 100%; min-height: 40px;
+          padding: 0; white-space: normal; cursor: pointer;
+          & > #remember {
+            appearance: auto; position: static; display: block; flex: none;
+            width: 18px; height: 18px; margin: 0; padding: 0; opacity: 1;
+            cursor: pointer; accent-color: var(--auth-accent);
+            &:focus-visible {outline: 2px solid var(--auth-focus); outline-offset: 3px}
+          }
+          & > :is(.mdl-checkbox__box-outline,.mdl-checkbox__focus-helper,.mdl-checkbox__ripple-container) {
+            display: none;
+          }
+          & > .mdl-checkbox__label {cursor: pointer; text-align: left}
+          &:has(> #remember:checked) > .mdl-checkbox__label {color: var(--auth-text)}
+        }
+        & .login-turnstile:not(:empty) {margin-top: 14px}
+      }
+      & .login-forgot-password {
+        grid-area: 3/2;
+        align-self: center;
+        height: auto;
+        & p {margin: 0}
+        & p a {position: static; color: var(--auth-accent); text-decoration: none; font: 600 14px/1.4 var(--auth-face)}
+      }
+      @media (max-width: 440px) {
+        & .login-form {
+          display: flex;
+          flex-direction: column;
+          & .login-forgot-password {align-self: flex-start; margin: 0 0 12px}
+          & .checkbox-spacer {align-self: stretch}
+        }
+      }
+      & .mdl-checkbox {height: auto; min-height: 24px; color: var(--auth-label); text-transform: none; font: 500 14px/1.5 var(--auth-face)}
+      & .mdl-checkbox .mdl-checkbox__label {color: var(--auth-label); font: 500 14px/1.5 var(--auth-face)}
+      & .mdl-checkbox:not(.is-checked) .mdl-checkbox__box-outline {border-color: var(--auth-label); border-radius: 3px}
+      & .mdl-checkbox:focus-within .mdl-checkbox__box-outline {outline: 2px solid var(--auth-focus); outline-offset: 3px}
+      & .mdl-checkbox a {color: var(--auth-accent)}
+      & .register-title-dateBirth, & .register-title-dateBirth .register-title {
+        color: var(--auth-text); font: 600 14px/1.5 var(--auth-face);
+      }
+      & :is(.register-turnstile,.checkboxes-register) {margin-left: 0}
+      & .register-form > .checkbox-spacer {margin-top: 0; height: auto}
+      & :is(.text-danger,.danger-label,.mdl-textfield__error) {color: light-dark(#b52938,#ff949d) !important}
+      & .forgot-psw-back, & .forgot-psw-actions a {color: var(--auth-accent)}
+      & .forgot-psw-back {margin-right: 10px}
+      & .forgot-psw-tip {color: var(--auth-label); font: 500 16px/1.5 var(--auth-face)}
+      & .forgot-psw-actions + .forgot-psw-actions {margin-top: 10px}
+      & :is(.login-actions,.register-actions,.forgot-psw-actions) {
+        display: grid;
+        gap: 10px;
+        padding: 0;
+        margin-top: 20px;
+        & button {
+          width: 100%;
+          min-height: 50px;
+          height: auto;
+          margin: 0;
+          padding: 12px;
+          background: var(--auth-green);
+          color: #112313;
+          border: 0;
+          border-radius: 8px;
+          box-shadow: none;
+          text-transform: none;
+          font: 670 17px/1.35 var(--auth-face);
+          &:enabled:hover {background: #a3f09f}
+          &:disabled, &[aria-disabled="true"] {
+            background: light-dark(#e3e7e3,#303531);
+            color: var(--auth-label);
+            opacity: 1;
+          }
+        }
+      }
+      & .forgot-psw-actions + .forgot-psw-actions button {
+        background: transparent;
+        color: var(--auth-text);
+        border: 1px solid var(--auth-line);
+        &:enabled:hover {
+          background: light-dark(#f3f5f3,#2d312e);
+          border-color: var(--auth-accent);
+        }
+      }
+      & :is(button,a):focus-visible {outline: 2px solid var(--auth-focus); outline-offset: 3px}
+      & p a:hover {text-decoration: underline; text-underline-offset: 3px}
+    }
+    @media (width < 840px) {
+      & .container-fluid:is(.left-image-layout,.right-image-layout) {
+        grid-template-columns: minmax(0,1fr);
+        & > picture {display: none}
+        & > .row {grid-column: 1}
+      }
+      & :is(.login-layout,.register-layout,.forgot-psw-layout) {
+        background: var(--auth-bg);
+        padding: 24px clamp(16px,4vw,32px);
+      }
+    }
+
+    & .register-layout .register-box .register-form {
+      /* CMG overlaps rows to compensate for the original floating labels. */
+      & > div {margin-top: 0}
+      & .password-input-wrapper .mdl-textfield {margin-bottom: 6px}
+      & .password-meter {
+        margin: 0 0 8px;
+        min-height: 20px;
+        & .password-strength {background: var(--auth-line)}
+        /* Keep the fill width bound to CMG's live password score. */
+        & :is(.password-strength,.password-strength-checked) {border-radius: 3px}
+        & .password-strength-checked.correct-password {background: var(--auth-accent)}
+        & .password-strength-string {color: var(--auth-label); font: 620 12px/1.4 var(--auth-face)}
+      }
+      & .password-checks {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(min(118px,100%),1fr));
+        gap: 6px 8px;
+        margin: 0 0 20px;
+        & > div {gap: 6px}
+        & > div span {margin: 0; color: var(--auth-label); font: 500 13px/1.4 var(--auth-face)}
+        & > div i {display: grid; place-items: center; margin: 0; width: 14px; height: 14px}
+        & .text-danger::before {
+          content: "";
+          width: 8px;
+          height: 8px;
+          border: 1.5px solid var(--auth-label);
+          border-radius: 50%;
+        }
+        & .text-success::before, & .text-success + span {color: var(--auth-accent)}
+      }
+      & :is(.select-register,.phone-prefix) {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        height: 48px;
+        margin: 0;
+        padding: 0 8px;
+        appearance: auto;
+        background: light-dark(white,#111412);
+        color: var(--auth-text);
+        border: 1px solid var(--auth-line);
+        border-radius: 8px;
+        font: 500 15px/1.4 var(--auth-face);
+        &:focus-visible {position: relative; z-index: 1; outline: 2px solid var(--auth-focus); outline-offset: 0}
+      }
+      & .phone-number-input-component.mdl-textfield:has(> .phone-prefix) {
+        display: grid;
+        grid-template-columns: 84px minmax(0,1fr);
+        & > .phone-prefix {border-radius: 8px 0 0 8px; background-color: light-dark(#eff2ef,#202421)}
+        & > .mdl-textfield__input {min-width: 0; border-radius: 0 8px 8px 0; border-left: 0}
+        & > .mdl-textfield__input:focus {position: relative; z-index: 1}
+        & > .mdl-textfield__error {grid-column: 1/-1}
+      }
+      & .register-title-dateBirth {margin: 18px 0 5px}
+      & :has(> .register-colDay) {
+        display: grid;
+        grid-template-columns: minmax(0,.85fr) minmax(0,1.35fr) minmax(0,1fr);
+        gap: 8px;
+        margin-bottom: 16px;
+        & > div {min-width: 0; margin: 0}
+        & > .register-title-dateBirth {grid-column: 1/-1}
+      }
+      & .checkboxes-register {margin: 8px 0 0}
+      & .checkbox-spacer {height: auto}
+      & .mdl-checkbox {
+        display: block;
+        margin: 0 0 14px;
+        line-height: 1.45;
+        & .mdl-checkbox__box-outline {top: 2px; border-radius: 4px}
+        & .mdl-checkbox__label {font-size: 14px}
+        & a {text-underline-offset: 3px}
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      & picture .page-image {animation: tvAuthArt 320ms ease-out}
+      & :is(.connection-button,.login-actions button,.register-actions button,.forgot-psw-actions button) {
+        transition: background-color 140ms ease,border-color 140ms ease,scale 140ms ease;
+        &:enabled:active {scale: .987}
+      }
+    }
+  }
+}
+@keyframes tvAuthArt {from {opacity: 0}}

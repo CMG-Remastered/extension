@@ -1,0 +1,100 @@
+/* The full inbox shares row classes with the bell popover. Keep CMG's
+   message, read state, action and timestamp together as they update. */
+html[data-tv-view=native] [data-tv-surface=mailbox] {
+  width:min(1120px,calc(100% - max(6vw,40px)))!important;max-width:none!important;
+  margin:0 auto!important;padding:32px 0 64px!important;
+  /* The heading and feed can be separate columns. Keep their entire
+     wrapper chains in the same content box, including offset ad layouts. */
+  & :is(div,section,article,main):has(.notification-main-block,h1) {
+    box-sizing:border-box;float:none!important;min-width:0!important;width:100%!important;
+    max-width:100%!important;flex:0 1 100%;margin-inline:0!important;padding-inline:0!important;
+    inset-inline:auto!important;
+    flex-wrap:wrap;
+  }
+  & h1 {
+    margin:0 0 22px!important;padding:0;border:0;color:var(--tv-ink);text-align:left;
+    font:600 clamp(38px,4vw,48px)/1.05 var(--tv-heading)!important;
+    letter-spacing:-.015em;text-transform:uppercase;
+    &::after {content:".";color:var(--tv-accent)}
+    & .dash-over {font:inherit;color:inherit;border:0;padding:0}
+    & .dash-over::before,& .dash-over::after {display:none}
+  }
+  & :is(a,button,[tabindex]):focus-visible {outline:2px solid var(--tv-focus);outline-offset:3px}
+  & .notification-main-block {
+    --inset:clamp(20px,2vw,28px);
+    display:flow-root;box-sizing:border-box;float:none;width:100%!important;min-width:0!important;
+    max-width:100%!important;margin-inline:0!important;inset-inline:auto!important;padding:8px 0 0;
+    background:var(--tv-panel);box-shadow:none;border:var(--tv-border);border-radius:12px;
+    color:var(--tv-ink);font:500 15px/1.5 var(--tv-font);
+    & hr {box-sizing:border-box;margin:8px 0 0;width:100%;border:0;clear:both}
+    & hr.message-block-hr {display:none}
+    & .notification-header-block {background:none;margin:0;width:auto;padding:0}
+    & > :is(.notification-header-block,.notification-unread-div) {padding-inline:var(--inset)}
+    & > .notification-mark-all-read {float:left;margin-left:var(--inset)}
+    & > .notification-edit-preferences {margin-right:var(--inset)}
+    & .notification-unread-div {padding-bottom:12px}
+    & .unread-messages-info {color:var(--tv-ink);font-weight:600}
+    & :is(.notification-edit-preferences,.notification-mark-all-read) {
+      align-items:center;font:600 14px/1.6 var(--tv-font);color:var(--tv-muted);
+      & :is(i,a,span) {color:inherit}
+      & i {font-size:18px;padding:0 6px 0 0}
+      &:hover {color:var(--tv-accent)}
+    }
+    & :is(.notification-edit-preferences,.notification-mark-all-read a):not([hidden]) {
+      display:inline-flex;align-items:center;gap:8px;min-height:40px;
+      &::before {
+        content:"";flex:none;width:18px;height:18px;background:currentColor;
+        mask:var(--notice-action,var(--notice-check)) center/contain no-repeat;
+      }
+    }
+    & .notification-edit-preferences {--notice-action:url("tv-icon:adjust")}
+    & :is(.notification-mark-all-read,.notification-edit-preferences) a {font:inherit;color:inherit}
+    & :is(.notification-mark-all-read,.notification-edit-preferences) i.material-icons {display:none}
+    & .message-block {
+      box-sizing:border-box;display:flex;align-items:center;gap:14px;clear:both;position:relative;
+      margin:0;width:100%;min-width:0;
+      padding:16px var(--inset) 16px calc(var(--inset) + 10px);border-top:var(--tv-border);
+      color:var(--tv-ink);font:500 15px/1.45 var(--tv-font);
+      &:has(a,button):is(:hover,:focus-within) {background:light-dark(#f2f6f3,#ffffff09)}
+      &.unread-message {
+        &::before {
+          content:"";position:absolute;top:calc(50% - 3px);left:calc(var(--inset) - 7px);
+          width:6px;height:6px;border-radius:50%;background:var(--tv-accent);pointer-events:none;
+        }
+        & > i {color:var(--tv-accent)}
+        & .message-content {font-weight:620;color:var(--tv-ink)}
+      }
+      & .message-content {
+        flex:1 1 auto;width:auto;min-width:0;padding:0;overflow-wrap:anywhere;
+        color:light-dark(#414b46,#d0d0d0);font:470 15px/1.4 var(--tv-font);
+        & > br:has(+ .message-date) {display:none}
+        & :is(a,a span):not(.message-date) {font:inherit;color:inherit}
+        & a:hover {text-decoration:underline;text-underline-offset:3px}
+      }
+      & .message-date {
+        display:block;margin-top:4px;font:460 13px/1.4 var(--tv-font);
+        font-variant-numeric:tabular-nums;color:var(--tv-muted);
+      }
+      & .button-link:not([hidden]) {
+        display:inline-flex;align-items:center;justify-content:space-between;gap:6px;flex:none;
+        box-sizing:border-box;width:152px!important;height:auto;min-height:36px;
+        padding:9px 6px;white-space:normal;overflow-wrap:anywhere;border:0;border-radius:7px;
+        font:600 14px/1.4 var(--tv-font);letter-spacing:0;text-align:center;text-transform:none;
+        background:transparent!important;color:var(--tv-ink)!important;box-shadow:none;
+        &[href]:not(.button-danger)::after {
+          content:"";width:16px;height:16px;flex:none;background:var(--tv-muted);
+          mask:url("tv-icon:back") center/contain no-repeat;transform:rotate(180deg);
+        }
+        &:is(:hover,:focus-visible) {
+          background:var(--tv-selected)!important;color:var(--tv-accent)!important;
+          &::after {background:currentColor}
+        }
+        &.button-danger {color:var(--tv-negative)!important;justify-content:center}
+        &.button-danger:hover {background:var(--tv-soft)!important}
+      }
+      @media(prefers-reduced-motion:no-preference) {
+        &:where(html:not([data-tv-reduce]) *) .button-link {transition:background-color .15s,color .15s}
+      }
+    }
+  }
+}

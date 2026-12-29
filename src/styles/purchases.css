@@ -1,0 +1,119 @@
+/* Purchased Items and Store share CMG's product and membership components. */
+html[data-tv-view=native] :is(#my-purchased-items-page-container,.my-purchased-items-page)[data-tv-surface=purchases],
+html[data-tv-view=native] :is(#store-page-container,.store-page)[data-tv-surface=store] {
+  font:400 15px/1.5 var(--tv-font);
+  overflow-wrap:anywhere;
+  & :is(h2,h3) {color:var(--tv-ink);font:620 22px/1.2 var(--tv-font);margin:0 0 18px}
+  & .row:has(> .my-purchased-items-container) {
+    display:grid;grid-template-columns:minmax(0,2fr) minmax(265px,1fr);gap:24px;
+    margin:0;align-items:start;
+    &::before,&::after {content:none}
+    & > div {width:100%;min-width:0;padding:0;float:none}
+    @media(max-width:850px) {grid-template-columns:minmax(0,1fr)}
+  }
+  & :is(.my-purchased-items-container,.packages-container) {padding:0}
+  & :is(.my-purchased-items-container,.packages-container,:is(.my-purchased-items-container,.packages-container) .row):has(> :is(.purchased-item-container,.packages-item-container), > [class*="col-"] > :is(.purchased-item-container,.packages-item-container)) {
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,212px),1fr));
+    gap:16px;margin:0;
+    &::before,&::after {content:none}
+    & > [class*="col-"] {width:auto;min-width:0;padding:0;float:none}
+    & > .purchased-item-container:has(> .packages-item-container) {background:none;border:0}
+    & > .pagination-component {grid-column:1/-1}
+  }
+  & :is(.purchased-item-container,.packages-item-container) {
+    display:flex;flex-direction:column;position:relative;box-sizing:border-box;
+    padding:0;float:none;width:auto;min-width:0;min-height:100%;margin:0;
+    background:var(--tv-panel);border:var(--tv-border);border-radius:10px;
+    & .packages-item-block-top {height:3px;border-radius:10px 10px 0 0}
+    & .purchased-item-count {
+      position:absolute;top:12px;right:12px;z-index:1;width:auto;height:auto;min-width:28px;padding:4px 8px;
+      text-align:center;
+      background:var(--tv-ink);color:var(--tv-canvas);border-radius:6px;font:650 14px/20px var(--tv-font);
+    }
+    & :is(.packages-item-icon-container,.purchased-item-icon-container) {
+      position:relative;box-sizing:border-box;width:100%;height:clamp(150px,14vw,188px);
+      padding:0;background:var(--tv-soft);
+      & :is(.packages-item-icon,.purchased-item-icon) {
+        position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+        background-size:contain;background-position:center;background-repeat:no-repeat;
+      }
+    }
+    & :is(.packages-item-name-block,.purchased-item-name-block,.packages-item-price,.tournament-discount-item-credits) {
+      height:auto;color:var(--tv-ink);margin:12px 14px;text-align:center;font:600 16px/1.3 var(--tv-font);
+    }
+    & :is(.packages-item-name-block,.purchased-item-name-block) {flex-direction:column;gap:4px}
+    & .packages-item-name {white-space:normal;max-width:100%;font:inherit;text-wrap:balance;overflow:visible}
+    & :is(.packages-item-action-container,.purchased-item-action-container) {margin-top:auto;padding:12px}
+  }
+  & .activated-package-block {color:var(--tv-accent);height:auto;min-height:44px}
+  & .expiration-counter-container {
+    position:static;height:auto;margin:0 12px 12px;
+    & .expiration-counter {
+      display:block;height:auto;padding:5px 0;text-align:center;background:none;color:var(--tv-negative);
+      font:550 14px/1.4 var(--tv-font);font-variant-numeric:tabular-nums;
+    }
+  }
+  & .purchased-memberships-container {
+    border:var(--tv-border);border-radius:10px;padding:clamp(16px,2vw,24px);background:var(--tv-panel);
+    & h3 {font:620 19px/1.25 var(--tv-font)}
+    & .current-membership {margin:0 0 24px}
+    & .membership-icon {
+      width:52px;height:52px;background-size:contain;background-repeat:no-repeat;object-fit:contain;
+      margin-right:14px;
+    }
+    & .membership-name {font:620 17px/1.4 var(--tv-font);color:var(--tv-ink)}
+    & :is(.activity-time,.active-from,.active-to,.auto-renews) {
+      position:static;display:block;float:none;margin:4px 0 0;
+      color:var(--tv-muted);font:450 14px/1.5 var(--tv-font);font-variant-numeric:tabular-nums;
+    }
+    & .upgrade-button-container {float:none;clear:both;margin:12px 0 0}
+    & .cancel-cash-recurring-button {
+      clear:both;margin:8px 0 0;min-height:40px;height:auto;white-space:normal;
+      color:var(--tv-ink);background:none;font:550 14px/1.4 var(--tv-font);
+      text-decoration:underline;text-underline-offset:4px;
+      &:hover {color:var(--tv-negative)}
+    }
+    & .membership-history-item {border-color:var(--tv-line);padding:14px 0}
+    & .pagination-component {border-top:var(--tv-border);padding-top:12px}
+  }
+
+  /* A recurring plan inserts its renewal terms between the select and action.
+     Keep that line in flow even when a translation needs more than one line. */
+  & :is(.elite-packages-container,.elite-packages-container-elite) {
+    display:grid;grid-template-columns:minmax(100px,18%) 1fr minmax(220px,28%);
+    align-items:center;gap:12px 24px;padding:clamp(16px,2vw,24px);
+    height:auto;border:var(--tv-border);border-radius:10px;background:var(--tv-panel);margin-bottom:24px;
+    & > * {min-width:0}
+    & :is(.elite-package-image,.elite-package-image-new) {
+      position:static;width:100%;height:auto;max-height:150px;object-fit:contain;
+    }
+    & ul {grid-column:2;grid-row:1/span 3;list-style:none;padding:0;margin:0}
+    & ul li {color:var(--tv-ink);font:500 15px/1.65 var(--tv-font)}
+    & ul li::before {content:"✓";color:var(--tv-accent);padding-right:10px}
+    & .auto-renews {padding:0;margin:0;width:auto;height:auto}
+    & .auto-renews .elite-member-text {color:var(--tv-ink)}
+    & .auto-renews .elite-member-text span {color:var(--tv-muted)}
+    & :is(.elite-package-select,.elite-package-info,.elite-package-select-button-container) {
+      grid-column:3;position:static;float:none;width:100%;height:auto;margin:0;padding:0;background:none;
+    }
+    & .elite-package-select select {width:100%}
+    & .elite-package-info {font:450 14px/1.45 var(--tv-font);color:var(--tv-muted)}
+    @media(max-width:920px) {
+      grid-template-columns:minmax(0,1fr);
+      & > :is(.elite-package-image,.elite-package-image-new,ul,.elite-package-select,.elite-package-info,.elite-package-select-button-container) {
+        grid-column:1;grid-row:auto;
+      }
+    }
+  }
+  @media(min-width:921px) {
+    & .elite-packages-container .elite-package-image {grid-row:1/span 3}
+    & .elite-packages-container-elite .auto-renews {grid-column:2}
+  }
+  & :is(.packages-item-action-container,.purchased-item-action-container,.elite-package-select-button-container,.upgrade-button-container) :is(button,.mdl-button) {
+    display:inline-flex;justify-content:center;align-items:center;left:auto;width:100%;height:auto;
+    padding:10px 14px;box-sizing:border-box;min-height:44px;white-space:normal;text-align:center;
+    background:var(--tv-selected);color:var(--tv-accent);border:0;box-shadow:none;
+    font:600 15px/1.4 var(--tv-font);
+    &:enabled:hover,&:any-link:hover {background:var(--tv-accent);color:var(--tv-on-accent)}
+  }
+}

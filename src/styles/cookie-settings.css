@@ -1,0 +1,59 @@
+/* Standalone cookie preferences. Leave CMG's consent controls, site-wide
+   disclaimer, and the separate Account Settings tab under their own owners. */
+html:has(main .page-content #cookie-settings-vue) {
+  & main.mdl-layout__content:has(#cookie-settings-vue) {
+    --cookie-paper:#191a19;
+    @media(prefers-color-scheme:light) {--cookie-paper:#f8faf7}
+    --cookie-ink:light-dark(#19211c,#f7faf6);
+    --cookie-copy:light-dark(#49544e,#bbc4bd);
+    --cookie-rule:light-dark(#d5dcd7,#393e3a);
+    --cookie-accent:light-dark(#106731,#89e887);
+    background-color:var(--cookie-paper);
+    & > .page-content {background:var(--cookie-paper);min-width:0}
+  }
+  & main.mdl-layout__content .page-content #cookie-settings-vue {
+    color-scheme:light dark;
+    box-sizing:border-box;width:min(100%,820px);min-width:0;float:none;
+    margin:0 auto;padding:clamp(28px,5vw,70px) clamp(16px,4vw,40px) 96px;
+    font:400 16px/1.6 system-ui,sans-serif;color:var(--cookie-copy);overflow-wrap:anywhere;
+    & h1 {
+      font:700 clamp(32px,5vw,48px)/1.1 system-ui,sans-serif;
+      color:var(--cookie-ink);letter-spacing:-.04em;margin:0 0 22px;
+      & .dash-over {font:inherit;color:inherit;padding:0;border:0}
+      & .dash-over::before {content:none}
+    }
+    & .cookies-info {display:block;color:var(--cookie-ink);font:560 16px/1.55 system-ui,sans-serif;margin:16px 0 24px}
+    & > .row, & > .row > .col-xs-12 {margin:0;padding:0;float:none;width:100%}
+    & form.cookie-settings-component {
+      margin:0;padding:0;
+      & > div {float:none;width:auto;margin:0;padding:0}
+      & .cookie-block {
+        min-height:0;height:auto;padding:18px 0;border-top:1px solid var(--cookie-rule);
+      }
+      & label.mdl-checkbox {
+        height:auto;min-height:28px;margin:0;white-space:normal;
+        font:600 17px/1.45 system-ui,sans-serif;color:var(--cookie-ink);
+        & input {accent-color:var(--cookie-accent);margin-block:0}
+        & span.custom-checkbox-label {margin:0;color:inherit;font:inherit;text-transform:none}
+        &:not(.is-upgraded) {display:flex;align-items:center;gap:12px;padding-left:0}
+        &:not(.is-upgraded) input {width:18px;height:18px;flex:none;margin:0}
+        & .mdl-checkbox__box-outline {border-color:var(--cookie-copy);border-radius:3px}
+        &:has(:checked) .mdl-checkbox__box-outline {border-color:var(--cookie-accent)}
+        &:has(:focus-visible) {outline:2px solid var(--cookie-accent);outline-offset:4px;border-radius:3px}
+        &:has(:disabled) {cursor:default;color:var(--cookie-copy)}
+      }
+      & .cookie-info {color:var(--cookie-copy);padding:4px 0 0 30px;font:400 15px/1.55 system-ui,sans-serif}
+      & button[type=submit], & button.mdl-button {
+        box-sizing:border-box;float:none;max-width:100%;width:auto;min-width:0;
+        min-height:44px;height:auto;white-space:normal;overflow-wrap:anywhere;
+        margin:14px 0 0;padding:11px 20px;border:0;border-radius:8px;box-shadow:none;
+        font:600 16px/1.4 system-ui,sans-serif;letter-spacing:normal;text-transform:none;
+        background:var(--cookie-accent);color:light-dark(white,#102314);
+        &:enabled:hover {background:light-dark(#0b5627,#a1ed9b)}
+        &:focus-visible {outline:2px solid var(--cookie-ink);outline-offset:4px}
+        &:disabled, &[aria-disabled=true] {background:var(--cookie-rule);color:var(--cookie-copy)}
+        @media(max-width:500px) {width:100%}
+      }
+    }
+  }
+}
