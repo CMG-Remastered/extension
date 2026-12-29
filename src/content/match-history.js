@@ -50,7 +50,7 @@ function tvArenaRows(table) {
 }
 
 function tvArenaOutcome(match) {
-  if(/pending|disput|cancel|in progress|void/i.test(match.status||'')) return ''
+  if(/pending|disput|cancel|in[\s_-]+progress|void/i.test(match.status||'')) return ''
   if(/^(w|win|won|victory)$/i.test(match.result)) return 'won'
   if(/^(l|loss|lost|defeat)$/i.test(match.result)) return 'lost'
   return ''

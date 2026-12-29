@@ -43,7 +43,8 @@ function tournamentSource(path) {
       const table=link.closest('tr:has(.cmg-price-style)')
       const container=card || table || link.closest('article,.chat-notification-single,.popup-dialog-content')
       const score=card || table?3:container?.matches('article') && !/^play in our /i.test(clean(container))?2:1
-      if(quality.get(url)>=score) continue
+      const prior=quality.get(url)
+      if(prior?.score>score) continue
       let lines=[]
       for(let el=container || link;el && el!==document.body;el=el.parentElement) {
         const text=el.innerText?.trim() || ''
@@ -68,7 +69,9 @@ function tournamentSource(path) {
       const hour=clean(table?.querySelector('.start-date-hour'))
       const start=(hour && [day,hour].filter(Boolean).join(' ')) || clean(card?.querySelector('.start-date')) ||
         find(/^(?:(?:[a-z]{3,9}\s+\d{1,2}|today|tomorrow|\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?),?\s+)?\d{1,2}:[0-5]\d\s*(?:[ap]m\b\s*)?(?:[a-z]{2,5})?$/i)
-      const prize=clean(card?.querySelector('.prize-block .rectangle p')) || clean(table?.querySelector('.cmg-price-style')) || find(/^\$[\d,.]+$/)
+      // A standalone dollar value can also be the entry fee.
+      const prize=clean(card?.querySelector('.prize-block .rectangle p')) || clean(table?.querySelector('.cmg-price-style')) ||
+        lines.find((line,i)=>/^\$[\d,.]+$/.test(line) && !(feeLabel>=0 && i===feeLabel+1) && !(table && line===fee)) || ''
       const valueAfter=label=>{
         const i=lines.findIndex(line=>label.test(line))
         const value=i>=0?lines[i+1]:''
@@ -79,7 +82,9 @@ function tournamentSource(path) {
       const status=find(/^(registration open|registration closed|in progress|check[ -]in open|completed|cancelled|canceled|full)$/i)
       const perPlayer=!!table || lines.some(line=>/^entry\s*\/\s*player$/i.test(line))
       if(title.includes('<%')) continue
-      quality.set(url,score)
+      const completeness=[nativeTitle,size,region,entry,start,prize,enrolled,capacity,status].filter(Boolean).length
+      if(prior?.score===score && prior.completeness>=completeness) continue
+      quality.set(url,{score,completeness})
       result.set(url,{url,title,size,region,entry,start,prize,enrolled,capacity,status,perPlayer,guaranteed:!!table?.querySelector('.color-guaranteed')})
     }
     return [...result.values()]
