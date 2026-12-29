@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { chromium } from 'playwright'
 
 export async function openFixture(t, path, html) {
-  const extension = resolve(process.env.TV_HOME_DIR || 'dist/extension')
+  const extension = resolve('dist/extension')
   await access(resolve(extension, 'manifest.json'))
   const context = await chromium.launchPersistentContext('', {
     channel: 'chromium',

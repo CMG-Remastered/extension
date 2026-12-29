@@ -46,7 +46,7 @@ class HTMLMediaElement {
     return (this.pending = Promise.resolve())
   }
 }
-const filename = resolve(process.env.TV_HOME_DIR || 'dist/extension', 'ready-audio.js')
+const filename = resolve('dist/extension', 'ready-audio.js')
 const realm = {
   Response,
   BaseAudioContext,

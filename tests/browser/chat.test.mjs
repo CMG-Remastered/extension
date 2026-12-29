@@ -39,7 +39,7 @@ test('chat fetches team stats only on request and leaves unrelated links alone',
   })
   await page.goto(origin + '/home')
   await page.addScriptTag({
-    path: resolve(process.env.TV_HOME_DIR || 'dist/extension', 'mount.js'),
+    path: resolve('dist/extension', 'mount.js'),
   })
   await page.evaluate(() => {
     document.querySelector('#chat-component').showPopover()
