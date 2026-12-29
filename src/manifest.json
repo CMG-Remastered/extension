@@ -3,7 +3,7 @@
   "name": "CMG Remastered",
   "version": "0.43.9",
   "action": {
-    "default_title": "Toggle CMG Remastered 0.43.9"
+    "default_title": "Toggle CMG Remastered"
   },
   "background": {
     "service_worker": "worker.js"

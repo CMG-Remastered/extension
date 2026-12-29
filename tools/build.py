@@ -69,21 +69,30 @@ def frame(games, glyphs):
     )
 
 
-def assets(html, games):
-    # Never sweep the working directory into the extension.
+def assets(html, games, sheets):
+    # The frame references art in both markup and CSS. Content scripts use data URIs.
     paths = set(re.findall(r'src="(public/assets/[^"]+)"', html))
     paths.update(game["art"] for game in games)
-    for font in (ROOT / "assets/fonts").iterdir():
-        if re.fullmatch(r"(?:OFL-[\w-]+\.txt|[\w-]+\.woff2)", font.name):
-            paths.add("public/assets/fonts/" + font.name)
+    for css in sheets:
+        paths.update(re.findall(r"""url\(\s*['"]?(public/assets/[^'")\s]+)""", css))
+    paths.update(
+        f"public/assets/fonts/OFL-{name}.txt"
+        for name in ("Barlow", "BarlowCondensed", "InstrumentSans")
+    )
     for path in sorted(paths):
-        if not re.fullmatch(r"public/assets/(?:[\w-]+/)*[\w-]+\.(?:png|webp|jpg|woff2|txt)", path):
+        if not re.fullmatch(
+            r"public/assets/(?:[\w-]+/)*[\w-]+\.(?:png|webp|jpg|woff2|svg|txt)", path
+        ):
             raise ValueError(f"Unexpected asset path: {path}")
-        yield path, (ROOT / path.removeprefix("public/")).read_bytes()
+        source = ROOT / path.removeprefix("public/")
+        if not source.resolve().is_relative_to(ROOT / "assets"):
+            raise ValueError(f"Asset outside project: {path}")
+        yield path, source.read_bytes()
 
 
 def assemble():
     manifest = json.loads(read("manifest.json"))
+    manifest["action"]["default_title"] += " " + manifest["version"]
     games = json.loads(read("games.json"))
     glyphs = json.loads(read("glyphs.json"))
     listings = routes.listings_for(games)
@@ -128,7 +137,7 @@ def assemble():
         if not re.fullmatch(r"remastered-(16|32|48|128)\.png", name):
             raise ValueError(f"Unexpected icon name: {name}")
         files[name] = (ROOT / "icons" / name).read_bytes()
-    files.update(assets(html, games))
+    files.update(assets(html, games, [files["design.css"], files["navigation.css"]]))
     return {name: data.encode() if isinstance(data, str) else data for name, data in files.items()}
 
 
@@ -146,7 +155,7 @@ def archive(files):
 
 def write_extension(files, folder):
     for path in (folder.parent, folder, *folder.rglob("*")):
-        if path.is_symlink() or getattr(path, "is_junction", lambda: False)():
+        if path.is_symlink() or path.is_junction():
             raise ValueError(f"Unexpected linked output: {path}")
         if path.is_file() and path.relative_to(folder).as_posix() not in files:
             raise ValueError(f"Move stale file out of the build directory: {path}")
@@ -167,13 +176,20 @@ def main():
     if not re.fullmatch(r"\d+(?:\.\d+){0,3}", version):
         raise ValueError("Invalid extension version")
     if args.verify:
-        expected = (ROOT / "releases" / f"{version}.sha256").read_text("utf8")
+        reference = ROOT / "releases" / f"{version}.sha256"
+        if not reference.is_file():
+            raise SystemExit(
+                f"No published checksums for {version}. Omit --verify for a development build."
+            )
+        expected = reference.read_text("utf8")
         actual = "".join(f"{sha256(files[name]).hexdigest()}  {name}\n" for name in sorted(files))
         if actual != expected:
             raise SystemExit("Files differ from the reference release")
     write_extension(files, DIST / "extension")
     data = archive(files)
     output = DIST / f"CMG-Remastered-{version}.zip"
+    if output.is_symlink():
+        raise ValueError("The output archive must be a regular file")
     output.write_bytes(data)
     print(f"{output.name}  {len(files)} files  SHA-256 {sha256(data).hexdigest()}")
 
