@@ -68,4 +68,6 @@ Different compression libraries can produce different archive hashes from identi
 
 ## Credits
 
-Created by Spikejones27. This project is unaffiliated with Checkmate Gaming. All rights reserved in original contributions. Third-party artwork and marks belong to their respective owners. The [fonts](assets/fonts/) and [flag artwork](src/styles/flags.css) carry their own licenses.
+Created by **Grappe Koolaid**.
+
+This project is unaffiliated with Checkmate Gaming. All rights reserved in original contributions. Third-party artwork and marks belong to their respective owners. The [fonts](assets/fonts/) and [flag artwork](src/styles/flags.css) carry their own licenses.
