@@ -1,0 +1,1754 @@
+/* Experience readability */
+/* Readable competition UI: display figures keep their scale; copy and controls
+   receive usable type without shrinking the viewport into a desktop page. */
+.cmg-shell #workspace:not(:has(.team-mobile-workspace)) p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.cmg-shell #workspace :where(.site-meta, .field-label, .eyebrow) {
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+.cmg-shell #workspace :where(.primary-button, .quiet-button) {
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.3;
+  min-height: 44px;
+}
+.cmg-shell #workspace :where(.text-button) {
+  font-size: 13px;
+  min-height: 44px;
+}
+.cmg-shell
+  #workspace
+  :where(
+    .site-list-row small,
+    .site-list-row p,
+    .site-status,
+    .site-meta,
+    .site-table small,
+    .team-page-member p,
+    .team-page-member small
+  ) {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.cmg-shell
+  #workspace
+  :where(.site-tabs > button, .filter-tabs > button, .tournament-category-strip > button) {
+  font-size: 14px;
+}
+.cmg-shell #workspace :where(td, th) {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.cmg-shell #workspace :where(td small) {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.cmg-shell #workspace :where(label) {
+  font-size: 13px;
+}
+.cmg-shell #workspace :where(input, textarea, select) {
+  font-size: 15px;
+}
+.cmg-shell #workspace .dashboard-feature p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.cmg-shell
+  #workspace
+  :where(
+    .dashboard-section-label,
+    .dashboard-heading > div > span,
+    .dashboard-session-action,
+    .dashboard-session header > .text-button
+  ) {
+  font-size: 13px;
+}
+.cmg-shell #workspace .dashboard-shortcut > small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.cmg-shell #workspace .dashboard-event > div > small,
+.cmg-shell #workspace .dashboard-event > div > span {
+  font-size: 13px;
+  line-height: 1.45;
+}
+.cmg-shell #workspace .dashboard-discover small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.cmg-shell #workspace .dashboard-discover strong {
+  font-size: 16px;
+}
+.cmg-shell #workspace .profile-competitive-snapshot :where(small, span),
+.cmg-shell #workspace .profile-game-breakdown :where(small, span) {
+  font-size: 13px;
+  line-height: 1.45;
+}
+.cmg-shell #workspace .trophy-award-label {
+  font-size: 13px;
+}
+.cmg-shell #workspace .tournament-info p,
+.cmg-shell #workspace .tournament-info .eyebrow,
+.cmg-shell #workspace .tournament-time > span,
+.cmg-shell #workspace .tournament-time > strong {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.cmg-shell #workspace .tournament-art > span {
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 4px 6px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  background: #101010d9;
+  border-radius: 4px;
+  letter-spacing: 0;
+}
+.cmg-shell #workspace .tournament-info h2 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.cmg-shell #workspace .tournament-row {
+  gap: 16px;
+}
+.cmg-shell #workspace .tournament-row .round-button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+}
+.cmg-shell #workspace .arena-player-main .competitive-player-link {
+  font-size: 14px;
+  line-height: 1.3;
+}
+.cmg-shell #workspace .arena-player-main small {
+  font-size: 12px;
+  line-height: 16px;
+}
+.cmg-shell #workspace .arena-room-details > .site-tabs > button,
+.cmg-shell #workspace .room-actions > button {
+  min-height: 48px;
+}
+.cmg-shell #workspace .player-caption,
+.cmg-shell #workspace .player-status,
+.cmg-shell #workspace .squad-note {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.cmg-shell #workspace .rank-summary .muted,
+.cmg-shell #workspace .rank-summary .eyebrow,
+.cmg-shell #workspace .xp-next,
+.cmg-shell #workspace .fair-play small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.cmg-shell #workspace .fair-play strong,
+.cmg-shell #workspace .queue-status {
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.cmg-shell #workspace .queue-bar p {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.cmg-shell #workspace .settings-heading > span:last-child,
+.cmg-shell #workspace .xp-line > span {
+  font-size: 12px;
+}
+.cmg-shell .experience-footer-groups button {
+  font-size: 14px;
+  min-height: 40px;
+}
+.cmg-shell .experience-footer-brand p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.cmg-shell .experience-footer-bottom,
+.cmg-shell .experience-footer-bottom button {
+  font-size: 12px;
+}
+.experience-dialog :where(.modal-copy, .destination-explanation, .team-slot-rule) {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.experience-dialog
+  :where(
+    .invite-row-members,
+    .invite-row-summary small,
+    .team-game-name,
+    .team-format-label,
+    .team-member-meta,
+    .team-ladder-label,
+    .field-label
+  ) {
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.experience-dialog .team-identity-name,
+.experience-dialog .team-choice-copy .team-identity-name {
+  font-size: 17px;
+  line-height: 1.3;
+}
+.experience-dialog
+  :where(.experience-account-primary, .experience-account-section)
+  > div
+  > button
+  small {
+  font-size: 13px;
+}
+.experience-dialog .experience-account-primary > button small {
+  font-size: 12px;
+}
+.experience-dialog .experience-account-resources > button {
+  font-size: 13px;
+}
+.experience-dialog .invite-row-summary {
+  min-width: 48px;
+}
+@media (max-width: 900px) {
+  .cmg-shell #workspace:not(:has(.team-mobile-workspace)) p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .cmg-shell #workspace :where(input, select, textarea) {
+    font-size: 16px;
+  }
+  .cmg-shell #workspace :where(.primary-button, .quiet-button, .text-button) {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .cmg-shell
+    #workspace
+    :where(.site-tabs > button, .filter-tabs > button, .tournament-category-strip > button) {
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .cmg-shell
+    #workspace
+    :where(
+      .profile-membership,
+      .profile-context-label,
+      .profile-competitive-note,
+      .profile-stat-label
+    ) {
+    font-size: 13px;
+  }
+  .cmg-shell
+    #workspace
+    :where(
+      .lc-channel-copy small,
+      .lc-room-meta,
+      .lc-message-time,
+      .match-chat-message time,
+      .conversation-message time
+    ) {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .cmg-shell
+    #workspace
+    :where(
+      .lc-message-text,
+      .lc-message-body,
+      .match-chat-message p,
+      .community-message p,
+      .conversation-message p
+    ) {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .cmg-shell #workspace .dashboard-heading > div > span {
+    font-size: 13px;
+  }
+  .cmg-shell #workspace .dashboard-shortcut > span {
+    font-size: 14px;
+  }
+  .cmg-shell #workspace .dashboard-shortcut > small {
+    font-size: 12px;
+  }
+  .cmg-shell #workspace .dashboard-feature p {
+    font-size: 14px;
+  }
+  .cmg-shell #workspace .dashboard-event > div > strong {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .cmg-shell #workspace .dashboard-event {
+    padding: 16px;
+    gap: 12px;
+  }
+  .cmg-shell #workspace .dashboard-event > div > small,
+  .cmg-shell #workspace .dashboard-event > div > span {
+    font-size: 12px;
+  }
+  .cmg-shell #workspace .dashboard-party-line p {
+    font-size: 13px;
+  }
+  .cmg-shell #workspace .tournament-info h2 {
+    font-size: 17px;
+  }
+  .cmg-shell #workspace .tournament-time > strong {
+    white-space: normal;
+  }
+  .cmg-shell #workspace .tournament-row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) 44px;
+    gap: 12px;
+    padding: 20px 0;
+  }
+  .cmg-shell #workspace .tournament-art {
+    width: 72px;
+    height: 96px;
+    grid-row: 1/3;
+  }
+  .cmg-shell #workspace .tournament-info {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+  .cmg-shell #workspace .tournament-info h2 {
+    margin: 6px 0;
+  }
+  .cmg-shell #workspace .tournament-time {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    white-space: normal;
+  }
+  .cmg-shell #workspace .tournament-row > .round-button {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+  .cmg-shell #workspace .tournament-art > span {
+    font-size: 10px;
+    padding: 4px 2px;
+    text-align: center;
+  }
+  .cmg-shell #workspace .arena-player-main .competitive-player-link {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .cmg-shell #workspace .arena-player-main small {
+    font-size: 12px;
+  }
+  .cmg-shell #workspace .team-poster-identity > span {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .cmg-shell #workspace .team-poster-identity > small {
+    font-size: 12px;
+    line-height: 18px;
+    margin-top: 6px;
+  }
+  .cmg-shell #workspace .team-poster-identity > p {
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .cmg-shell #workspace .poster-record > span,
+  .cmg-shell #workspace .poster-record > p {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .cmg-shell #workspace .team-panel-score > strong > small,
+  .cmg-shell #workspace .poster-record > p > span {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .cmg-shell #workspace .poster-rating > span,
+  .cmg-shell #workspace .team-panel-standing > span,
+  .cmg-shell #workspace .team-rating-value > small {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .cmg-shell #workspace .team-poster-form > span {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .cmg-shell #workspace .team-poster-actions > .primary-button,
+  .cmg-shell #workspace .team-poster-actions > .quiet-button {
+    font-size: 14px;
+  }
+  .cmg-shell #workspace .team-board-scope > .quiet-button {
+    font-size: 14px;
+  }
+  .cmg-shell #workspace .team-deck-position > span {
+    font-size: 13px;
+  }
+  .cmg-shell #workspace .team-mobile-heading p {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .cmg-shell .mobile-bottom-nav > button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .experience-dialog :where(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+    font-size: 16px;
+  }
+}
+@media (max-width: 360px) {
+  .cmg-shell #workspace .team-poster-identity > p {
+    font-size: 12px;
+  }
+  .cmg-shell #workspace .team-poster-identity > small {
+    font-size: 11px;
+    line-height: 16px;
+  }
+  .cmg-shell #workspace .tournament-row {
+    grid-template-columns: 56px minmax(0, 1fr) 44px;
+    gap: 8px;
+  }
+  .cmg-shell #workspace .tournament-art {
+    width: 56px;
+    height: 88px;
+  }
+  .cmg-shell #workspace .tournament-art > span {
+    font-size: 10px;
+    left: 0;
+    right: 0;
+    padding: 4px 0;
+  }
+  .cmg-shell #workspace .tournament-info h2 {
+    font-size: 16px;
+  }
+}
+
+/* Reading context stays legible beside display records and competition art. */
+@media (min-width: 901px) {
+  .cmg-shell
+    #workspace
+    :is(
+      .team-panel-standing > span,
+      .team-panel-rate > span,
+      .team-metric-label,
+      .team-panel-record > span,
+      .team-panel-record > p,
+      .team-panel-score > strong > small,
+      .team-panel-rating > span,
+      .team-rating-value > small,
+      .team-poster-form > span
+    ) {
+    font-size: 12px;
+    line-height: 1.45;
+    letter-spacing: 0;
+  }
+  .cmg-shell #workspace .team-panel-game > span {
+    font-size: 13px;
+  }
+}
+.cmg-shell
+  #workspace
+  :is(
+    .lc-kicker,
+    .lc-preview-label,
+    .lc-room-identity > span,
+    .lc-room-identity > p,
+    .lc-day > span,
+    .lc-day > small,
+    .lc-message header > time,
+    .lc-message-tag,
+    .lc-unread > span,
+    .lc-quote > span,
+    .lc-composer-bottom > small
+  ) {
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.cmg-shell
+  #workspace
+  :is(
+    .community-chat-heading small,
+    .community-message > span,
+    .community-message > small,
+    .community-message-form > small,
+    .community-conversation-label > small,
+    .community-count
+  ) {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.cmg-shell
+  #workspace
+  :is(
+    .account-field-caption > span,
+    .account-optional,
+    .account-savebar > span,
+    .account-social-link-row > div > span,
+    .account-social-link-row small,
+    .account-info-line > p,
+    .account-security-notice > p,
+    .account-switch small,
+    .account-session small
+  ) {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.cmg-shell
+  #workspace
+  :is(
+    .commerce-ledger-copy > small,
+    .commerce-status,
+    .commerce-help-line > p,
+    .commerce-balance dt,
+    .support-match-context > small,
+    .support-match-context > span,
+    .support-response-status > span,
+    .support-response-status small
+  ) {
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+@media (max-width: 900px) {
+  .cmg-shell
+    #workspace
+    :is(
+      .lc-kicker,
+      .lc-preview-label,
+      .lc-room-identity > span,
+      .lc-room-identity > p,
+      .lc-day > span,
+      .lc-day > small,
+      .lc-message header > time,
+      .lc-message-tag,
+      .lc-unread > span,
+      .lc-quote > span,
+      .lc-composer-bottom > small,
+      .lc-channel-copy small,
+      .lc-room-meta,
+      .lc-message-time
+    ) {
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+  .cmg-shell #workspace .lc-room-brief > p,
+  .cmg-shell #workspace .lc-quote > p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .cmg-shell #workspace .lc-message > p,
+  .cmg-shell #workspace .lc-message-body,
+  .cmg-shell #workspace .lc-message-text {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .cmg-shell
+    #workspace
+    :is(
+      .community-chat-heading small,
+      .community-message > span,
+      .community-message > small,
+      .community-message-form > small,
+      .community-conversation-label > small,
+      .community-count
+    ) {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .cmg-shell #workspace .community-message > p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .cmg-shell
+    #workspace
+    :is(
+      .account-field-caption > span,
+      .account-optional,
+      .account-savebar > span,
+      .account-social-link-row > div > span,
+      .account-social-link-row small,
+      .account-info-line > p,
+      .account-security-notice > p,
+      .account-switch small,
+      .account-session small,
+      .account-main .site-form > label:not(.account-switch),
+      .account-link-editor > label
+    ) {
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+  .cmg-shell #workspace .account-section-heading > p,
+  .cmg-shell #workspace .account-info-line > p,
+  .cmg-shell #workspace .account-security-notice > p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .cmg-shell #workspace .account-section-nav > button {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .cmg-shell
+    #workspace
+    :is(
+      .commerce-ledger-copy > small,
+      .commerce-status,
+      .commerce-help-line > p,
+      .commerce-balance dt,
+      .support-match-context > small,
+      .support-match-context > span,
+      .support-response-status > span,
+      .support-response-status small
+    ) {
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+  .cmg-shell #workspace :is(.commerce-ledger-copy > strong, .commerce-ledger-end > strong) {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .cmg-shell #workspace .support-category-filter > button {
+    font-size: 14px;
+    line-height: 1.4;
+    min-height: 44px;
+  }
+}
+
+/* Series experience */
+.match-series {
+  --series-line: #393c39;
+  --series-muted: #b2b8b2;
+  background: #202220;
+  border: 1px solid var(--series-line);
+  border-radius: 12px;
+  margin: 24px 0;
+  overflow: hidden;
+  color: #f5f6f4;
+}
+.match-series-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+}
+.match-series-kicker {
+  display: block;
+  color: var(--series-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.match-series-header h2 {
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 7px 0;
+}
+.match-series-header p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--series-muted);
+  margin: 0;
+  max-width: 620px;
+}
+.match-series-score {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: none;
+}
+.match-series-score > span {
+  display: grid;
+  text-align: center;
+  gap: 5px;
+  min-width: 70px;
+}
+.match-series-score small {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--series-muted);
+  white-space: nowrap;
+}
+.match-series-score strong {
+  font-size: 44px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.match-series-score > i {
+  font-size: 26px;
+  font-style: normal;
+  color: var(--series-muted);
+  padding-top: 18px;
+}
+.match-series-maps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 1px 0 0;
+  background: var(--series-line);
+}
+.match-series-map {
+  background: #202220;
+  padding: 20px;
+  min-width: 0;
+  position: relative;
+}
+.match-series-map-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--series-muted);
+}
+.match-series-map-top > span:last-child {
+  text-align: right;
+}
+.match-series-map h3 {
+  font-size: 20px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  margin: 16px 0 6px;
+}
+.match-series-map > p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--series-muted);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.match-series-map-result {
+  border-top: 1px solid var(--series-line);
+  padding-top: 15px;
+  margin-top: 20px;
+  min-height: 62px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5px;
+}
+.match-series-map-result > strong {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.match-series-map-result > strong > span {
+  color: var(--series-muted);
+  margin: 0 10px;
+}
+.match-series-map-result > span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--series-muted);
+}
+.match-series-map--active {
+  background: #272d26;
+  box-shadow: inset 0 3px #8aff80;
+}
+.match-series-map--active .match-series-map-top > span:last-child {
+  color: #a2ff99;
+}
+.match-series-map--not-needed {
+  background: #1b1d1b;
+}
+.match-series-map--not-needed h3,
+.match-series-map--not-needed > p {
+  color: #8d938d;
+}
+.match-series--completed .match-series-score strong {
+  color: #a2ff99;
+}
+.match-series--conflicting {
+  border-color: #8b7151;
+}
+.match-series--conflicting .match-series-kicker,
+.match-series-map--conflicting .match-series-map-top > span:last-child {
+  color: #e3bb84;
+}
+.match-series-map--conflicting {
+  background: #2b2721;
+}
+@media (max-width: 600px) {
+  .match-series-header {
+    padding: 20px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .match-series-header > div:first-child {
+    flex: 1 1 220px;
+  }
+  .match-series-score {
+    width: 100%;
+    padding-top: 16px;
+    border-top: 1px solid var(--series-line);
+    justify-content: center;
+    gap: 24px;
+  }
+  .match-series-score > span {
+    min-width: 84px;
+  }
+  .match-series-maps {
+    grid-template-columns: 1fr;
+  }
+  .match-series-map {
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 96px;
+    column-gap: 16px;
+  }
+  .match-series-map-top {
+    grid-column: 1/3;
+    margin-bottom: 10px;
+  }
+  .match-series-map h3 {
+    grid-column: 1;
+    margin: 0 0 5px;
+    font-size: 20px;
+  }
+  .match-series-map > p {
+    grid-column: 1;
+  }
+  .match-series-map-result {
+    grid-column: 2;
+    grid-row: 2/4;
+    border: 0;
+    border-left: 1px solid var(--series-line);
+    margin: 0;
+    padding: 0 0 0 12px;
+    justify-content: center;
+    min-height: 56px;
+  }
+  .match-series-map-result > strong {
+    font-size: 24px;
+  }
+  .match-series-map-result > strong > span {
+    margin: 0 7px;
+  }
+}
+.series-report-fields {
+  margin: 20px 0;
+  border: 1px solid #ffffff16;
+  padding: 16px;
+  border-radius: 8px;
+}
+.series-report-fields summary {
+  font-size: 14px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.series-report-fields p {
+  margin: 12px 0 20px;
+  color: var(--muted);
+}
+.series-report-fields fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  border: 0;
+  padding: 0;
+  margin: 0 0 16px;
+  min-width: 0;
+}
+.series-report-fields legend {
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.series-report-fields label {
+  display: block;
+  min-width: 0;
+  font-size: 13px;
+}
+.series-report-fields input {
+  width: 100%;
+  margin-top: 6px;
+  min-width: 0;
+  font-size: 16px;
+}
+
+.match-series--unconfirmed .match-series-score strong {
+  color: var(--text, #f5f6f4);
+}
+
+/* Competition entry */
+.entry-confirmation > h3 {
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 16px 0 8px;
+}
+.entry-confirmation > p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.entry-confirmed-team {
+  margin: 24px 0 20px;
+  padding: 16px;
+  background: #202020;
+  border-radius: 8px;
+}
+.entry-confirmed-players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-bottom: 24px;
+}
+.entry-confirmed-players > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.entry-confirmed-players .avatar {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  font-size: 12px;
+}
+.entry-confirmation > .site-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.entry-confirmation > .site-status .icon {
+  width: 18px;
+  height: 18px;
+}
+.entry-confirmation > .text-button {
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 8px;
+}
+.entry-confirmation-dialog #entry-review-error {
+  margin: 12px 0;
+}
+.cmg-shell #workspace .competition-primary-action {
+  margin-top: 20px;
+  min-height: 44px;
+  font-size: 14px;
+  padding: 0 16px;
+  gap: 24px;
+  width: fit-content;
+  max-width: 100%;
+}
+.cmg-shell #workspace .competition-rosters.competition-lineup-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin: 0;
+  min-width: 0;
+}
+.competition-lineup-board > .competition-lineup-record-note {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.competition-lineup-heading {
+  min-width: 0;
+  padding: 4px 0 12px;
+  align-self: stretch;
+}
+.competition-lineup-heading > span {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.competition-lineup-heading h3 {
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+.competition-lineup-board .competition-player-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 16px;
+  gap: 10px;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  height: 96px;
+  min-height: 96px;
+  padding: 12px 16px;
+  margin: 0;
+  background: #ffffff05;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.competition-lineup-board .competition-player-row > .avatar {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  margin: 0;
+  font-size: 13px;
+}
+.competition-player-main {
+  display: grid;
+  grid-template-rows: 44px 18px;
+  align-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+.competition-player-main > strong {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.competition-player-main .competitive-player-link {
+  display: flex;
+  align-items: center;
+  min-width: 44px;
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.competition-player-main > small {
+  display: block;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.competition-player-check {
+  display: flex;
+  align-items: center;
+  width: 16px;
+  height: 18px;
+  color: var(--muted);
+}
+.competition-player-check .icon {
+  width: 16px;
+  height: 16px;
+}
+.competition-player-row > .cc-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.competition-lineup-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.competition-lineup-footer > span {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+@media (max-width: 480px) {
+  .cmg-shell #workspace .competition-rosters.competition-lineup-board {
+    gap: 8px 10px;
+  }
+  .competition-lineup-heading > span {
+    font-size: 12px;
+  }
+  .competition-lineup-heading h3 {
+    font-size: 16px;
+  }
+  .competition-lineup-board .competition-player-row {
+    grid-template-columns: 24px minmax(0, 1fr) 12px;
+    gap: 6px;
+    padding: 12px;
+  }
+  .competition-lineup-board .competition-player-row > .avatar {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    font-size: 11px;
+  }
+  .competition-player-main .competitive-player-link {
+    font-size: 13px;
+  }
+  .competition-player-check,
+  .competition-player-check .icon {
+    width: 12px;
+  }
+  .competition-player-main > small {
+    font-size: 12px;
+  }
+}
+
+/* Interaction polish */
+/* Expand touch planes while preserving the established competition composition. */
+.cmg-shell .experience-header .search-button,
+.cmg-shell .experience-header .account-button {
+  box-sizing: border-box;
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+}
+.cmg-shell .experience-header .party-button {
+  min-height: 44px;
+  height: 44px;
+}
+.cmg-shell .experience-header .top-actions {
+  flex-shrink: 0;
+}
+.cmg-shell #workspace .dashboard-session [data-action='invite'] {
+  box-sizing: border-box;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+}
+.cmg-shell
+  #workspace
+  :is(.team-poster-identity, .team-panel-identity)
+  h3:has(> button[data-open-team-page]) {
+  display: flow-root;
+}
+.cmg-shell
+  #workspace
+  :is(.team-poster-identity, .team-panel-identity)
+  h3
+  > button[data-open-team-page] {
+  box-sizing: content-box;
+  min-height: 0;
+  padding-block: max(0px, calc((44.125px - 1lh) / 2));
+  margin-block: min(0px, calc((1lh + 2px - 44.125px) / 2));
+}
+.cmg-shell #workspace .lc-avatar {
+  box-sizing: border-box;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  flex: 0 0 44px;
+}
+.cmg-shell #workspace .lc-avatar-spacer {
+  width: 44px;
+  min-width: 44px;
+  flex: 0 0 44px;
+}
+.cmg-shell #workspace .lc-message-body header > button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.cmg-shell #workspace .history-table .icon-button {
+  box-sizing: border-box;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+}
+.cmg-shell #workspace button[data-account-link-cancel] {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Header account polish */
+/* Keep each header action inside its own hit area, including saved avatar frames. */
+/* The identity action sits above calling-card artwork, so its surface stays opaque. */
+.experience-dialog .experience-account-identity > .quiet-button {
+  min-height: 44px;
+  background: #252a24;
+  border-color: #626c5a;
+  color: #e4e9e1;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease;
+}
+.experience-dialog .experience-account-identity > .quiet-button:hover {
+  background: #30362e;
+  border-color: #626c5a;
+  color: var(--lime);
+}
+.experience-dialog .experience-account-identity > .quiet-button:active {
+  background: #383f35;
+}
+.experience-dialog .experience-account-resources {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, max(8em, calc((100% - 12px) / 2))), 1fr)
+  );
+  gap: 4px 12px;
+  font: 500 14px/1.45 var(--sans);
+}
+.experience-dialog .experience-account-resources > button {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px;
+  font: inherit;
+  text-align: left;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  color: #b8c0b6;
+  border-radius: 4px;
+}
+.experience-dialog .experience-account-resources > button:hover {
+  background: #303630;
+  color: #f5f5f3;
+}
+.experience-dialog .experience-account-identity > div {
+  min-width: 0;
+}
+.experience-dialog.experience-account .experience-account-identity .elite-member-wordmark {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: normal;
+  line-height: 1.5;
+}
+/* Keep a balance intact when enlarged text needs the full card width. */
+.experience-account .cash-access-balance > strong {
+  grid-column: 1/-1;
+  white-space: nowrap;
+}
+.experience-account .cash-access-balance > .icon {
+  grid-row: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience-dialog .experience-account-identity > .quiet-button {
+    transition: none;
+  }
+}
+
+.cmg-shell .experience-header .account-button {
+  box-sizing: border-box;
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 6px;
+  gap: 0;
+}
+.cmg-shell .experience-header .account-button .avatar {
+  flex: none;
+  margin: 0;
+  line-height: 1;
+}
+.cmg-shell .experience-header .account-button > .icon {
+  display: none;
+  flex: none;
+  margin: 0;
+}
+@media (min-width: 1201px) {
+  .cmg-shell .experience-header .top-actions {
+    gap: 12px;
+  }
+  .cmg-shell .experience-header .account-button {
+    flex-basis: 68px;
+    width: 68px;
+    min-width: 68px;
+    padding: 6px 8px;
+    gap: 8px;
+  }
+  .cmg-shell .experience-header .account-button > .icon {
+    display: block;
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* Responsive content */
+/* Flexible copy and control groups keep their normal composition until the
+   available space or text size requires another line. */
+.cmg-shell #workspace .dashboard-bottom > section {
+  min-width: 0;
+}
+.cmg-shell #workspace .dashboard-bottom header {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.cmg-shell #workspace .dashboard-bottom header > div {
+  min-width: 0;
+}
+.cmg-shell #workspace .dashboard-event {
+  min-width: 0;
+  max-width: 100%;
+}
+.cmg-shell #workspace .dashboard-event > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cmg-shell #workspace .dashboard-event > div > strong {
+  overflow-wrap: anywhere;
+}
+.cmg-shell #workspace .dashboard-shortcut > span {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.cmg-shell #workspace .dashboard-shortcut > span > .icon:last-child {
+  flex: none;
+}
+.cmg-shell #workspace .account-savebar {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.cmg-shell #workspace .account-savebar > div {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.cmg-shell #workspace .account-savebar > div > button {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+.cmg-shell #workspace .history-heading {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.cmg-shell #workspace .history-heading .subtle-tag {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.cmg-shell #workspace .support-category-filter {
+  min-width: 0;
+  max-width: 100%;
+}
+.cmg-shell #workspace .support-category-filter > button {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.cmg-shell
+  #workspace
+  :is(
+    .guest-landing-hero > div,
+    .guest-company-hero > div,
+    .guest-games-strip > div,
+    .season-rank-hero > div:last-child,
+    .support-rule-reader > header > div
+  ) {
+  min-width: 0;
+  max-width: 100%;
+}
+.cmg-shell #workspace :is(.guest-landing-hero h1, .guest-company-hero h2, .guest-games-strip h2) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.cmg-shell #workspace .guest-auth-bottom > button {
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: 12px 16px;
+  white-space: normal;
+  line-height: 1.5;
+}
+.cmg-shell #workspace .guest-company-hero .primary-button {
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 48px;
+  padding: 12px 16px;
+  white-space: normal;
+  line-height: 1.5;
+}
+.cmg-shell #workspace .support-rule-reader > header > div {
+  flex: 1;
+}
+.cmg-shell #workspace .support-rule-reader > header h2 {
+  overflow-wrap: anywhere;
+}
+.cmg-shell #workspace .support-rule-section {
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+.cmg-shell #workspace .season-rank-hero > .rank-emblem > span {
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
+.cmg-shell #workspace .customization-heading {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.cmg-shell #workspace .customization-heading > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.cmg-shell #workspace .customization-heading > .text-button {
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+  line-height: 1.5;
+}
+.cmg-shell #workspace .browse-banner {
+  height: auto;
+  min-height: 150px;
+}
+.cmg-shell #workspace .browse-banner > img {
+  height: 150px;
+}
+.cmg-shell #workspace .browse-banner > div {
+  min-width: 0;
+  padding-block: 12px;
+}
+.cmg-shell #workspace .browse-banner h2 {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.cmg-shell #workspace .roster-discovery > .section-top {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cmg-shell #workspace .roster-discovery > .section-top > div {
+  flex: 1 1 280px;
+  min-width: 0;
+  max-width: 100%;
+}
+.cmg-shell #workspace .roster-discovery > .section-top h2 {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.cmg-shell #workspace .recent-series-result {
+  width: max-content;
+  height: auto;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 4px 6px;
+}
+@media (max-width: 900px) {
+  .cmg-shell #workspace .browse-banner {
+    min-height: 105px;
+  }
+  .cmg-shell #workspace .browse-banner > img {
+    height: 105px;
+  }
+}
+@media (max-width: 900px) {
+  .cmg-shell #workspace.is-type-expanded .guest-games-strip > div:last-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cmg-shell #workspace.is-type-expanded .guest-games-strip > div:last-child > button {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .cmg-shell #workspace.is-type-expanded .guest-games-strip > div:last-child > button > span {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .cmg-shell #workspace.is-type-expanded .guest-landing-hero .site-inline-actions > button {
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 48px;
+    padding: 12px 16px;
+    white-space: normal;
+    line-height: 1.5;
+  }
+  .cmg-shell #workspace.is-type-expanded .season-rank-hero {
+    flex-wrap: wrap;
+  }
+  .cmg-shell #workspace.is-type-expanded .season-rank-hero > div:last-child {
+    flex-basis: 100%;
+  }
+  .cmg-shell #workspace.is-type-expanded .customization-type-filter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 100%;
+  }
+  .cmg-shell #workspace.is-type-expanded .customization-type-filter > button {
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    white-space: normal;
+    line-height: 1.5;
+    padding: 12px;
+  }
+  .cmg-shell #workspace.is-type-expanded .page-heading {
+    flex-wrap: wrap;
+  }
+  .cmg-shell #workspace.is-type-expanded .page-heading > div {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .cmg-shell #workspace.is-type-expanded .page-heading h1 {
+    overflow-wrap: anywhere;
+  }
+  .cmg-shell #workspace.is-type-expanded .experience-play-nav .competition-switch {
+    display: flex;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .cmg-shell #workspace.is-type-expanded .experience-play-nav .competition-choice {
+    flex: 0 0 auto;
+    min-width: max-content;
+  }
+  .cmg-shell #workspace.is-type-expanded .match-veto > header {
+    flex-wrap: wrap;
+  }
+  .cmg-shell #workspace.is-type-expanded .competition-room-status h2 {
+    overflow-wrap: anywhere;
+  }
+  .cmg-shell #workspace.is-type-expanded .site-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .cmg-shell #workspace.is-type-expanded .site-tabs > button {
+    flex: 0 0 auto;
+    min-width: max-content;
+  }
+  .cmg-shell #workspace.is-type-expanded .competition-lineup-board .competition-player-row {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 180px;
+    align-content: start;
+    gap: 12px;
+  }
+  .cmg-shell #workspace.is-type-expanded .competition-player-main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .cmg-shell #workspace.is-type-expanded .competition-player-main .competitive-player-link {
+    height: auto;
+    min-height: 44px;
+  }
+  .cmg-shell #workspace.is-type-expanded .competition-player-main > small {
+    white-space: normal;
+    overflow: visible;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .cmg-shell #workspace.is-type-expanded .competition-player-check {
+    position: absolute;
+    top: 16px;
+    right: 12px;
+  }
+  .cmg-shell #workspace.is-type-expanded .page-heading > button {
+    white-space: normal;
+    max-width: 100%;
+  }
+  .cmg-shell #workspace.is-type-expanded .dashboard-heading {
+    flex-wrap: wrap;
+  }
+  .cmg-shell #workspace.is-type-expanded .dashboard-feature h2 {
+    overflow-wrap: anywhere;
+  }
+  .cmg-shell #workspace.is-type-expanded .dashboard-shortcuts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cmg-shell #workspace.is-type-expanded .dashboard-feature-copy > div {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .cmg-shell #workspace.is-type-expanded .dashboard-feature-copy > div > button {
+    white-space: normal;
+    min-height: 52px;
+    padding: 12px 16px;
+    max-width: 100%;
+  }
+  .cmg-shell #workspace.is-type-expanded .dashboard-event {
+    flex-wrap: wrap;
+  }
+  .cmg-shell #workspace.is-type-expanded .dashboard-event > div {
+    flex: 1 1 160px;
+  }
+  .cmg-shell #workspace.is-type-expanded .dashboard-event-prize {
+    white-space: normal;
+  }
+  .cmg-shell #workspace.is-type-expanded .dashboard-discover > div > button > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .cmg-shell #workspace.is-type-expanded .site-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cmg-shell #workspace.is-type-expanded .site-split > * {
+    min-width: 0;
+  }
+  .cmg-shell #workspace.is-type-expanded .profile-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cmg-shell #workspace.is-type-expanded .section-top {
+    flex-wrap: wrap;
+  }
+  .cmg-shell #workspace.is-type-expanded .competitive-context-heading {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .cmg-shell #workspace.is-type-expanded .competitive-performance {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .cmg-shell #workspace.is-type-expanded .competitive-context-record {
+    min-width: 0;
+    max-width: 100%;
+    padding: 20px 0 0;
+    border-left: 0;
+    border-top: 1px solid #ffffff12;
+    flex-wrap: wrap;
+  }
+  .cmg-shell #workspace.is-type-expanded .competitive-context-record > div {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .cmg-shell #workspace.is-type-expanded .competitive-context-record dd {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .cmg-shell #workspace.is-type-expanded .competitive-career {
+    flex-wrap: wrap;
+  }
+  .cmg-shell #workspace.is-type-expanded .competitive-career > small {
+    flex-basis: 100%;
+    text-align: left;
+  }
+  .cmg-shell #workspace.is-type-expanded .profile-tabs > button {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .cmg-shell #workspace.is-type-expanded .account-section-nav > button {
+    white-space: normal;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 48px;
+    padding: 12px;
+    overflow-wrap: anywhere;
+  }
+  .cmg-shell #workspace.is-type-expanded .support-category-filter > button {
+    flex: 1 1 100%;
+    padding: 12px;
+    min-height: 48px;
+  }
+  .cmg-shell #workspace.is-type-expanded .support-shortcuts > .quiet-button {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-height: 52px;
+    height: auto;
+    padding-block: 12px;
+  }
+  /* Enlarged type gets a flowing poster. The normal full-art deck is unchanged. */
+  .cmg-shell #workspace .team-poster.is-text-expanded {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: var(--team-poster-height);
+    max-height: none;
+    padding: 24px 20px;
+  }
+  .cmg-shell #workspace .team-poster.is-text-expanded > .team-competition-signature {
+    position: relative;
+    inset: auto;
+    align-self: flex-end;
+    height: auto;
+    min-height: 44px;
+    margin-bottom: 20px;
+    padding: 8px 12px;
+  }
+  .cmg-shell #workspace .team-poster.is-text-expanded > .team-poster-identity {
+    position: relative;
+    inset: auto;
+    width: 100%;
+  }
+  .cmg-shell #workspace .team-poster.is-text-expanded .team-poster-identity > p {
+    padding-right: 0;
+  }
+  .cmg-shell #workspace .team-poster.is-text-expanded .team-poster-identity h3 {
+    margin: 16px 0;
+  }
+  .cmg-shell #workspace .team-poster.is-text-expanded .team-poster-identity > span {
+    white-space: normal;
+  }
+  .cmg-shell #workspace .team-poster.is-text-expanded .team-poster-scoreboard {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 28px;
+  }
+  .cmg-shell #workspace .team-poster.is-text-expanded .poster-record {
+    position: relative;
+    inset: auto;
+    width: 100%;
+  }
+  .cmg-shell #workspace .team-poster.is-text-expanded .team-panel-score {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .cmg-shell #workspace .team-poster.is-text-expanded .poster-record > p {
+    max-width: 100%;
+  }
+  .cmg-shell #workspace .team-poster.is-text-expanded .poster-rating {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    padding: 20px;
+  }
+  .cmg-shell #workspace .team-poster.is-text-expanded .team-rating-value {
+    flex-wrap: wrap;
+  }
+  .cmg-shell #workspace .team-poster.is-text-expanded .team-poster-form {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin-top: 24px;
+  }
+  .cmg-shell #workspace .team-poster.is-text-expanded .team-poster-actions {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .cmg-shell #workspace .team-poster.is-text-expanded .team-poster-actions > button {
+    white-space: normal;
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 16px;
+    line-height: 1.4;
+  }
+  .cmg-shell #workspace .team-poster.is-text-expanded .team-poster-actions > button > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+/* Sticky eligibility and header clearance follow measured viewport/content sizes. */
+.cmg-shell #workspace .profile-overview > .profile-aside {
+  align-self: start;
+}
+.cmg-shell #workspace .profile-overview > .profile-aside.is-profile-sticky {
+  position: sticky;
+  top: var(--profile-sticky-top, 104px);
+}

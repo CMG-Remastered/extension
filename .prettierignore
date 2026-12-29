@@ -1,0 +1,8 @@
+dist/
+node_modules/
+assets/
+artwork/
+icons/
+# Third-party flag data carries its own license and encoding.
+src/styles/flags.css
+package-lock.json

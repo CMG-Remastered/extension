@@ -1,0 +1,1533 @@
+/* Light mode */
+/* Device appearance: quiet mineral surfaces, CMG green, unchanged game art. */
+.appearance-control {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.appearance-label {
+  font: 500 14px/1.5 var(--sans);
+  color: var(--text);
+}
+.appearance-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.appearance-options > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--muted);
+  font: 500 14px/1.4 var(--sans);
+}
+.appearance-options > button > .icon {
+  width: 18px;
+  height: 18px;
+}
+.appearance-options > button:hover {
+  background: var(--panel);
+  color: var(--text);
+}
+.appearance-options > button[aria-pressed='true'] {
+  background: var(--panel-raised);
+  border-color: var(--line);
+  color: var(--text);
+  box-shadow: 0 1px 3px #0000000a;
+}
+.appearance-options > button:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 1px;
+}
+.appearance-toggle {
+  flex: none;
+}
+.appearance-toggle > .icon:last-child {
+  display: none;
+}
+:root[data-theme='light'] .appearance-toggle > .icon:first-child {
+  display: none;
+}
+:root[data-theme='light'] .appearance-toggle > .icon:last-child {
+  display: block;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f6f2;
+  --panel: #ffffff;
+  --panel-raised: #e9ede6;
+  --line: #d5dbd1;
+  --text: #20291f;
+  --white: #20291f;
+  --muted: #5b6658;
+  --lime: #26753b;
+  --craft-surface: #ffffff;
+  --craft-raised: #e9ede6;
+  --craft-line: #d5dbd1;
+  --craft-secondary: #3f4d3d;
+  --craft-meta: #5b6658;
+  --result-win: #26753b;
+  --result-loss: #ad3939;
+  --result-review: #8a591c;
+  background: var(--bg);
+  color: var(--text);
+  scrollbar-color: #a6b29f var(--bg);
+}
+:root[data-theme='light'] body {
+  background: var(--bg);
+  color: var(--text);
+}
+:root[data-theme='light'] ::selection {
+  background: #c8eac5;
+  color: #18381c;
+}
+:root[data-theme='light'] :is(.cmg-shell, .app-body, .sidebar) {
+  background: var(--bg);
+  color: var(--text);
+}
+:root[data-theme='light'] .cmg-shell .experience-header,
+:root[data-theme='light'] .cmg-shell .experience-guest-header {
+  background: #fdfefbf5;
+  box-shadow: 0 1px 0 var(--line);
+}
+:root[data-theme='light']
+  :is(
+    .experience-header .brand,
+    .experience-guest-header .brand,
+    .cmg-footer-logo,
+    .experience-footer-brand,
+    .launch-loading
+  )
+  img {
+  filter: brightness(0.17);
+}
+:root[data-theme='light']
+  .cmg-shell
+  .experience-header
+  :is(.experience-game, .top-actions > button, .global-navigation > .nav-item) {
+  color: var(--craft-secondary);
+}
+:root[data-theme='light']
+  .cmg-shell
+  .experience-header
+  :is(
+    .global-navigation > .nav-item.active,
+    .global-navigation > .nav-item[aria-current='page'],
+    .global-navigation > .nav-item:hover
+  ) {
+  color: var(--text);
+  background: transparent;
+}
+:root[data-theme='light'] .cmg-shell .experience-header .global-navigation > .nav-item::before {
+  background: var(--lime);
+}
+:root[data-theme='light'] .cmg-shell .experience-header .global-navigation > .nav-item > .icon,
+:root[data-theme='light']
+  .experience-header
+  :is(.experience-game > .icon, .notification-button .icon) {
+  color: var(--muted);
+}
+:root[data-theme='light']
+  .cmg-shell
+  .experience-header
+  .global-navigation
+  > .nav-item.active
+  > .icon {
+  color: var(--lime);
+}
+:root[data-theme='light'] .cmg-shell .experience-header .experience-game::after {
+  background: var(--line);
+}
+:root[data-theme='light'] .cmg-shell .experience-header .top-actions > button:hover {
+  background: var(--panel-raised);
+  color: var(--text);
+}
+:root[data-theme='light'] .experience-header .party-button {
+  border-color: var(--line);
+  background: transparent;
+}
+:root[data-theme='light'] :is(.experience-guest-header nav button, .guest-masthead nav button) {
+  color: var(--muted);
+}
+:root[data-theme='light'] .cmg-shell .mobile-bottom-nav {
+  background: #fdfefbf5;
+  border-color: var(--line);
+  box-shadow: 0 4px 24px #23331d14;
+}
+:root[data-theme='light'] .cmg-shell .mobile-bottom-nav > button {
+  color: var(--muted);
+}
+:root[data-theme='light'] .cmg-shell .mobile-bottom-nav > button.selected {
+  color: var(--lime);
+}
+:root[data-theme='light'] .cmg-shell .persistent-match {
+  background: #e5f0df;
+  border-color: #c0d4b8;
+}
+
+/* Controls and menus, including popovers mounted outside the workspace. */
+:root[data-theme='light'] :is(input, select, textarea),
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(input, select, textarea, .cmg-select-trigger) {
+  background: var(--panel);
+  color: var(--text);
+  border-color: #bcc7b7;
+}
+:root[data-theme='light'] :is(input, textarea)::placeholder {
+  color: #687462;
+  opacity: 1;
+}
+:root[data-theme='dark'] :is(input, textarea)::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+:root[data-theme='dark']
+  :is(.game-picker-foot i, .game-picker-foot > span:last-child, .lc-room-identity p span) {
+  color: var(--muted);
+}
+:root[data-theme='light']
+  :is(.cmg-select-trigger, .cmg-select-trigger:hover, .cmg-select-trigger[aria-expanded='true']) {
+  background: var(--panel);
+  color: var(--text);
+  border-color: #a1b39b;
+}
+:root[data-theme='light'] .cmg-select-menu {
+  background: var(--panel);
+  color: var(--text);
+  border-color: #bcc7b7;
+  box-shadow: 0 12px 32px #23331d26;
+  scrollbar-color: #a6b29f transparent;
+}
+:root[data-theme='light'] .cmg-select-option {
+  color: var(--text);
+}
+:root[data-theme='light'] .cmg-select-option.is-active {
+  background: var(--panel-raised);
+}
+:root[data-theme='light'] .cmg-select-option[aria-selected='true'] {
+  color: var(--lime);
+}
+:root[data-theme='light'] :is(.cmg-select-chevron, .cmg-select-group) {
+  color: var(--muted);
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .quiet-button,
+:root[data-theme='light'] .quiet-button {
+  background: transparent;
+  color: var(--craft-secondary);
+  border-color: #bcc7b7;
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .quiet-button:hover,
+:root[data-theme='light'] .quiet-button:hover {
+  background: var(--panel-raised);
+  color: var(--text);
+  border-color: #8b9d84;
+}
+:root[data-theme='light'] .primary-button,
+:root[data-theme='light'] :is(#workspace, #overlay-root) .primary-button {
+  background: #26753b;
+  border-color: #26753b;
+  color: #fff;
+}
+:root[data-theme='light'] .primary-button:hover,
+:root[data-theme='light'] :is(#workspace, #overlay-root) .primary-button:hover {
+  background: #1d6030;
+  border-color: #1d6030;
+  color: #fff;
+}
+:root[data-theme='light'] :is(.icon-button, .text-button):hover {
+  color: var(--lime);
+}
+:root[data-theme='light'] :is(.subtle-tag, .site-status) {
+  color: var(--craft-secondary);
+  border-color: var(--line);
+}
+:root[data-theme='light'] .modal-backdrop {
+  background: #15201166;
+  backdrop-filter: blur(6px);
+}
+:root[data-theme='light'] :is(.modal, .experience-dialog) {
+  background: var(--panel);
+  color: var(--text);
+  border-color: var(--line);
+  box-shadow: 0 24px 80px #23331d30;
+}
+:root[data-theme='light'] .experience-dialog .dialog-header {
+  background: var(--panel) !important;
+  box-shadow:
+    0 -24px 0 var(--panel),
+    0 12px 0 var(--panel);
+}
+:root[data-theme='light'] .modal:not(.game-picker) > .dialog-header {
+  background: var(--panel);
+}
+:root[data-theme='light'] .experience-dialog .dialog-header .modal-close {
+  color: var(--muted);
+}
+:root[data-theme='light'] .experience-dialog .dialog-header .modal-close:hover {
+  background: var(--panel-raised);
+}
+:root[data-theme='light']
+  :is(
+    .experience-account-primary > button,
+    .recent-games,
+    .family-choice.selected,
+    .account-switch-track
+  ) {
+  background: var(--panel-raised);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .experience-account-section > div > button:hover,
+    .experience-account-resources > button:hover,
+    .recent-games > button:hover,
+    .catalog-game:hover
+  ) {
+  background: var(--panel-raised);
+  color: var(--text);
+}
+:root[data-theme='light']
+  :is(
+    .experience-account-section h3,
+    .experience-account-section small,
+    .experience-account-primary small,
+    .experience-account-resources > button,
+    .dashboard-heading > div > span,
+    .experience-account-identity span:not(.avatar)
+  ) {
+  color: var(--muted);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  .experience-account-identity
+  > .quiet-button {
+  background: #f5f6f2;
+  border-color: #bcc7b7;
+  color: #20291f;
+}
+:root[data-theme='light'] :is(.launch-loading, .launch-noscript) {
+  color: var(--text);
+}
+:root[data-theme='light'] :is(.launch-loading p, .launch-noscript p) {
+  color: var(--muted);
+}
+:root[data-theme='light'] #toast {
+  background: #233b27;
+  color: #fff;
+  box-shadow: 0 8px 32px #23331d26;
+}
+
+/* Flat surfaces retain the existing spacing and page composition. */
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .player-slot,
+    .player-slot.self,
+    .player-slot.joined,
+    .queue-bar,
+    .empty-active,
+    .dashboard-session,
+    .match-details,
+    .match-offer,
+    .match-veto,
+    .competition-player,
+    .competition-map-order,
+    .match-chat-messages article,
+    .community-conversation-list,
+    .community-message-form,
+    .community-connection-notice,
+    .lc-desktop-browser,
+    .lc-composer,
+    .lc-connection,
+    .match-chat-dock,
+    .match-chat-reply-context,
+    .match-chat-message > blockquote,
+    .match-chat-message-files > button,
+    .match-chat-draft-files > span,
+    .team-performance-panel > .team-panel-footer,
+    .account-savebar,
+    .commerce-plan,
+    .commerce-product-art,
+    .commerce-shop-intro,
+    .community-retry-review blockquote,
+    .account-appearance-stage
+  ) {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--text);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .ladder-switch,
+    .competition-switch,
+    .ranking-toggle,
+    .tournament-category-strip,
+    .community-inbox-layout,
+    .match-chat-layout,
+    .match-dock-player-details > .player-competitive-facts
+  ) {
+  background: #edf0e9;
+  border-color: var(--line);
+  color: var(--text);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .ladder-switch button.selected,
+    .competition-choice.selected,
+    .tournament-category-strip > button[aria-pressed='true'],
+    .community-conversation.is-selected,
+    .community-activity-filters > button[aria-pressed='true'],
+    .lc-channel.is-active,
+    .cmat-editor-types > button[aria-pressed='true'],
+    .cmat-editor-choice[aria-pressed='true'],
+    .team-game-rail > button[aria-pressed='true']
+  ) {
+  background: #e0eadb;
+  color: #205c30;
+  border-color: #a7c19d;
+  box-shadow: none;
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .competition-choice,
+    .competition-choice small,
+    .dashboard-section-label,
+    .dashboard-session-action,
+    .dashboard-party-line p,
+    .dashboard-shortcut > span,
+    .dashboard-shortcut > small,
+    .match-dock-match-title p,
+    .match-dock-match-title div > span,
+    .match-dock-tabs [data-match-dock-tab],
+    .match-dock-tabs > [data-match-chat-open],
+    .match-dock-tabs > [data-match-chat-open] small,
+    .match-dock-player-details > summary,
+    .match-chat-dock-subtitle,
+    .match-dock-chat-controls .icon-button,
+    .site-directory p,
+    .account-section-nav > button
+  ) {
+  color: var(--muted);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .competition-choice.selected,
+    .competition-choice.selected small,
+    .match-dock-section-tabs > button[aria-selected='true'],
+    .site-directory .eyebrow,
+    .account-section-nav > button[aria-current='page']
+  ) {
+  color: var(--text);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.match-dock-tabs, .match-dock-tabs > [data-match-chat-open], .match-chat-dock) {
+  border-color: var(--line);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.match-dock-section-tabs > button[aria-selected='true']) {
+  border-bottom-color: var(--lime);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.community-message > p, .match-chat-message-files > button, .community-message.is-self > p) {
+  background: #eaf0e5;
+  color: var(--text);
+  border-color: var(--line);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .lc-channel:hover,
+    .site-directory .site-list-row:hover,
+    .dashboard-event:hover,
+    .dashboard-discover > div > button:hover
+  ) {
+  background: #e9ede680;
+  color: var(--text);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.xp-track, .profile-progress, .season-xp-track, .team-win-meter) {
+  background: #dce3d6;
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.profile-result, .profile-form > span, .form-results > span:not(.form-caption)) {
+  background: #e9ede6;
+  color: var(--craft-secondary);
+  border-color: var(--line);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.profile-result.is-win, .profile-form > .profile-form-win) {
+  background: #e5f0df;
+  color: #26753b;
+  border-color: #b3cca8;
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.commerce-status.status-pending, .commerce-status.status-awaiting) {
+  color: #8a591c;
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.commerce-status.status-failed, .inline-error) {
+  color: #ad3939;
+}
+
+/* Artwork uses its original contrast; these tokens stop light page text leaking in. */
+:root[data-theme='light']
+  :is(
+    .home-play,
+    .game-banner,
+    .browse-banner,
+    .guest-landing-hero,
+    .team-page-hero,
+    .profile-cover,
+    .cc-player-row,
+    .cc-decorated,
+    .cmg-look-preview,
+    .customization-identity-stage,
+    .customization-preset-visual,
+    .customization-design-art,
+    .community-post-game,
+    .profile-game-cover,
+    .tournament-art,
+    .competition-desk,
+    .event-hero,
+    .news-feature,
+    .portal-feature,
+    .portal-game-hero
+  ) {
+  --bg: #191d19;
+  --panel: #202720;
+  --panel-raised: #2c362c;
+  --line: #465046;
+  --text: #fafafa;
+  --white: #fafafa;
+  --muted: #c5cfc2;
+  --lime: #8aff80;
+  --craft-secondary: #e4e9e1;
+  --craft-meta: #c5cfc2;
+  color: #fafafa;
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.home-play, .guest-landing-hero, .profile-cover, .cc-player-row, .cc-decorated)
+  .quiet-button {
+  background: #1c241de6;
+  border-color: #ffffff45;
+  color: #f5f8f3;
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.home-play, .guest-landing-hero, .profile-cover, .cc-player-row, .cc-decorated)
+  .quiet-button:hover {
+  background: #2d3b2e;
+  color: #fff;
+}
+:root[data-theme='light'] .profile-cover::after {
+  background: linear-gradient(0deg, #20291f40, transparent 75%);
+}
+:root[data-theme='light'] .competition-desk {
+  color: #141c13;
+}
+:root[data-theme='light'] :is(.avatar, .avatar-self) {
+  background: #e1e8db;
+  color: #3f5638;
+}
+:root[data-theme='light'] .experience-header .account-button .avatar {
+  background: #e1e8db;
+  color: #3f5638;
+}
+
+/* Footer stays part of the light canvas, with a slightly darker paper tone. */
+:root[data-theme='light'] :is(.experience-footer.site-footer-links, .experience-footer.cmg-footer) {
+  background: #e9ede4;
+  border-color: #cdd6c7;
+}
+:root[data-theme='light']
+  :is(
+    .cmg-footer-compete > h2,
+    .cmg-footer-nav h2,
+    .cmg-footer-play,
+    .cmg-footer-competition-links a,
+    .cmg-footer-top,
+    .experience-footer-groups h3
+  ) {
+  color: var(--text);
+}
+:root[data-theme='light']
+  :is(
+    .cmg-footer-play small,
+    .cmg-footer-nav a,
+    .cmg-footer-bottom,
+    .cmg-footer-nav summary > .icon,
+    .experience-footer-brand p,
+    .experience-footer-groups button,
+    .experience-footer-bottom
+  ) {
+  color: var(--muted);
+}
+:root[data-theme='light'] :is(.cmg-footer-play, .cmg-footer-bottom) {
+  border-color: #c0cbb9;
+}
+:root[data-theme='light'] .cmg-footer :is(a, button):hover {
+  color: #205c30;
+}
+
+/* Legacy competition labels used literal silver rather than the shared tokens. */
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .page-heading .eyebrow,
+    .tabs > button,
+    .season-label,
+    .season-label span,
+    .slot-number,
+    .player-caption,
+    .invite-circle,
+    .squad-note,
+    .settings-heading > span:last-child,
+    .match-preferences label,
+    .queue-status,
+    .queue-bar p,
+    .arena-overview .section-top > .eyebrow,
+    .rank-emblem,
+    .rank-summary .muted,
+    .xp-line strong span,
+    .xp-line > span,
+    .xp-next,
+    .stats-line div > span,
+    .recent-heading .icon,
+    .form-caption,
+    .fair-play small,
+    .fair-play > .icon,
+    .fair-play .icon-button > .icon,
+    .how-strip > div,
+    .how-strip b,
+    .empty-active > .icon,
+    th,
+    td small,
+    .rules-section .section-top > .icon,
+    .rules-list article > span,
+    .rules-list p,
+    .filter-tabs button,
+    .tournament-info p,
+    .tournament-time > span,
+    .room-map > span,
+    .score i,
+    .score .versus,
+    .roster-player small,
+    .roster-state,
+    .match-detail > span,
+    .room-actions .text-button,
+    .room-instructions p,
+    .result-summary p,
+    .modal-copy,
+    .invite-note,
+    .found-info > span,
+    .ready-caption,
+    .match-found .decline,
+    .score-inputs > span,
+    .game-option small,
+    .notification-row p,
+    .notification-row small,
+    .profile-preview p,
+    .detail-note,
+    .detail-note > .icon,
+    .game-picker-foot > span:last-child,
+    .experience-account-primary > button > .icon,
+    .experience-account-section > div > button > .icon
+  ) {
+  color: var(--muted);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    td,
+    td strong,
+    .rank-number,
+    .score > span:last-child,
+    .modal .field-label,
+    .score-inputs > label,
+    .notification-row > .icon,
+    .filter-tabs button.selected
+  ) {
+  color: var(--text);
+}
+:root[data-theme='light'] .cash-balance-shortcut > span {
+  color: var(--muted);
+}
+:root[data-theme='light'] .cash-balance-shortcut > strong {
+  color: var(--text);
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .competition-desk .competition-desk-party {
+  background: transparent;
+  color: #141c13;
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .queue-bar {
+  background-image: none;
+}
+
+/* Conversation text and composer controls share the same ink as the page. */
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.match-chat-workspace, .match-chat-layout) {
+  color: var(--text);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .match-chat-message-body > p,
+    .match-chat-group > header > strong,
+    .match-chat-participants > summary,
+    .match-chat-reference > strong,
+    .match-chat-banner strong,
+    .match-chat-banner > button,
+    .match-chat-attach,
+    .match-chat-draft-files > span > button:first-child,
+    .match-chat-file-review dd,
+    .match-chat-review-text,
+    .match-chat-empty h3,
+    .match-chat-loading > span,
+    .match-chat-text-action,
+    .match-chat-preview-states button,
+    .match-dock-window-actions > button,
+    .match-dock-window-actions [data-match-chat-close],
+    .match-dock-chat-identity > strong,
+    .match-dock-code button,
+    .lc-message-body > p
+  ) {
+  color: var(--text);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .match-chat-workspace-heading p,
+    .match-chat-workspace-heading p > span,
+    .match-chat-local-label,
+    .match-chat-thread-note,
+    .match-chat-group > header > span:last-child,
+    .match-chat-message > footer,
+    .match-chat-message > footer > time,
+    .match-chat-message > footer > span,
+    .match-chat-reply-action,
+    .match-chat-message > blockquote > span,
+    .match-chat-message > blockquote > p,
+    .match-chat-message-files small,
+    .match-chat-participants > summary > b,
+    .match-chat-participants li span:not(.match-chat-avatar),
+    .match-chat-participants > div > p,
+    .match-chat-reference > span,
+    .match-chat-reference > p,
+    .match-chat-banner span,
+    .match-chat-readonly-footer,
+    .match-chat-key-hint,
+    .match-chat-compose-note,
+    .match-chat-reply-context span,
+    .match-chat-reply-context p,
+    .match-chat-reply-context > button,
+    .match-chat-draft-files small,
+    .match-chat-draft-files > span > button:last-child,
+    .match-chat-file-review > div > span,
+    .match-chat-file-review > button,
+    .match-chat-file-review dt,
+    .match-chat-file-review > p,
+    .match-chat-review-heading > button,
+    .match-chat-review-reply,
+    .match-chat-send-review li small,
+    .match-chat-review-note,
+    .match-chat-loading,
+    .match-chat-empty,
+    .match-chat-empty-mark,
+    .match-chat-empty p,
+    .match-chat-preview-states > summary,
+    .match-chat-preview-states > p,
+    .match-chat-unavailable p,
+    .match-dock-chat-identity,
+    .match-dock-chat-identity > small,
+    .match-dock-code > div > span,
+    .match-dock-code:has(button:disabled) strong,
+    .lc-message-body header time
+  ) {
+  color: var(--muted);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.match-chat-avatar, .lc-avatar, .lc-self) {
+  background: #e1e8db;
+  color: #3f5638;
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .match-chat-feedback {
+  color: #26753b;
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .match-chat-feedback.is-error {
+  color: #8a591c;
+}
+
+/* Data panels are paper; artwork headers keep their own dark contrast. */
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .team-context-select,
+    .manager-search,
+    .team-game-rail > button,
+    .managed-team-row.team-performance-panel,
+    .team-panel-rating,
+    .competitive-focus,
+    .competitive-overview-grid > .profile-cabinet-summary,
+    .player-roster-row > .player-competitive-facts,
+    .game-record,
+    .game-record-awards,
+    .game-record-contexts,
+    .profile-games-polished .profile-game-card,
+    .profile-roster-card,
+    .community-spotlight-player,
+    .match-chat-dock .match-chat-composer
+  ) {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--text);
+  box-shadow: none;
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .game-record[open] > summary,
+    .profile-game-card-action,
+    .ranking-toggle > button[aria-pressed='true']
+  ) {
+  background: var(--panel-raised);
+  color: var(--text);
+  border-color: #bcc7b7;
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .team-panel-record,
+    .team-performance-summary,
+    .player-facts-trophies,
+    .discovery-player-facts,
+    .game-record-contexts,
+    .game-record-context,
+    .competitive-performance,
+    .competitive-context-record,
+    .competitive-career,
+    .competitive-context-record > .competitive-rate-group,
+    .match-chat-compose-tools,
+    .match-chat-composer,
+    .match-chat-group-lines,
+    .match-chat-attach,
+    .match-dock-code button,
+    .customization-favorites-filter,
+    .cmg-edit-target > button,
+    .cmg-context-tabs > button,
+    .cmg-frame-controls button
+  ) {
+  border-color: var(--line);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .team-panel-score > strong,
+    .team-panel-score > strong:last-child,
+    .team-panel-rate strong,
+    .team-rating-value > strong,
+    .team-performance-panel[data-team-kind='cash'] .team-panel-standing > strong,
+    .team-podiums strong,
+    .team-panel-members strong,
+    .team-performance-summary > strong,
+    .player-competitive-facts,
+    .player-facts-metrics dd,
+    .player-facts-earnings.is-xp dd,
+    .player-facts-award-count,
+    .profile-game-card-action,
+    .team-group-title > strong,
+    .team-group-title > h2,
+    .team-game-rail > button strong,
+    .game-record-progression dd,
+    .profile-game-card-progression dd,
+    .customization-preset > strong,
+    .customization-design-copy > strong,
+    .customization-privacy > span,
+    .customization-type-filter > button[aria-pressed='true'],
+    .customization-favorites-filter > span,
+    .cmg-edit-target > button[aria-pressed='true'],
+    .cmg-context-tabs > button[aria-pressed='true'],
+    .cmg-frame-controls button[aria-pressed='true'],
+    .match-offer-rules > li > span
+  ) {
+  color: var(--text);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .team-metric-label,
+    .team-panel-score > strong > small,
+    .team-panel-rate,
+    .team-rating-value > span,
+    .team-panel-standing,
+    .team-panel-standing > span,
+    .team-podiums,
+    .team-recent-form > li > small,
+    .team-recent-form small > i,
+    .team-form-empty,
+    .team-panel-members,
+    .team-panel-members > .icon,
+    .team-panel-members small,
+    .team-performance-summary,
+    .team-performance-summary > span,
+    .player-facts-scope,
+    .player-facts-metrics dt,
+    .player-facts-record dd > i,
+    .player-facts-record dd small,
+    .player-facts-tier-name,
+    .player-roster-scope,
+    .discovery-player-facts > .discovery-facts-scope,
+    .community-spotlight-player .discovery-player-region,
+    .team-group-title > small,
+    .team-game-rail > button span,
+    .game-record-mode-heading small,
+    .competitive-record-divider,
+    .community-spotlight-player-focus,
+    .community-spotlight-player-bio,
+    .community-spotlight-player-record,
+    .game-context-record i,
+    .profile-game-card-action > .icon,
+    .match-offer-format,
+    .match-offer-rules .icon,
+    .community-conversation-label > small,
+    .lc-hash
+  ) {
+  color: var(--muted);
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .player-facts-earnings dd {
+  color: var(--lime);
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .player-facts-unavailable {
+  color: var(--muted) !important;
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.team-recent-form > li > span, .recent-series-result) {
+  background: var(--panel-raised);
+  color: var(--muted);
+  border-color: var(--line);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .team-recent-form > li[data-result-state='won'] > span,
+    .team-recent-form > li[data-result-state='won'] > small,
+    .recent-series-result.is-win
+  ) {
+  background: #e5f0df;
+  color: var(--result-win);
+  border-color: #b3cca8;
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .team-recent-form > li[data-result-state='lost'] > span,
+    .team-recent-form > li[data-result-state='lost'] > small,
+    .recent-series-result.is-loss
+  ) {
+  background: #fae9e5;
+  color: var(--result-loss);
+  border-color: #e4bbb1;
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.team-panel-identity, .profile-game-card-art) {
+  --text: #fafafa;
+  --white: #fafafa;
+  --muted: #c5cfc2;
+  --lime: #8aff80;
+  color: #fafafa;
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .team-panel-name > button {
+  color: #fafafa;
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.profile-game-card-heading h3, .profile-game-card-owner) {
+  color: #fafafa;
+}
+:root[data-theme='light'] .game-art-tile > span {
+  color: #e4e9e1;
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.match-chat-send, .match-chat-send:is(:hover, :focus, :active), .community-unread) {
+  background: #26753b;
+  color: #fff;
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .player-rank {
+  color: var(--text);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.event-hero p span, .rules-context-line > p > span) {
+  color: var(--muted);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.portal-search, .news-search, .event-entrant-search) {
+  background: var(--panel);
+  border-color: var(--line);
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .game-portal {
+  --portal-line: var(--line);
+  --portal-muted: var(--muted);
+  color: var(--text);
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .portal-crumbs button {
+  color: var(--craft-secondary);
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .portal-hub-aside li > span {
+  color: var(--lime);
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) :is(.portal-feature, .portal-game-hero) {
+  --portal-muted: #c5cfc2;
+  color: #fafafa;
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .tournament-bracket-workspace {
+  --bracket-field: #edf0e9;
+  --bracket-surface: #fff;
+  --bracket-edge: #bcc7b7;
+  --bracket-ink: #3f4d3d;
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .event-bracket-match:hover,
+    .event-bracket-match.is-bracket-path,
+    .event-bracket-bye,
+    .tournament-bracket-board [data-event-match='f1'],
+    .tournament-bracket-champion
+  ) {
+  background: #e5eddf;
+  border-color: #a1b39b;
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .event-bracket-player > small,
+    .event-bracket-player.result-side-loser > strong,
+    .event-bracket-player > .result-score[aria-label],
+    .tournament-bracket-board [data-event-match='f1'] .event-match-label
+  ) {
+  color: var(--muted);
+}
+/* Team choice and the match briefing live outside the page workspace. */
+:root[data-theme='light'] #overlay-root :is(.team-chooser-formats, .team-chooser-empty) {
+  background: var(--panel-raised);
+  border-color: var(--line);
+  color: var(--text);
+}
+:root[data-theme='light'] #overlay-root .team-chooser-formats > button {
+  color: var(--muted);
+}
+:root[data-theme='light']
+  #overlay-root
+  .team-chooser-formats
+  > button:is(:hover, [aria-pressed='true']) {
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px #bcc7b7;
+}
+:root[data-theme='light'] #overlay-root .team-chooser-stats {
+  border-color: var(--line);
+}
+:root[data-theme='light']
+  #overlay-root
+  :is(.team-chooser-stats dd, .listing-match-sheet > .dialog-header h2) {
+  color: var(--text);
+}
+:root[data-theme='light']
+  #overlay-root
+  :is(
+    .team-chooser-stats dt,
+    .team-chooser-winloss dd > i,
+    .team-chooser-winloss dd > span,
+    .team-chooser-roster header > small,
+    .team-chooser-roster header p,
+    .team-chooser-empty p,
+    .listing-match-sheet .match-rules-overview dt,
+    .listing-match-sheet .match-map-summary > div > span,
+    .listing-match-sheet .match-veto-timing,
+    .entry-team-summary--briefing > .eyebrow,
+    .entry-roster-explanation,
+    .listing-briefing-back
+  ) {
+  color: var(--muted);
+}
+:root[data-theme='light'] #overlay-root .team-chooser-current {
+  color: var(--lime);
+}
+:root[data-theme='light'] #overlay-root .listing-match-sheet > .dialog-header h2::before {
+  filter: brightness(0.17);
+}
+:root[data-theme='light'] #overlay-root .listing-match-identity {
+  --text: #fafafa;
+  --white: #fafafa;
+  --muted: #c5cfc2;
+  --lime: #8aff80;
+  color: var(--text);
+}
+:root[data-theme='light'] #overlay-root :is(.family-pane-heading, .team-sheet-completion) {
+  background: var(--panel);
+  border-color: var(--line);
+}
+:root[data-theme='light']
+  #overlay-root
+  :is(
+    .family-pane-heading strong,
+    .game-identity-stamp strong,
+    .team-sheet-tabs > button[aria-selected='true'],
+    .team-sheet-completion > .text-button,
+    .team-sheet-profile-actions > .text-button
+  ) {
+  color: var(--text);
+}
+:root[data-theme='light']
+  #overlay-root
+  :is(.picker-search kbd, .source-note, .team-format-label, .team-sheet-tabs > button) {
+  color: var(--muted);
+}
+:root[data-theme='light'] #overlay-root .team-identity-meta .team-ladder-label {
+  background: var(--panel-raised);
+  color: var(--lime);
+}
+:root[data-theme='light']
+  #overlay-root
+  :is(.team-identity-card, .invite-roster-row)
+  .team-identity-meta
+  .team-ladder-label {
+  background: none;
+}
+:root[data-theme='light'] #overlay-root .family-choice.selected {
+  background: var(--panel-raised);
+  color: var(--lime);
+}
+/* Mobile rosters are artwork posters; keep their record and rating ink light. */
+:root[data-theme='light'] #workspace .team-poster {
+  --bg: #191d19;
+  --panel: #242824;
+  --panel-raised: #303830;
+  --line: #64705e;
+  --text: #fafafa;
+  --white: #fafafa;
+  --muted: #c5cfc2;
+  --lime: #8aff80;
+  --craft-secondary: #e4e9e1;
+  --craft-meta: #c5cfc2;
+  color: var(--text);
+}
+:root[data-theme='light'] #workspace .team-poster .primary-button {
+  background: #8aff80;
+  border-color: #8aff80;
+  color: #141c13;
+}
+:root[data-theme='light'] #workspace .team-mobile-heading h1 {
+  color: var(--text);
+}
+:root[data-theme='light']
+  #workspace
+  :is(
+    .team-mobile-heading p,
+    .team-mobile-heading .icon-button,
+    .team-board-scope .icon,
+    .team-deck-pager > .icon-button,
+    .team-deck-position > span:first-child
+  ) {
+  color: var(--muted);
+}
+:root[data-theme='light']
+  #workspace
+  :is(.team-deck-position, .team-deck-position > span:last-child) {
+  color: var(--text);
+}
+:root[data-theme='light']
+  #workspace
+  :is(.preference-summary i, .lc-room-identity h2 i, .lc-room-identity p span) {
+  color: var(--muted);
+}
+:root[data-theme='light'] #overlay-root .picker-search kbd {
+  background: var(--panel-raised);
+  border-color: var(--line);
+}
+:root[data-theme='light'] #overlay-root .game-picker .picker-search {
+  background: var(--panel);
+  border-color: var(--line);
+}
+:root[data-theme='light'] #workspace .arena-lineups .arena-player-main .competitive-player-link {
+  color: var(--text);
+}
+:root[data-theme='light'] #workspace .arena-lineups .arena-player-row:not(.cc-decorated) {
+  background: #fff;
+  color: var(--text);
+}
+/* Match the legacy scoreboard's important color declaration. */
+:root[data-theme='light'] #workspace .score .versus {
+  color: var(--muted) !important;
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .player-rank-steps > i {
+  background: color-mix(in srgb, var(--text) 35%, transparent);
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .player-rank-steps > i.is-earned {
+  background: var(--text);
+}
+:root[data-theme='light'] #workspace .match-chat-compose-form > textarea:focus-visible {
+  outline: 2px solid var(--lime);
+  border-color: var(--lime);
+}
+
+/* Layout bands were authored without card insets. Keep them on the page canvas. */
+:root[data-theme='light'] :is(#workspace, #overlay-root) .site-section {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+:root[data-theme='light'] #workspace .team-game-heading {
+  background: transparent;
+}
+
+/* Competition tiles have a real inset; their pattern never substitutes for spacing. */
+:root[data-theme='light'] .cmg-shell #workspace .play-workspace .squad-slots > .player-slot {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+:root[data-theme='light'] .cmg-shell #workspace .play-workspace .squad-slots > .player-slot.empty {
+  background: transparent;
+  border-style: dashed;
+}
+:root[data-theme='light'] #workspace .player-slot::before {
+  background: none;
+}
+:root[data-theme='light'] #workspace .play-workspace .queue-bar::before {
+  filter: grayscale(1) invert(1);
+  mix-blend-mode: multiply;
+  opacity: 0.14;
+}
+
+/* Match facts and selectors are interface chrome, even beside dark calling cards. */
+:root[data-theme='light'] :is(#workspace, #overlay-root) .match-offer {
+  --text: #20291f;
+  --muted: #5b6658;
+  --lime: #26753b;
+  color: var(--text);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(
+    .match-offer-format,
+    .match-offer-rules > li,
+    .match-offer-rules > li > span,
+    .match-offer-rules .icon
+  ) {
+  color: #5b6658;
+}
+:root[data-theme='light'] #workspace .match-dock-player-details > .player-competitive-facts {
+  --text: #20291f;
+  --white: #20291f;
+  --muted: #5b6658;
+  --lime: #26753b;
+  --panel: #edf0e9;
+  --line: #cad4c4;
+  color: var(--text);
+  background: var(--panel);
+  border-color: var(--line);
+}
+:root[data-theme='light']
+  #workspace
+  .match-chat-layout[data-chat-open='false']
+  [data-match-chat-open],
+:root[data-theme='light']
+  #workspace
+  .match-chat-layout[data-chat-open='false']
+  [data-match-chat-open]
+  small {
+  background: #26753b;
+  color: #fff;
+}
+
+/* No card means a plain nameplate. Chosen artwork keeps its own dark treatment. */
+:root[data-theme='light']
+  #workspace
+  .player-profile
+  .profile-identity
+  > .profile-identity-card:not(.cc-decorated) {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--text);
+}
+:root[data-theme='light']
+  :is(#workspace, #overlay-root)
+  :is(.profile-identity-card:not(.cc-decorated), .experience-account-identity:not(.cc-decorated))
+  .elite-member-wordmark {
+  color: #7e3ab3;
+}
+:root[data-theme='light'] #workspace .player-profile .profile-avatar {
+  border-color: var(--bg);
+}
+:root[data-theme='light']
+  #workspace
+  :is(.profile-game-card-awards, .profile-game-card .profile-game-card-progression) {
+  border-color: var(--line);
+}
+:root[data-theme='light'] #workspace .portal-game-hero h1 {
+  text-wrap: balance;
+}
+
+/* The catalogue/editor labels belong to the light sheet, outside the art preview. */
+:root[data-theme='light']
+  #overlay-root
+  :is(
+    .cmat-editor-choice > strong,
+    .cc-editor-options > button[aria-pressed='true'],
+    .pattern-color-controls > legend,
+    .pattern-custom-color > label
+  ) {
+  color: var(--text);
+}
+:root[data-theme='light']
+  #overlay-root
+  :is(.pattern-custom-color #pattern-color-help, .cmat-personal-controls legend) {
+  color: var(--muted);
+}
+:root[data-theme='light'] #overlay-root .pattern-custom-color #pattern-color-error {
+  color: var(--result-loss);
+}
+:root[data-theme='light'] #overlay-root .game-picker :is(.catalog-game, .catalog-game:hover) {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+:root[data-theme='light'] #overlay-root .game-picker .catalog-game strong {
+  color: var(--text);
+}
+:root[data-theme='light'] #overlay-root .game-picker .catalog-game small {
+  color: var(--muted);
+}
+:root[data-theme='light'] #overlay-root .game-picker .catalog-game.is-current {
+  background: #e5f0df;
+  border-color: #a1b39b;
+}
+:root[data-theme='light']
+  #overlay-root
+  .game-picker
+  :is(.catalog-game.is-current strong, .catalog-game > .icon, .family-choice.selected strong) {
+  color: #26753b;
+}
+
+/* Desktop team data is one paper surface; texture stays in the identity artwork. */
+:root[data-theme='light'] #workspace .team-performance-panel > .team-panel-identity {
+  --bg: #191d19;
+  --panel: #202720;
+  --panel-raised: #2c362c;
+  --line: #465046;
+  border-right: 0;
+}
+:root[data-theme='light']
+  #workspace
+  .team-performance-panel
+  :is(.team-panel-record, .team-panel-rating, .team-panel-footer) {
+  background: #fff;
+}
+:root[data-theme='light'] #workspace .team-performance-panel > .team-panel-rating::before {
+  display: none;
+}
+
+/* Calling cards frame identity, while every roster uses the same light statistics. */
+:root[data-theme='light'] #workspace .team-page-member.player-roster-row {
+  --bg: #f5f6f2;
+  --panel: #fff;
+  --panel-raised: #e9ede6;
+  --line: #d5dbd1;
+  --text: #20291f;
+  --white: #20291f;
+  --muted: #5b6658;
+  --lime: #26753b;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+:root[data-theme='light'] #workspace .player-roster-row.cc-decorated > .cc-art,
+:root[data-theme='light'] #workspace .player-roster-row.cc-decorated::after {
+  grid-column: 1/3;
+  grid-row: 1/2;
+  inset: -20px -16px -8px -16px;
+  width: auto;
+  height: auto;
+}
+:root[data-theme='light'] #workspace .player-roster-row.cc-decorated::after {
+  background: linear-gradient(90deg, #111811ed, #111811b8);
+}
+:root[data-theme='light'] #workspace .player-roster-row.cc-decorated > .player-roster-identity {
+  --text: #fafafa;
+  --white: #fafafa;
+  --muted: #c5cfc2;
+  --lime: #8aff80;
+  --line: #ffffff40;
+  color: var(--text);
+}
+:root[data-theme='light'] #workspace .player-roster-row > .player-competitive-facts {
+  --text: #20291f;
+  --white: #20291f;
+  --muted: #5b6658;
+  --lime: #26753b;
+  --line: #d5dbd1;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 16px 0 0;
+}
+:root[data-theme='light'] #workspace .player-roster-row > .player-competitive-facts :is(strong, b) {
+  color: inherit;
+}
+:root[data-theme='light']
+  #overlay-root
+  .cmat-editor
+  :is(.pattern-scales > button, .pattern-scales > button[aria-pressed='true']) {
+  background: var(--panel-raised);
+  border-color: var(--line);
+  color: var(--text);
+}
+:root[data-theme='light'] #overlay-root .cmat-editor .pattern-select-hint {
+  color: var(--muted);
+}
+
+/* Entry summaries share the sheet's ink; only their game artwork stays dark. */
+:root[data-theme='light']
+  #overlay-root
+  .match-entry-review
+  :is(
+    .dialog-header h2,
+    #edit-match-lineup,
+    .entry-review-team > span,
+    .entry-review-players small,
+    .entry-review-key-rules > li,
+    .entry-review-key-rules .icon,
+    .entry-rules-confirmation > details > summary,
+    .entry-review-cost span,
+    .entry-review-cost-label > small,
+    .cash-access-balance > span,
+    .cash-access-balance > .icon,
+    .cash-access-mode small,
+    .cash-access-entry-note,
+    .lineup-next-step
+  ) {
+  color: var(--muted);
+}
+:root[data-theme='light']
+  #overlay-root
+  .match-entry-review
+  :is(
+    .entry-review-lineup h4,
+    .entry-review-team > strong,
+    .entry-review-players strong,
+    .entry-review-total,
+    .entry-review-unpriced,
+    .entry-review-cost-label,
+    .cash-access-balance > strong
+  ) {
+  color: var(--text);
+}
+:root[data-theme='light']
+  #overlay-root
+  .match-entry-review
+  :is(.dialog-header, .entry-rules-confirmation, .cash-access-balance) {
+  border-color: var(--line);
+}
+:root[data-theme='light'] #overlay-root .entry-review-checkout {
+  background: var(--bg);
+  border-color: var(--line);
+}
+:root[data-theme='light'] #overlay-root .entry-confirmed-team {
+  background: var(--bg);
+  color: var(--text);
+}
+:root[data-theme='light'] #overlay-root .match-selection-player:not(.cc-decorated) {
+  background: var(--panel);
+  color: var(--text);
+  border-color: var(--line);
+}
+:root[data-theme='light']
+  #overlay-root
+  .match-selection-player:not(.cc-decorated)
+  :is(strong, .player-card-status, .player-rank) {
+  color: var(--text);
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .match-host-summary {
+  background: var(--bg);
+  border-color: var(--line);
+  color: var(--text);
+}
+:root[data-theme='light'] :is(#workspace, #overlay-root) .match-host-badge {
+  color: var(--lime);
+  border-color: var(--line);
+}
+:root[data-theme='light'] #overlay-root .game-identity-stamp > span > small {
+  color: var(--muted);
+}
+
+@container player-roster (min-width:800px) {
+  :root[data-theme='light'] #workspace .player-roster-row.cc-decorated > .cc-art,
+  :root[data-theme='light'] #workspace .player-roster-row.cc-decorated::after {
+    right: -8px;
+    bottom: -20px;
+  }
+  :root[data-theme='light'] #workspace .player-roster-row > .player-competitive-facts {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    padding: 4px 0 4px 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .cmg-shell #workspace .play-workspace .squad-slots > .player-slot {
+    padding: 12px 8px;
+    min-height: 116px;
+  }
+}
+@media (max-width: 360px) {
+  .appearance-options > button {
+    gap: 5px;
+    font-size: 13px;
+    padding-inline: 5px;
+  }
+}
+@media (forced-colors: active) {
+  .appearance-options > button[aria-pressed='true'] {
+    border-color: Highlight;
+  }
+}

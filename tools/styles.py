@@ -90,8 +90,8 @@ def artwork():
     def variable(name):
         return f'--tv-{Path(name).stem}:url("{image(name)}");'
 
-    def covers(names, separator=""):
-        return "html[data-tv-view=native]{" + separator.join(map(variable, names)) + "}"
+    def covers(names):
+        return "html[data-tv-view=native]{" + "".join(map(variable, names)) + "}"
 
     shared = ("maps/mw4-reactor-u92.webp", "maps/mw4-nyc.webp")
     scenes = []
@@ -130,28 +130,25 @@ def bundles(glyphs):
         )
         return data_uri("image/svg+xml", svg.encode())
 
-    def embed(css, *, images=True):
+    def embed(css):
         css = re.sub(r"tv-icon:([a-z-]+)", icon, css)
-        if not images:
-            return css
         for name in ("cmg-logo.png", "cmg-camo.svg", "mw4-banner.webp"):
             if name in css:
-                css = css.replace(name, image(name))
+                css = css.replace("public/assets/" + name, name).replace(name, image(name))
         return css.replace("tv-chat-mw4.webp", image("optimized/mw4-thumb.webp"))
 
-    review = sheet("review")
+    fonts = sheet("fonts").rstrip()
     for font in ("instrument-sans-variable.woff2", "barlow-condensed-semibold.woff2"):
-        review = review.replace(font, image("fonts/" + font))
-    fonts = "\n".join(line for line in review.splitlines() if line.startswith("@font-face"))
-    controls = "\n".join(map(sheet, CONTROLS))
+        fonts = fonts.replace(font, image("fonts/" + font))
+    controls = embed("\n".join(map(sheet, CONTROLS)))
     shared = "\n".join(map(sheet, ("appearance", "select", "motion")))
     base = sheet("arena") + sheet("team")
-    native = "\n".join([embed(sheet("native")), embed(controls), *map(sheet, SECTIONS)])
+    sections = embed("\n".join(map(sheet, SECTIONS)))
     return {
-        "review.css": "\n".join([embed(review), embed(controls), sheet("create"), shared]),
+        "review.css": "\n".join([fonts, embed(sheet("review")), controls, sheet("create"), shared]),
         **artwork(),
         "auth.css": fonts + "\n" + embed(sheet("auth")),
         "deposit.css": fonts + "\n" + sheet("deposit"),
         "cookie-settings.css": fonts + "\n" + sheet("cookie-settings"),
-        "native.css": fonts + "\n" + base + "\n" + embed(native, images=False) + "\n" + shared,
+        "native.css": "\n".join([fonts, base, embed(sheet("native")), controls, sections, shared]),
     }

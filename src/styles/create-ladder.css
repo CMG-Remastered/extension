@@ -1,148 +1,380 @@
 /* Joining a ladder precedes Matchfinder. Both Vue roots own step visibility,
    team selection and submission, including the return path. */
-html[data-tv-view=native] :is(#join-single-ladder-container,#join-teams-ladder-container)[data-tv-surface=createLadder] {
-  max-width:980px!important;box-sizing:border-box;
-  & :is(.step-block,.team-form,.pickup-roster-component,.navigation-row,.action-buttons) {
-    font-family:var(--tv-font);color:var(--tv-ink);min-width:0;
+html[data-tv-view='native']
+  :is(#join-single-ladder-container, #join-teams-ladder-container)[data-tv-surface='createLadder'] {
+  max-width: 980px !important;
+  box-sizing: border-box;
+  & :is(.step-block, .team-form, .pickup-roster-component, .navigation-row, .action-buttons) {
+    font-family: var(--tv-font);
+    color: var(--tv-ink);
+    min-width: 0;
   }
-  & .row {margin-inline:0}
-  & :is(h2,h3,h4,h5,h6) {
-    font:630 clamp(18px,2vw,23px)/1.25 var(--tv-font);color:var(--tv-ink);margin:0 0 16px;
+  & .row {
+    margin-inline: 0;
   }
-  & .step-block {padding-block:12px}
-  & :is(.step-block,.team-form) :is(.mdl-textfield,select) {width:100%;max-width:100%;box-sizing:border-box}
-  & .team-form {border-top:var(--tv-border);margin-top:28px}
+  & :is(h2, h3, h4, h5, h6) {
+    font: 630 clamp(18px, 2vw, 23px)/1.25 var(--tv-font);
+    color: var(--tv-ink);
+    margin: 0 0 16px;
+  }
+  & .step-block {
+    padding-block: 12px;
+  }
+  & :is(.step-block, .team-form) :is(.mdl-textfield, select) {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  & .team-form {
+    border-top: var(--tv-border);
+    margin-top: 28px;
+  }
   & .team-form .or {
-    display:flex;justify-content:center;align-items:center;margin:-11px auto 10px;
-    inset:auto;width:52px;height:22px;color:var(--tv-muted);background:var(--tv-canvas);
-    font:550 13px/1 var(--tv-font);text-transform:uppercase;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: -11px auto 10px;
+    inset: auto;
+    width: 52px;
+    height: 22px;
+    color: var(--tv-muted);
+    background: var(--tv-canvas);
+    font: 550 13px/1 var(--tv-font);
+    text-transform: uppercase;
   }
 
   /* The old rail relied on a fixed 430px height and a 380px spacer. */
   & .action-buttons {
-    margin-top:22px;
-    & :is(.page-background,.page-image,.join-ladder-block .stripes) {display:none}
-    & :is(.join-ladder-container,.join-ladder-block) {margin-top:0;height:auto}
-    & .join-ladder-block {container:ladder-steps / inline-size}
+    margin-top: 22px;
+    & :is(.page-background, .page-image, .join-ladder-block .stripes) {
+      display: none;
+    }
+    & :is(.join-ladder-container, .join-ladder-block) {
+      margin-top: 0;
+      height: auto;
+    }
+    & .join-ladder-block {
+      container: ladder-steps / inline-size;
+    }
     & .navigation .navigation-row {
-      display:grid;grid-template-columns:30px minmax(0,1fr);gap:11px;
-      position:relative;margin:0;padding:0 0 22px;min-height:30px;
-      &:first-of-type {margin-bottom:0}
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 11px;
+      position: relative;
+      margin: 0;
+      padding: 0 0 22px;
+      min-height: 30px;
+      &:first-of-type {
+        margin-bottom: 0;
+      }
       &:has(+ .navigation-row)::before {
-        content:"";position:absolute;left:14px;top:30px;bottom:0;border-left:var(--tv-border);
+        content: '';
+        position: absolute;
+        left: 14px;
+        top: 30px;
+        bottom: 0;
+        border-left: var(--tv-border);
       }
       & .circle {
-        display:flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;
-        width:30px;height:30px;border-radius:50%;background:var(--tv-soft);color:var(--tv-muted);
-        font:650 14px/1 var(--tv-font);border:1px solid transparent;
-        &.active {color:var(--tv-on-accent);background:var(--tv-accent)}
-        &.done {background:var(--tv-canvas);border:1px solid var(--tv-accent)}
-        &.done i {color:var(--tv-accent)}
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        box-sizing: border-box;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--tv-soft);
+        color: var(--tv-muted);
+        font: 650 14px/1 var(--tv-font);
+        border: 1px solid transparent;
+        &.active {
+          color: var(--tv-on-accent);
+          background: var(--tv-accent);
+        }
+        &.done {
+          background: var(--tv-canvas);
+          border: 1px solid var(--tv-accent);
+        }
+        &.done i {
+          color: var(--tv-accent);
+        }
       }
       & .text {
-        position:static;padding:5px 0;white-space:normal;overflow-wrap:anywhere;text-transform:none;color:var(--tv-muted);
-        font:530 15px/20px var(--tv-font);
+        position: static;
+        padding: 5px 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-transform: none;
+        color: var(--tv-muted);
+        font: 530 15px/20px var(--tv-font);
       }
-      &:has(.active) .text {color:var(--tv-ink);font-weight:680}
+      &:has(.active) .text {
+        color: var(--tv-ink);
+        font-weight: 680;
+      }
     }
     /* A sidebar keeps vertical steps. A wide rail fits the same steps across
        the page without leaving a long blank column next to the labels. */
     @container ladder-steps (min-width:510px) {
       & .navigation:has(> .navigation-row + .navigation-row) {
-        display:flex;align-items:center;gap:18px;margin-bottom:16px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 16px;
         & .navigation-row {
-          display:flex;align-items:center;padding:0;
-          & .circle {flex:none}
-          &::before {display:none}
+          display: flex;
+          align-items: center;
+          padding: 0;
+          & .circle {
+            flex: none;
+          }
+          &::before {
+            display: none;
+          }
           &:has(+ .navigation-row) {
-            flex:1;
-            &::after {content:"";flex:1;min-width:16px;margin-left:7px;border-top:var(--tv-border)}
+            flex: 1;
+            &::after {
+              content: '';
+              flex: 1;
+              min-width: 16px;
+              margin-left: 7px;
+              border-top: var(--tv-border);
+            }
           }
         }
       }
     }
-    & :is(.left,.right) {box-sizing:border-box;width:50%;vertical-align:top;padding:0 5px}
-    & .left {padding-left:0}
-    & .right {padding-right:0}
+    & :is(.left, .right) {
+      box-sizing: border-box;
+      width: 50%;
+      vertical-align: top;
+      padding: 0 5px;
+    }
+    & .left {
+      padding-left: 0;
+    }
+    & .right {
+      padding-right: 0;
+    }
   }
   & .action-buttons:has(> .left + .right) {
-    display:flex;flex-wrap:wrap;gap:12px;
-    & > :is(.left,.right) {flex:1 1 170px;width:auto;padding:0}
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    & > :is(.left, .right) {
+      flex: 1 1 170px;
+      width: auto;
+      padding: 0;
+    }
   }
   /* The gamertag dialog mounts inside the right action column. */
-  & button:first-of-type:not(dialog *) {margin-bottom:0}
-  & :is(.left,.right,.invite-button,.team-form) button:not(.mdl-button--icon,dialog *) {
-    box-sizing:border-box;min-height:46px;height:auto;width:100%;padding:11px 14px;
-    font:620 15px/1.4 var(--tv-font);white-space:normal;background:var(--tv-soft);
-    color:var(--tv-ink);border:var(--tv-border);border-radius:8px;box-shadow:none;
+  & button:first-of-type:not(dialog *) {
+    margin-bottom: 0;
+  }
+  & :is(.left, .right, .invite-button, .team-form) button:not(.mdl-button--icon, dialog *) {
+    box-sizing: border-box;
+    min-height: 46px;
+    height: auto;
+    width: 100%;
+    padding: 11px 14px;
+    font: 620 15px/1.4 var(--tv-font);
+    white-space: normal;
+    background: var(--tv-soft);
+    color: var(--tv-ink);
+    border: var(--tv-border);
+    border-radius: 8px;
+    box-shadow: none;
     /* MDL interpolates from its opposite-theme text color when the frame mounts. */
-    transition:none;
-    @media(prefers-reduced-motion:no-preference) {transition:border-color .14s ease-out}
-    &:disabled {z-index:auto;cursor:not-allowed;opacity:1;color:var(--tv-muted);background:var(--tv-panel)}
-    &:enabled:hover {border-color:var(--tv-accent)}
+    transition: none;
+    @media (prefers-reduced-motion: no-preference) {
+      transition: border-color 0.14s ease-out;
+    }
+    &:disabled {
+      z-index: auto;
+      cursor: not-allowed;
+      opacity: 1;
+      color: var(--tv-muted);
+      background: var(--tv-panel);
+    }
+    &:enabled:hover {
+      border-color: var(--tv-accent);
+    }
   }
   & .action-buttons .right button:enabled:not(dialog *) {
-    background:var(--tv-accent);color:var(--tv-on-accent);border-color:transparent;
-    &:hover {background:color-mix(in srgb,var(--tv-accent) 90%,var(--tv-ink))}
+    background: var(--tv-accent);
+    color: var(--tv-on-accent);
+    border-color: transparent;
+    &:hover {
+      background: color-mix(in srgb, var(--tv-accent) 90%, var(--tv-ink));
+    }
   }
 }
 
 /* Matchfinder reuses the same roster and cost components after enrollment. */
-html[data-tv-view=native] :is(
-  :is(#join-single-ladder-container,#join-teams-ladder-container)[data-tv-surface=createLadder],
-  :is(#match-create-container,#match-accept-container)[data-tv-surface=entry]
-) {
-  & :is(.entry-step,.entry-component) {
-    & :is(.entry-fee-block,.prize-block) {color:var(--tv-muted);font:520 15px/1.5 var(--tv-font)}
-    & .prize-block {display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:var(--tv-border);padding:16px 0}
-    & :is(.entry-fee-block,.prize-block) .cost {color:var(--tv-ink);font-weight:690;font-variant-numeric:tabular-nums}
-    & .choose-gamertag {color:var(--tv-muted);font-size:14px}
+html[data-tv-view='native']
+  :is(
+    :is(
+      #join-single-ladder-container,
+      #join-teams-ladder-container
+    )[data-tv-surface='createLadder'],
+    :is(#match-create-container, #match-accept-container)[data-tv-surface='entry']
+  ) {
+  & :is(.entry-step, .entry-component) {
+    & :is(.entry-fee-block, .prize-block) {
+      color: var(--tv-muted);
+      font: 520 15px/1.5 var(--tv-font);
+    }
+    & .prize-block {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: var(--tv-border);
+      padding: 16px 0;
+    }
+    & :is(.entry-fee-block, .prize-block) .cost {
+      color: var(--tv-ink);
+      font-weight: 690;
+      font-variant-numeric: tabular-nums;
+    }
+    & .choose-gamertag {
+      color: var(--tv-muted);
+      font-size: 14px;
+    }
   }
   & .pickup-roster-component {
-    & .pickup-roster-info {align-items:center;gap:12px;font-weight:580}
-    & .pickup-roster-refresh {color:var(--tv-accent)}
+    & .pickup-roster-info {
+      align-items: center;
+      gap: 12px;
+      font-weight: 580;
+    }
+    & .pickup-roster-refresh {
+      color: var(--tv-accent);
+    }
     & .roster-row {
-      display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;box-sizing:border-box;
-      border-top:var(--tv-border);padding:14px 0;margin:0;
-      & .input-cell {width:26px;padding:0}
-      & .user-cell {
-        display:flex;align-items:center;min-width:0;flex:1;width:auto;overflow-wrap:anywhere;
-        & div {color:var(--tv-ink);overflow-wrap:anywhere;min-width:0}
-        & > img {flex:none;width:40px;height:40px;margin-right:12px;object-fit:cover}
-        & .gamer-tag-show-container {max-width:100%;color:var(--tv-muted)}
-        & img.gamer-tag-icon {width:13px;height:13px;flex:none;margin-right:0}
-        & .gamertag-not-set {color:var(--tv-negative)}
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      box-sizing: border-box;
+      border-top: var(--tv-border);
+      padding: 14px 0;
+      margin: 0;
+      & .input-cell {
+        width: 26px;
+        padding: 0;
       }
-      & .status-cell {color:var(--tv-muted);max-width:38%}
-      & :is(.status-cell,.eligibility-status) {white-space:normal;overflow-wrap:anywhere;overflow:visible}
-      & .status-cell .eligibility-status {color:var(--tv-accent)}
-      & .status-cell .eligibility-status.text-danger {color:var(--tv-negative)!important}
-      & .status-cell .eligibility-status i {color:inherit}
-      &.pending-invitation .user-cell div {color:var(--tv-muted)}
+      & .user-cell {
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        flex: 1;
+        width: auto;
+        overflow-wrap: anywhere;
+        & div {
+          color: var(--tv-ink);
+          overflow-wrap: anywhere;
+          min-width: 0;
+        }
+        & > img {
+          flex: none;
+          width: 40px;
+          height: 40px;
+          margin-right: 12px;
+          object-fit: cover;
+        }
+        & .gamer-tag-show-container {
+          max-width: 100%;
+          color: var(--tv-muted);
+        }
+        & img.gamer-tag-icon {
+          width: 13px;
+          height: 13px;
+          flex: none;
+          margin-right: 0;
+        }
+        & .gamertag-not-set {
+          color: var(--tv-negative);
+        }
+      }
+      & .status-cell {
+        color: var(--tv-muted);
+        max-width: 38%;
+      }
+      & :is(.status-cell, .eligibility-status) {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        overflow: visible;
+      }
+      & .status-cell .eligibility-status {
+        color: var(--tv-accent);
+      }
+      & .status-cell .eligibility-status.text-danger {
+        color: var(--tv-negative) !important;
+      }
+      & .status-cell .eligibility-status i {
+        color: inherit;
+      }
+      &.pending-invitation .user-cell div {
+        color: var(--tv-muted);
+      }
     }
     & .invite-row {
-      display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-block:12px;
-      & .invite-input {width:auto;flex:1 1 160px;min-width:0;padding:0}
-      & .invite-button {width:auto;max-width:100%;padding:0}
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-block: 12px;
+      & .invite-input {
+        width: auto;
+        flex: 1 1 160px;
+        min-width: 0;
+        padding: 0;
+      }
+      & .invite-button {
+        width: auto;
+        max-width: 100%;
+        padding: 0;
+      }
     }
     & .secondary-groups-row .radio-block label.mdl-radio span.mdl-radio__label,
-    & .mdl-checkbox.pay-for-team .mdl-checkbox__label {white-space:normal;overflow-wrap:anywhere;font-size:14px}
+    & .mdl-checkbox.pay-for-team .mdl-checkbox__label {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
   }
-  @media(max-width:640px) {
-    & .row > [class*="col-"]:has(.step-block,.team-form,.navigation,.pickup-roster-component) {
-      width:100%;float:none;padding-inline:0;
+  @media (max-width: 640px) {
+    & .row > [class*='col-']:has(.step-block, .team-form, .navigation, .pickup-roster-component) {
+      width: 100%;
+      float: none;
+      padding-inline: 0;
     }
     /* The selection cell disappears on join, but pending invitations have a
        refresh control. The first track collapses with the native control. */
     & .pickup-roster-component .roster-row {
-      display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:0;
-      & > .input-cell {grid-area:1/1;margin-right:12px}
-      & > .user-cell {grid-area:1/2}
-      & > .status-cell {
-        grid-area:2/2;max-width:none;text-align:left;
-        & .eligibility-status {text-align:left}
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 0;
+      & > .input-cell {
+        grid-area: 1/1;
+        margin-right: 12px;
       }
-      &:has(> .user-cell > img) > .status-cell {padding-left:52px}
+      & > .user-cell {
+        grid-area: 1/2;
+      }
+      & > .status-cell {
+        grid-area: 2/2;
+        max-width: none;
+        text-align: left;
+        & .eligibility-status {
+          text-align: left;
+        }
+      }
+      &:has(> .user-cell > img) > .status-cell {
+        padding-left: 52px;
+      }
     }
   }
 }

@@ -1,34 +1,99 @@
-@media(min-width:768px) {
-  html[data-tv-view=native] #profile-page-container[data-tv-surface=profile] #scheduled-matches {
+@media (min-width: 768px) {
+  html[data-tv-view='native']
+    #profile-page-container[data-tv-surface='profile']
+    #scheduled-matches {
     & .no-matches-found-info {
-      margin-top:20px;padding:20px 0;text-align:left;color:light-dark(#56625c,#ccc);font:500 16px/1.5 var(--tv-font);
-      & button {margin:0 0 0 12px}
+      margin-top: 20px;
+      padding: 20px 0;
+      text-align: left;
+      color: light-dark(#56625c, #ccc);
+      font: 500 16px/1.5 var(--tv-font);
+      & button {
+        margin: 0 0 0 12px;
+      }
     }
-    & > .row > .col-xs-12:has(> .arena-match-block) {padding:0}
+    & > .row > .col-xs-12:has(> .arena-match-block) {
+      padding: 0;
+    }
     & .arena-match-block {
-      display:grid;grid-template-columns:clamp(120px,13vw,196px) minmax(0,1fr);
-      border:var(--tv-border);border-radius:8px;background:light-dark(#fff,#212121);box-shadow:none;margin:22px 0;
-      & .cover-image {width:auto;border-radius:7px 0 0 7px}
-      & .competition-info-container {width:auto;min-width:0;padding:20px;overflow-wrap:anywhere}
-      & .competition-info-container :is(.match-block-header,.upper-text,.lower-text,.game-info) {
-        height:auto;max-height:none;white-space:normal;overflow:visible;text-overflow:clip;
-        font:500 14px/1.45 var(--tv-font);color:var(--tv-muted);
+      display: grid;
+      grid-template-columns: clamp(120px, 13vw, 196px) minmax(0, 1fr);
+      border: var(--tv-border);
+      border-radius: 8px;
+      background: light-dark(#fff, #212121);
+      box-shadow: none;
+      margin: 22px 0;
+      & .cover-image {
+        width: auto;
+        border-radius: 7px 0 0 7px;
+      }
+      & .competition-info-container {
+        width: auto;
+        min-width: 0;
+        padding: 20px;
+        overflow-wrap: anywhere;
+      }
+      & .competition-info-container :is(.match-block-header, .upper-text, .lower-text, .game-info) {
+        height: auto;
+        max-height: none;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        font: 500 14px/1.45 var(--tv-font);
+        color: var(--tv-muted);
       }
       & .competition-info-container .match-block-header {
-        font:600 22px/1.25 var(--tv-font);letter-spacing:-.02em;text-transform:none;color:var(--tv-ink);margin:0 0 4px;
+        font: 600 22px/1.25 var(--tv-font);
+        letter-spacing: -0.02em;
+        text-transform: none;
+        color: var(--tv-ink);
+        margin: 0 0 4px;
       }
-      & a:hover .match-block-header {color:var(--tv-accent)}
-      & .team-rank-container {margin:16px 0;padding-top:12px;border-top:var(--tv-border)}
-      & .team-rank-container .vs-block {width:100%;min-width:0;display:flex;flex-wrap:wrap;gap:6px 16px}
-      & .competition-info-container .upper-text {flex-basis:100%;color:var(--tv-ink);font-size:16px}
-      & .competition-info-container .lower-text.text-danger {color:light-dark(#ab2832,#ff9494)}
+      & a:hover .match-block-header {
+        color: var(--tv-accent);
+      }
+      & .team-rank-container {
+        margin: 16px 0;
+        padding-top: 12px;
+        border-top: var(--tv-border);
+      }
+      & .team-rank-container .vs-block {
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+      }
+      & .competition-info-container .upper-text {
+        flex-basis: 100%;
+        color: var(--tv-ink);
+        font-size: 16px;
+      }
+      & .competition-info-container .lower-text.text-danger {
+        color: light-dark(#ab2832, #ff9494);
+      }
     }
-    & :is(.arena-match-block .buttons-container a,.no-matches-found-info button) {
-      display:inline-flex;align-items:center;min-height:40px;height:auto;box-sizing:border-box;
-      padding:8px 16px;border:1px solid light-dark(#a7b5ad,#ffffff38);border-radius:6px;box-shadow:none;
-      color:light-dark(#19211d,#eee);background:none;font:500 14px/1.4 var(--tv-font);text-transform:none;
-      &::after {content:none}
-      &:hover {border-color:light-dark(#738379,#ffffff60);color:var(--tv-accent)}
+    & :is(.arena-match-block .buttons-container a, .no-matches-found-info button) {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      height: auto;
+      box-sizing: border-box;
+      padding: 8px 16px;
+      border: 1px solid light-dark(#a7b5ad, #ffffff38);
+      border-radius: 6px;
+      box-shadow: none;
+      color: light-dark(#19211d, #eee);
+      background: none;
+      font: 500 14px/1.4 var(--tv-font);
+      text-transform: none;
+      &::after {
+        content: none;
+      }
+      &:hover {
+        border-color: light-dark(#738379, #ffffff60);
+        color: var(--tv-accent);
+      }
     }
   }
 }

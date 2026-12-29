@@ -1,0 +1,11 @@
+@font-face {
+  font-family: 'TV Instrument';
+  src: url('instrument-sans-variable.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+}
+@font-face {
+  font-family: 'TV Barlow';
+  src: url('barlow-condensed-semibold.woff2') format('woff2');
+  font-weight: 600;
+}

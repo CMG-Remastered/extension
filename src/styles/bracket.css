@@ -1,378 +1,1022 @@
 /* The live draw gets the whole content width. Keep registration reachable
    below it and leave the sidebar beside Info while seeding is pending. */
-html[data-tv-view=native] [data-tv-surface=event] {
+html[data-tv-view='native'] [data-tv-surface='event'] {
   & .col-xs-12:has(#brackets.is-active .cmg-tournament-bracket) {
-    & #brackets.is-active {grid-area:4/1/5/-1;overflow:visible;padding-top:18px}
+    & #brackets.is-active {
+      grid-area: 4/1/5/-1;
+      overflow: visible;
+      padding-top: 18px;
+    }
     & #tournament-details-info-block .tournament-details-info-footer {
-      grid-area:5/1/6/-1;margin:0;flex-flow:row wrap;align-items:center;gap:12px;
-      & > * {flex:1 1 208px}
-      & .social-share-buttons {border:0;padding:0;margin:0}
+      grid-area: 5/1/6/-1;
+      margin: 0;
+      flex-flow: row wrap;
+      align-items: center;
+      gap: 12px;
+      & > * {
+        flex: 1 1 208px;
+      }
+      & .social-share-buttons {
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
     }
   }
 }
-html[data-tv-view=native] [data-tv-surface=event] #brackets.is-active {
-  --rail:light-dark(#899581,#78866b);
-  --stage-ink:light-dark(#526549,#a2b594);
-  --match:light-dark(#fff,#252925);
-  --match-hover:light-dark(#f7faf5,#2c332a);
-  --edge:light-dark(#c7d1c3,#495047);
-  --rule:1px solid light-dark(#16330d19,#ffffff10);
-  --title-match:light-dark(#f6faef,#2d3329);
-  --gold:light-dark(#865405,#efc678);
-  --space:48px;
-  --row:42px;
-  --round:54px;
-  --field:light-dark(#edf1ea,#1d201d);
-  color:var(--tv-ink);container:bracket / inline-size;
-  & :is(button,[role=button],a,input):focus-visible {outline:2px solid var(--tv-focus);outline-offset:2px}
-  & .tournament-bracket-top-bar {display:none}
+html[data-tv-view='native'] [data-tv-surface='event'] #brackets.is-active {
+  --rail: light-dark(#899581, #78866b);
+  --stage-ink: light-dark(#526549, #a2b594);
+  --match: light-dark(#fff, #252925);
+  --match-hover: light-dark(#f7faf5, #2c332a);
+  --edge: light-dark(#c7d1c3, #495047);
+  --rule: 1px solid light-dark(#16330d19, #ffffff10);
+  --title-match: light-dark(#f6faef, #2d3329);
+  --gold: light-dark(#865405, #efc678);
+  --space: 48px;
+  --row: 42px;
+  --round: 54px;
+  --field: light-dark(#edf1ea, #1d201d);
+  color: var(--tv-ink);
+  container: bracket / inline-size;
+  & :is(button, [role='button'], a, input):focus-visible {
+    outline: 2px solid var(--tv-focus);
+    outline-offset: 2px;
+  }
+  & .tournament-bracket-top-bar {
+    display: none;
+  }
   & .tv-draw-wait {
-    display:flex;align-items:center;justify-content:center;gap:22px;
-    min-height:132px;padding:18px;color:var(--tv-muted);font:510 16px/1.4 var(--tv-font);
-    border-block:var(--tv-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    min-height: 132px;
+    padding: 18px;
+    color: var(--tv-muted);
+    font: 510 16px/1.4 var(--tv-font);
+    border-block: var(--tv-border);
     &::before {
-      content:"";width:64px;height:64px;flex:none;background:var(--rail);
-      mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' stroke='black' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16v16H4m0 20h16v16H4m16-44h16v36H20m16-18h14'/%3E%3Ccircle cx='55' cy='32' r='5'/%3E%3C/svg%3E") center/contain no-repeat
+      content: '';
+      width: 64px;
+      height: 64px;
+      flex: none;
+      background: var(--rail);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' stroke='black' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16v16H4m0 20h16v16H4m16-44h16v36H20m16-18h14'/%3E%3Ccircle cx='55' cy='32' r='5'/%3E%3C/svg%3E")
+        center/contain no-repeat;
     }
   }
-  & .tv-draw-tools,& .tournament-details-tab-bracket-buttons {
-    display:flex;align-items:center;gap:4px;min-width:0;padding:0;margin:0 0 14px;
+  & .tv-draw-tools,
+  & .tournament-details-tab-bracket-buttons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 0;
+    margin: 0 0 14px;
   }
   & .tv-draw-tools {
-    flex-wrap:wrap;
+    flex-wrap: wrap;
     & label {
-      display:flex;align-items:center;gap:8px;min-height:38px;padding:0 10px;box-sizing:border-box;
-      background:var(--tv-panel);border:1px solid var(--tv-control-line);border-radius:7px;
-      font:500 14px/1.3 var(--tv-font);color:var(--tv-muted);margin:0;min-width:0;
-      &::before {content:"";width:17px;height:17px;flex:none;background:currentColor;mask:url("tv-icon:search") center/contain no-repeat}
-      &:has(input:focus) {outline:2px solid transparent;border-color:transparent;box-shadow:var(--tv-field-ring);color:var(--tv-field-focus)}
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 0 10px;
+      box-sizing: border-box;
+      background: var(--tv-panel);
+      border: 1px solid var(--tv-control-line);
+      border-radius: 7px;
+      font: 500 14px/1.3 var(--tv-font);
+      color: var(--tv-muted);
+      margin: 0;
+      min-width: 0;
+      &::before {
+        content: '';
+        width: 17px;
+        height: 17px;
+        flex: none;
+        background: currentColor;
+        mask: url('tv-icon:search') center/contain no-repeat;
+      }
+      &:has(input:focus) {
+        outline: 2px solid transparent;
+        border-color: transparent;
+        box-shadow: var(--tv-field-ring);
+        color: var(--tv-field-focus);
+      }
     }
-    & input[type=search] {
-      width:146px;min-width:56px;min-height:0;height:34px;padding:0;margin:0;border:0!important;
-      font:inherit;color:var(--tv-ink);background:none!important;outline:none!important;box-shadow:none!important;
-      &::placeholder {color:var(--tv-muted)}
+    & input[type='search'] {
+      width: 146px;
+      min-width: 56px;
+      min-height: 0;
+      height: 34px;
+      padding: 0;
+      margin: 0;
+      border: 0 !important;
+      font: inherit;
+      color: var(--tv-ink);
+      background: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      &::placeholder {
+        color: var(--tv-muted);
+      }
     }
-    & output {font:inherit;font-size:13px;font-variant-numeric:tabular-nums;color:inherit;white-space:nowrap;padding:0}
-    & select {min-height:38px;height:38px;width:148px;padding-block:0}
+    & output {
+      font: inherit;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      color: inherit;
+      white-space: nowrap;
+      padding: 0;
+    }
+    & select {
+      min-height: 38px;
+      height: 38px;
+      width: 148px;
+      padding-block: 0;
+    }
     & button[aria-label] {
-      width:36px;padding:0;
-      &::before {content:"";width:18px;height:18px;background:currentColor;mask:url("tv-icon:back") center/contain no-repeat}
-      &:nth-of-type(2)::before {transform:rotate(180deg)}
+      width: 36px;
+      padding: 0;
+      &::before {
+        content: '';
+        width: 18px;
+        height: 18px;
+        background: currentColor;
+        mask: url('tv-icon:back') center/contain no-repeat;
+      }
+      &:nth-of-type(2)::before {
+        transform: rotate(180deg);
+      }
     }
-    & button:is(.tv-draw-current,.tv-draw-path) {
-      color:var(--tv-ink);gap:8px;border:var(--tv-border);
-      &[aria-pressed=true] {background:var(--tv-selected);color:var(--tv-accent)}
+    & button:is(.tv-draw-current, .tv-draw-path) {
+      color: var(--tv-ink);
+      gap: 8px;
+      border: var(--tv-border);
+      &[aria-pressed='true'] {
+        background: var(--tv-selected);
+        color: var(--tv-accent);
+      }
     }
     & button.tv-draw-path {
-      &::before {content:"";width:17px;height:17px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M2 5h7v10H2m7-5h9m-3-3 3 3-3 3'/%3E%3C/svg%3E") center/contain no-repeat}
-      &[aria-pressed=true]::before {mask-image:url("tv-icon:back")}
+      &::before {
+        content: '';
+        width: 17px;
+        height: 17px;
+        background: currentColor;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M2 5h7v10H2m7-5h9m-3-3 3 3-3 3'/%3E%3C/svg%3E")
+          center/contain no-repeat;
+      }
+      &[aria-pressed='true']::before {
+        mask-image: url('tv-icon:back');
+      }
     }
-    &[hidden],& [hidden] {display:none}
+    &[hidden],
+    & [hidden] {
+      display: none;
+    }
   }
-  & .tv-draw-tools button,& .tournament-details-tab-bracket-buttons .mdl-button {
-    display:inline-flex;align-items:center;justify-content:center;min-width:0;
-    box-sizing:border-box;height:38px;min-height:0;padding:0 13px;margin:0;cursor:pointer;
-    color:var(--tv-muted);background:transparent;border:0;border-radius:6px;box-shadow:none;
-    font:570 14px/1 var(--tv-font);text-transform:none;letter-spacing:0;
-    & i {display:none}
-    &:hover {color:var(--tv-ink);background:var(--tv-menu-hover)}
-    &.bracket-color-button {background:var(--tv-selected)!important;color:var(--tv-accent)!important}
+  & .tv-draw-tools button,
+  & .tournament-details-tab-bracket-buttons .mdl-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    box-sizing: border-box;
+    height: 38px;
+    min-height: 0;
+    padding: 0 13px;
+    margin: 0;
+    cursor: pointer;
+    color: var(--tv-muted);
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    box-shadow: none;
+    font: 570 14px/1 var(--tv-font);
+    text-transform: none;
+    letter-spacing: 0;
+    & i {
+      display: none;
+    }
+    &:hover {
+      color: var(--tv-ink);
+      background: var(--tv-menu-hover);
+    }
+    &.bracket-color-button {
+      background: var(--tv-selected) !important;
+      color: var(--tv-accent) !important;
+    }
   }
   & .tournament-details-tab-bracket-buttons > div.mdl-button {
-    text-transform:lowercase;
+    text-transform: lowercase;
     /* CMG sends the controls as all-caps text nodes. */
-    display:block;line-height:38px;
-    &::first-letter {text-transform:uppercase}
+    display: block;
+    line-height: 38px;
+    &::first-letter {
+      text-transform: uppercase;
+    }
   }
   & .tournament-details-tab-bracket-buttons:has(#button-expand) {
-    border:var(--tv-border);border-radius:8px;padding:3px;gap:0;
-    & .mdl-button {height:30px;line-height:30px}
-    & .mdl-button.bracket-color-button {background:var(--tv-soft)!important;color:var(--tv-ink)!important}
+    border: var(--tv-border);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 0;
+    & .mdl-button {
+      height: 30px;
+      line-height: 30px;
+    }
+    & .mdl-button.bracket-color-button {
+      background: var(--tv-soft) !important;
+      color: var(--tv-ink) !important;
+    }
   }
   & .tournament-details-tab-bracket-buttons:has(#button-show-winner-bracket) {
-    gap:18px;
-    & .mdl-button {padding:0 2px;border-radius:0;font-size:15px;border-bottom:2px solid transparent}
-    & .mdl-button.bracket-color-button {color:var(--tv-ink)!important;background:none!important;border-color:var(--tv-accent)}
-    & .mdl-button:hover {color:var(--tv-accent);background:none}
+    gap: 18px;
+    & .mdl-button {
+      padding: 0 2px;
+      border-radius: 0;
+      font-size: 15px;
+      border-bottom: 2px solid transparent;
+    }
+    & .mdl-button.bracket-color-button {
+      color: var(--tv-ink) !important;
+      background: none !important;
+      border-color: var(--tv-accent);
+    }
+    & .mdl-button:hover {
+      color: var(--tv-accent);
+      background: none;
+    }
   }
   &:has(> #tournament-details-bracket-app-vue > .cmg-tournament-brackets-container) {
-    display:flex;flex-wrap:wrap;column-gap:14px;align-items:center;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 14px;
+    align-items: center;
     & > #tournament-details-bracket-app-vue,
-    & > #tournament-details-bracket-app-vue > .cmg-tournament-brackets-container {display:contents}
-    & .tv-draw-tools {margin-right:auto}
-    & .cmg-tournament-brackets-container .tournament-details-tab-bracket-buttons {order:-1;margin-right:8px}
+    & > #tournament-details-bracket-app-vue > .cmg-tournament-brackets-container {
+      display: contents;
+    }
+    & .tv-draw-tools {
+      margin-right: auto;
+    }
+    & .cmg-tournament-brackets-container .tournament-details-tab-bracket-buttons {
+      order: -1;
+      margin-right: 8px;
+    }
   }
   & .tournament-details-tab-bracket {
-    flex:1 0 100%;width:100%;min-width:0;max-width:100%;box-sizing:border-box;
-    height:auto;max-height:clamp(320px,78dvh,920px);overflow:auto;overscroll-behavior-x:contain;
-    scrollbar-color:var(--rail) transparent;scroll-padding-top:var(--round);
-    margin:0;padding:0;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='720' viewBox='0 0 1200 720' fill='none'%3E%3Cg stroke='%238b9b7b' stroke-opacity='.08'%3E%3Cpath d='M-120-240 480 360-120 960M-72-240 528 360-72 960M-24-240 576 360-24 960M24-240 624 360 24 960M72-240 672 360 72 960M120-240 720 360 120 960M168-240 768 360 168 960M216-240 816 360 216 960M264-240 864 360 264 960M312-240 912 360 312 960M360-240 960 360 360 960M408-240 1008 360 408 960M456-240 1056 360 456 960M504-240 1104 360 504 960M552-240 1152 360 552 960M600-240 1200 360 600 960'/%3E%3C/g%3E%3C/svg%3E") center / 1200px 720px repeat;
-    border:1px solid light-dark(#cfd9cb,#363d34);border-radius:12px;
-    text-align:left;white-space:normal;
+    flex: 1 0 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    height: auto;
+    max-height: clamp(320px, 78dvh, 920px);
+    overflow: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-color: var(--rail) transparent;
+    scroll-padding-top: var(--round);
+    margin: 0;
+    padding: 0;
+    background: var(--field)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='720' viewBox='0 0 1200 720' fill='none'%3E%3Cg stroke='%238b9b7b' stroke-opacity='.08'%3E%3Cpath d='M-120-240 480 360-120 960M-72-240 528 360-72 960M-24-240 576 360-24 960M24-240 624 360 24 960M72-240 672 360 72 960M120-240 720 360 120 960M168-240 768 360 168 960M216-240 816 360 216 960M264-240 864 360 264 960M312-240 912 360 312 960M360-240 960 360 360 960M408-240 1008 360 408 960M456-240 1056 360 456 960M504-240 1104 360 504 960M552-240 1152 360 552 960M600-240 1200 360 600 960'/%3E%3C/g%3E%3C/svg%3E")
+      center / 1200px 720px repeat;
+    border: 1px solid light-dark(#cfd9cb, #363d34);
+    border-radius: 12px;
+    text-align: left;
+    white-space: normal;
   }
   & .cmg-tournament-bracket {
-    display:flex;align-items:stretch;width:max-content;min-width:100%;box-sizing:border-box;
-    margin:0;--stage:248px;padding:20px 24px 12px;gap:var(--space);cursor:grab;isolation:isolate;
-    &:active {cursor:grabbing}
-    &:not(.is-expand) {--row:32px;--space:16px;--stage:212px}
+    display: flex;
+    align-items: stretch;
+    width: max-content;
+    min-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    --stage: 248px;
+    padding: 20px 24px 12px;
+    gap: var(--space);
+    cursor: grab;
+    isolation: isolate;
+    &:active {
+      cursor: grabbing;
+    }
+    &:not(.is-expand) {
+      --row: 32px;
+      --space: 16px;
+      --stage: 212px;
+    }
   }
   & .cmg-tournament-bracket-round {
-    position:relative;display:flex;flex-direction:column;flex:1 0 var(--stage);width:var(--stage);min-width:0;
-    padding:0 0 6px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 var(--stage);
+    width: var(--stage);
+    min-width: 0;
+    padding: 0 0 6px;
     &[data-tv-round] .round-name {
-      position:absolute;width:1px;height:1px;transform:none;padding:0;margin:0;overflow:hidden;clip-path:inset(50%);
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      transform: none;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
     &[data-tv-title-match] {
-      --stage-ink:light-dark(#455f35,#c0d3a8);
-      & .tv-draw-heading {border-color:var(--stage-ink)}
+      --stage-ink: light-dark(#455f35, #c0d3a8);
+      & .tv-draw-heading {
+        border-color: var(--stage-ink);
+      }
     }
-    &[data-tv-champion] .tv-draw-heading {color:var(--gold);justify-content:center}
+    &[data-tv-champion] .tv-draw-heading {
+      color: var(--gold);
+      justify-content: center;
+    }
   }
   & .tv-draw-heading {
-    order:-1;display:flex;align-items:center;gap:10px;position:sticky;z-index:5;top:0;
-    box-sizing:border-box;flex:none;height:var(--round);border-top:1px solid light-dark(#a6b39e,#596151);
-    background:var(--field);color:var(--tv-ink);font:610 16px/1.2 var(--tv-font);
-    & b {font:600 28px/1 var(--tv-heading);color:var(--stage-ink);font-variant-numeric:tabular-nums}
-    & small {margin-left:auto;font:500 12px/1.2 var(--tv-font);color:var(--tv-muted)}
-    & :empty {display:none}
+    order: -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: sticky;
+    z-index: 5;
+    top: 0;
+    box-sizing: border-box;
+    flex: none;
+    height: var(--round);
+    border-top: 1px solid light-dark(#a6b39e, #596151);
+    background: var(--field);
+    color: var(--tv-ink);
+    font: 610 16px/1.2 var(--tv-font);
+    & b {
+      font: 600 28px/1 var(--tv-heading);
+      color: var(--stage-ink);
+      font-variant-numeric: tabular-nums;
+    }
+    & small {
+      margin-left: auto;
+      font: 500 12px/1.2 var(--tv-font);
+      color: var(--tv-muted);
+    }
+    & :empty {
+      display: none;
+    }
   }
   & .cmg-tournament-bracket.is-expand [data-tv-title-match] {
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 560' fill='none'%3E%3Cg stroke='%23a8b994' stroke-opacity='.16'%3E%3Cpath d='M24 144 180 54 336 144V416L180 506 24 416ZM32 149 180 63 328 149V411L180 497 32 411Z'/%3E%3Cpath d='M24 176 180 86 336 176M24 384 180 474 336 384' stroke-opacity='.5'/%3E%3Cpath d='M168 38H192M180 26V50M168 522H192M180 510V534'/%3E%3C/g%3E%3C/svg%3E") center calc(50% + var(--round) / 2) / min(100%,356px) auto no-repeat;
-    --row:52px;
-    --match:var(--title-match);
-    --edge:light-dark(#90a784,#8f9f7f);
-    & .cmg-tournament-bracket-match-details {box-shadow:inset 0 3px var(--stage-ink);height:46px}
-    & .cmg-tournament-bracket-team .bracket-team-name {font-size:16px}
-    & .cmg-tournament-bracket-team .bracket-team-winner-sign {font-size:26px}
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 560' fill='none'%3E%3Cg stroke='%23a8b994' stroke-opacity='.16'%3E%3Cpath d='M24 144 180 54 336 144V416L180 506 24 416ZM32 149 180 63 328 149V411L180 497 32 411Z'/%3E%3Cpath d='M24 176 180 86 336 176M24 384 180 474 336 384' stroke-opacity='.5'/%3E%3Cpath d='M168 38H192M180 26V50M168 522H192M180 510V534'/%3E%3C/g%3E%3C/svg%3E")
+      center calc(50% + var(--round) / 2) / min(100%, 356px) auto no-repeat;
+    --row: 52px;
+    --match: var(--title-match);
+    --edge: light-dark(#90a784, #8f9f7f);
+    & .cmg-tournament-bracket-match-details {
+      box-shadow: inset 0 3px var(--stage-ink);
+      height: 46px;
+    }
+    & .cmg-tournament-bracket-team .bracket-team-name {
+      font-size: 16px;
+    }
+    & .cmg-tournament-bracket-team .bracket-team-winner-sign {
+      font-size: 26px;
+    }
   }
   /* Use the original CMG winner link below the title match. Browsers
      without typed attr() retain the separate champion column. */
-  @supports (grid-template-columns:repeat(attr(data-tv-podium type(<integer>)),1fr)) {
-    &:not([data-tv-path],[data-tv-round-view]) .cmg-tournament-bracket.is-expand[data-tv-podium] {
-      display:grid;grid-template-columns:repeat(attr(data-tv-podium type(<integer>)),minmax(var(--stage),1fr));
-      grid-template-rows:auto;grid-auto-flow:column;
-      width:100%;min-width:calc(attr(data-tv-podium type(<integer>)) * (var(--stage) + var(--space)) - var(--space) + 48px);
-      & > .cmg-tournament-bracket-round {width:auto}
-      & > [data-tv-title-match],& > [data-tv-champion] {grid-area:1/-2/2/-1}
+  @supports (grid-template-columns: repeat(attr(data-tv-podium type(<integer>)), 1fr)) {
+    &:not([data-tv-path], [data-tv-round-view]) .cmg-tournament-bracket.is-expand[data-tv-podium] {
+      display: grid;
+      grid-template-columns: repeat(
+        attr(data-tv-podium type(<integer>)),
+        minmax(var(--stage), 1fr)
+      );
+      grid-template-rows: auto;
+      grid-auto-flow: column;
+      width: 100%;
+      min-width: calc(
+        attr(data-tv-podium type(<integer>)) * (var(--stage) + var(--space)) - var(--space) + 48px
+      );
+      & > .cmg-tournament-bracket-round {
+        width: auto;
+      }
+      & > [data-tv-title-match],
       & > [data-tv-champion] {
-        position:relative;align-self:center;margin-top:calc(var(--round) + 326px);padding:0;
-        & .tv-draw-heading {display:none}
+        grid-area: 1/-2/2/-1;
+      }
+      & > [data-tv-champion] {
+        position: relative;
+        align-self: center;
+        margin-top: calc(var(--round) + 326px);
+        padding: 0;
+        & .tv-draw-heading {
+          display: none;
+        }
         & > .cmg-tournament-bracket-match-wrapper {
-          padding:0;
-          &::before {display:none}
+          padding: 0;
+          &::before {
+            display: none;
+          }
           & > .is-match-winner {
-            flex-wrap:nowrap;background:var(--match);border:1px solid var(--edge);border-radius:6px;
-            padding:12px;gap:12px;
-            &::before {width:58px;height:44px;margin:0}
-            & .cmg-tournament-bracket-team-logo {display:none}
-            & .cmg-tournament-bracket-team {max-width:calc(100% - 70px)}
-            & .cmg-tournament-bracket-team a::before {
-              content:"Champion";display:block;color:var(--gold);font:550 12px/1.4 var(--tv-font);
+            flex-wrap: nowrap;
+            background: var(--match);
+            border: 1px solid var(--edge);
+            border-radius: 6px;
+            padding: 12px;
+            gap: 12px;
+            &::before {
+              width: 58px;
+              height: 44px;
+              margin: 0;
             }
-            & .cmg-tournament-bracket-team sup {display:block;margin-top:4px}
+            & .cmg-tournament-bracket-team-logo {
+              display: none;
+            }
+            & .cmg-tournament-bracket-team {
+              max-width: calc(100% - 70px);
+            }
+            & .cmg-tournament-bracket-team a::before {
+              content: 'Champion';
+              display: block;
+              color: var(--gold);
+              font: 550 12px/1.4 var(--tv-font);
+            }
+            & .cmg-tournament-bracket-team sup {
+              display: block;
+              margin-top: 4px;
+            }
           }
         }
       }
     }
   }
   & .cmg-tournament-bracket-match-wrapper {
-    position:relative;display:flex;flex-direction:column;justify-content:center;
-    flex:1 0 auto;min-width:0;margin:0;padding:11px 0;transition:none;
-    &::after {display:none}
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1 0 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 11px 0;
+    transition: none;
+    &::after {
+      display: none;
+    }
     & > .cmg-tournament-bracket-team-wrapper.is-match-winner {
-      margin:0;padding:20px 12px;height:auto;border-radius:10px;justify-content:center;flex-wrap:wrap;
-      background:var(--match);
-      border:1px solid color-mix(in srgb,var(--gold) 42%,transparent);box-shadow:none;
+      margin: 0;
+      padding: 20px 12px;
+      height: auto;
+      border-radius: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      background: var(--match);
+      border: 1px solid color-mix(in srgb, var(--gold) 42%, transparent);
+      box-shadow: none;
       &::before {
-        content:"";position:static;display:block;width:100%;height:86px;flex:none;margin:0 0 5px;transform:none;border:0;
-        background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 96'%3E%3Cdefs%3E%3ClinearGradient id='a'%3E%3Cstop stop-color='%23a46415'/%3E%3Cstop offset='.34' stop-color='%23ffe9a7'/%3E%3Cstop offset='.63' stop-color='%23eab453'/%3E%3Cstop offset='1' stop-color='%23b27626'/%3E%3C/linearGradient%3E%3Cpath id='b' d='M47 85Q22 82 18 63q18 5 29 22M29 67Q9 59 10 43q15 9 19 24M20 46Q7 31 14 18q9 13 6 28M34 71q-9-21-1-28 6 14 1 28M24 52q-4-16 7-24 1 12-7 24M20 27q-2-17 11-23-1 15-11 23M50 84Q36 70 41 57q10 12 9 27'/%3E%3C/defs%3E%3Cg fill='%23b88c43'%3E%3Cuse href='%23b'/%3E%3Cuse href='%23b' transform='translate(170) scale(-1 1)'/%3E%3C/g%3E%3Cpath d='M61 17H45q0 31 28 31m36-31h16q0 31-28 31' fill='none' stroke='%23c18932' stroke-width='5'/%3E%3Cpath d='M56 7h58l-5 28q-3 15-20 23v9l10 8H71l10-8v-9Q64 50 61 35Z' fill='url(%23a)'/%3E%3Cpath fill='%23fff4c5' d='M55 5h60v5H55zm8 8h7l5 33-7-9z'/%3E%3Cpath fill='%23936016' d='m85 18 11 13-11 13-11-13zm-18 60h36l5 12H62z'/%3E%3Cpath fill='url(%23a)' d='m85 23 6 8-6 8-6-8zM61 87h48v5H61z'/%3E%3C/svg%3E") center/contain no-repeat;
+        content: '';
+        position: static;
+        display: block;
+        width: 100%;
+        height: 86px;
+        flex: none;
+        margin: 0 0 5px;
+        transform: none;
+        border: 0;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 96'%3E%3Cdefs%3E%3ClinearGradient id='a'%3E%3Cstop stop-color='%23a46415'/%3E%3Cstop offset='.34' stop-color='%23ffe9a7'/%3E%3Cstop offset='.63' stop-color='%23eab453'/%3E%3Cstop offset='1' stop-color='%23b27626'/%3E%3C/linearGradient%3E%3Cpath id='b' d='M47 85Q22 82 18 63q18 5 29 22M29 67Q9 59 10 43q15 9 19 24M20 46Q7 31 14 18q9 13 6 28M34 71q-9-21-1-28 6 14 1 28M24 52q-4-16 7-24 1 12-7 24M20 27q-2-17 11-23-1 15-11 23M50 84Q36 70 41 57q10 12 9 27'/%3E%3C/defs%3E%3Cg fill='%23b88c43'%3E%3Cuse href='%23b'/%3E%3Cuse href='%23b' transform='translate(170) scale(-1 1)'/%3E%3C/g%3E%3Cpath d='M61 17H45q0 31 28 31m36-31h16q0 31-28 31' fill='none' stroke='%23c18932' stroke-width='5'/%3E%3Cpath d='M56 7h58l-5 28q-3 15-20 23v9l10 8H71l10-8v-9Q64 50 61 35Z' fill='url(%23a)'/%3E%3Cpath fill='%23fff4c5' d='M55 5h60v5H55zm8 8h7l5 33-7-9z'/%3E%3Cpath fill='%23936016' d='m85 18 11 13-11 13-11-13zm-18 60h36l5 12H62z'/%3E%3Cpath fill='url(%23a)' d='m85 23 6 8-6 8-6-8zM61 87h48v5H61z'/%3E%3C/svg%3E")
+          center/contain no-repeat;
       }
-      & .cmg-tournament-bracket-team-logo,& .cmg-tournament-bracket-team-logo img {width:30px;height:30px}
+      & .cmg-tournament-bracket-team-logo,
+      & .cmg-tournament-bracket-team-logo img {
+        width: 30px;
+        height: 30px;
+      }
       & .cmg-tournament-bracket-team {
-        height:auto;flex:0 1 auto;max-width:calc(100% - 39px);
-        & a {display:block}
-        & sup {display:block;margin-top:4px}
-        & sup::before {content:"Seed "}
+        height: auto;
+        flex: 0 1 auto;
+        max-width: calc(100% - 39px);
+        & a {
+          display: block;
+        }
+        & sup {
+          display: block;
+          margin-top: 4px;
+        }
+        & sup::before {
+          content: 'Seed ';
+        }
       }
       & .cmg-tournament-bracket-team .bracket-team-name {
-        color:var(--tv-ink);font-size:18px;line-height:1.22;white-space:normal;overflow-wrap:anywhere;
-        display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical
+        color: var(--tv-ink);
+        font-size: 18px;
+        line-height: 1.22;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
       }
-      & .cmg-tournament-bracket-team .bracket-team-winner-sign {display:none}
-      &[data-tv-hit] {outline:2px solid var(--tv-accent)}
+      & .cmg-tournament-bracket-team .bracket-team-winner-sign {
+        display: none;
+      }
+      &[data-tv-hit] {
+        outline: 2px solid var(--tv-accent);
+      }
     }
   }
-  & .cmg-tournament-bracket:not(.is-expand) .cmg-tournament-bracket-match-wrapper {flex:0 0 auto;padding:6px 0}
+  & .cmg-tournament-bracket:not(.is-expand) .cmg-tournament-bracket-match-wrapper {
+    flex: 0 0 auto;
+    padding: 6px 0;
+  }
   /* All matches share a fixed vertical pitch. Each pair joins halfway to
      the following column and the final runs straight into the champion. */
   & .is-expand .cmg-tournament-bracket-round {
-    &[data-tv-lines=pair] > .cmg-tournament-bracket-match-wrapper::after {
-      content:"";display:block;position:absolute;right:calc(var(--space) / -2);top:50%;height:50%;
-      width:calc(var(--space) / 2);box-sizing:border-box;border:0;border-right:2px solid var(--rail);
-      border-top:2px solid var(--rail);border-radius:0 5px 0 0;pointer-events:none;
+    &[data-tv-lines='pair'] > .cmg-tournament-bracket-match-wrapper::after {
+      content: '';
+      display: block;
+      position: absolute;
+      right: calc(var(--space) / -2);
+      top: 50%;
+      height: 50%;
+      width: calc(var(--space) / 2);
+      box-sizing: border-box;
+      border: 0;
+      border-right: 2px solid var(--rail);
+      border-top: 2px solid var(--rail);
+      border-radius: 0 5px 0 0;
+      pointer-events: none;
     }
-    &[data-tv-lines=pair] > .cmg-tournament-bracket-match-wrapper:nth-child(even)::after {
-      top:auto;bottom:50%;border-top:none;border-bottom:2px solid var(--rail);border-radius:0 0 5px;
+    &[data-tv-lines='pair'] > .cmg-tournament-bracket-match-wrapper:nth-child(even)::after {
+      top: auto;
+      bottom: 50%;
+      border-top: none;
+      border-bottom: 2px solid var(--rail);
+      border-radius: 0 0 5px;
     }
-    &:is([data-tv-lines=pair],[data-tv-lines=final]) + .cmg-tournament-bracket-round > .cmg-tournament-bracket-match-wrapper::before {
-      content:"";position:absolute;right:100%;top:50%;width:calc(var(--space) / 2);height:2px;background:var(--rail)
+    &:is([data-tv-lines='pair'], [data-tv-lines='final'])
+      + .cmg-tournament-bracket-round
+      > .cmg-tournament-bracket-match-wrapper::before {
+      content: '';
+      position: absolute;
+      right: 100%;
+      top: 50%;
+      width: calc(var(--space) / 2);
+      height: 2px;
+      background: var(--rail);
     }
-    &[data-tv-lines=final] + .cmg-tournament-bracket-round > .cmg-tournament-bracket-match-wrapper::before {width:var(--space)}
-    &[data-tv-lines=pair] > :not([data-tv-decided])::after {border-style:dashed}
-    & > [data-tv-out]::after,& > [data-tv-in]::before {--rail:var(--tv-accent)}
+    &[data-tv-lines='final']
+      + .cmg-tournament-bracket-round
+      > .cmg-tournament-bracket-match-wrapper::before {
+      width: var(--space);
+    }
+    &[data-tv-lines='pair'] > :not([data-tv-decided])::after {
+      border-style: dashed;
+    }
+    & > [data-tv-out]::after,
+    & > [data-tv-in]::before {
+      --rail: var(--tv-accent);
+    }
   }
   /* Focus mode reuses CMG's match cards, including their native profile and match links. */
   &[data-tv-path] .cmg-tournament-bracket {
-    justify-content:center;
-    & .cmg-tournament-bracket-round:not([data-tv-step]),& .cmg-tournament-bracket-match-wrapper:not([data-tv-step]) {display:none}
-    & .cmg-tournament-bracket-round {max-width:380px}
+    justify-content: center;
+    & .cmg-tournament-bracket-round:not([data-tv-step]),
+    & .cmg-tournament-bracket-match-wrapper:not([data-tv-step]) {
+      display: none;
+    }
+    & .cmg-tournament-bracket-round {
+      max-width: 380px;
+    }
     & .cmg-tournament-bracket-round > .cmg-tournament-bracket-match-wrapper {
-      min-height:202px;box-sizing:border-box;
-      &::after,&::before {display:none}
-      &[data-tv-in]::before {content:"";display:block;position:absolute;right:100%;top:50%;width:var(--space);height:2px;background:var(--tv-accent)}
+      min-height: 202px;
+      box-sizing: border-box;
+      &::after,
+      &::before {
+        display: none;
+      }
+      &[data-tv-in]::before {
+        content: '';
+        display: block;
+        position: absolute;
+        right: 100%;
+        top: 50%;
+        width: var(--space);
+        height: 2px;
+        background: var(--tv-accent);
+      }
     }
   }
   & .cmg-tournament-bracket-match {
-    border:1px solid var(--edge);border-top:0;border-radius:0 0 6px 6px;background:var(--match);margin:0;
-    padding:0 12px 6px;position:relative;box-shadow:0 2px 0 #10140f14;
-    &::before,&::after {display:none}
-    & > .cmg-tournament-bracket-team-wrapper {border-top:var(--rule)}
+    border: 1px solid var(--edge);
+    border-top: 0;
+    border-radius: 0 0 6px 6px;
+    background: var(--match);
+    margin: 0;
+    padding: 0 12px 6px;
+    position: relative;
+    box-shadow: 0 2px 0 #10140f14;
+    &::before,
+    &::after {
+      display: none;
+    }
+    & > .cmg-tournament-bracket-team-wrapper {
+      border-top: var(--rule);
+    }
     & .live-stream-url {
-      position:absolute;transform:none;bottom:100%;top:auto;left:12px;right:auto;z-index:3;padding:7px 0;
-      font:650 12px/20px var(--tv-font);color:var(--tv-negative)
+      position: absolute;
+      transform: none;
+      bottom: 100%;
+      top: auto;
+      left: 12px;
+      right: auto;
+      z-index: 3;
+      padding: 7px 0;
+      font: 650 12px/20px var(--tv-font);
+      color: var(--tv-negative);
     }
   }
   & .cmg-tournament-bracket-team-wrapper {
-    display:flex;align-items:center;padding:0 3px;gap:9px;height:var(--row);min-width:0;
-    box-sizing:border-box;margin:0;position:relative;
-    & .cmg-tournament-bracket-team-logo {width:24px;margin:0;flex:none;line-height:0}
-    & .cmg-tournament-bracket-team-logo img {width:24px;height:24px;object-fit:contain;border-radius:5px}
-    & .cmg-tournament-bracket-team {
-      display:flex;align-items:center;gap:5px;flex:1;min-width:0;width:auto;height:100%;
-      color:var(--tv-muted);background:none;border:none;padding:0;
-      & .bracket-team-name-wrapper {flex:1;min-width:0;font:510 15px/1.3 var(--tv-font)}
-      & a {display:flex;gap:7px;align-items:center;width:100%;height:100%;min-width:0;max-width:none;flex:1;color:var(--tv-ink);font:inherit}
-      & a:hover .bracket-team-name {text-decoration:underline;text-underline-offset:3px}
-      & sup {position:static;order:-1;flex:none;min-width:14px;margin:0;color:var(--tv-muted);font:500 12px/1 var(--tv-font);font-variant-numeric:tabular-nums}
-      & .bracket-team-name {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:inherit}
-      & .bracket-team-name-current {color:var(--tv-accent)}
-      & .bracket-team-winner-sign {flex:none;font:620 21px/1 var(--tv-heading);border-left:var(--rule);color:var(--tv-accent);width:auto;padding:0 0 0 10px}
+    display: flex;
+    align-items: center;
+    padding: 0 3px;
+    gap: 9px;
+    height: var(--row);
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0;
+    position: relative;
+    & .cmg-tournament-bracket-team-logo {
+      width: 24px;
+      margin: 0;
+      flex: none;
+      line-height: 0;
     }
-    &.is-match-winner .bracket-team-name {font-weight:650;color:var(--tv-accent)}
-    &:not(.is-match-winner) .cmg-tournament-bracket-team a {color:var(--tv-muted)}
+    & .cmg-tournament-bracket-team-logo img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      border-radius: 5px;
+    }
+    & .cmg-tournament-bracket-team {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 1;
+      min-width: 0;
+      width: auto;
+      height: 100%;
+      color: var(--tv-muted);
+      background: none;
+      border: none;
+      padding: 0;
+      & .bracket-team-name-wrapper {
+        flex: 1;
+        min-width: 0;
+        font: 510 15px/1.3 var(--tv-font);
+      }
+      & a {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        max-width: none;
+        flex: 1;
+        color: var(--tv-ink);
+        font: inherit;
+      }
+      & a:hover .bracket-team-name {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      & sup {
+        position: static;
+        order: -1;
+        flex: none;
+        min-width: 14px;
+        margin: 0;
+        color: var(--tv-muted);
+        font: 500 12px/1 var(--tv-font);
+        font-variant-numeric: tabular-nums;
+      }
+      & .bracket-team-name {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+        color: inherit;
+      }
+      & .bracket-team-name-current {
+        color: var(--tv-accent);
+      }
+      & .bracket-team-winner-sign {
+        flex: none;
+        font: 620 21px/1 var(--tv-heading);
+        border-left: var(--rule);
+        color: var(--tv-accent);
+        width: auto;
+        padding: 0 0 0 10px;
+      }
+    }
+    &.is-match-winner .bracket-team-name {
+      font-weight: 650;
+      color: var(--tv-accent);
+    }
+    &:not(.is-match-winner) .cmg-tournament-bracket-team a {
+      color: var(--tv-muted);
+    }
     &:not(:has(a)) {
-      & .cmg-tournament-bracket-team-logo img {visibility:hidden}
-      & .cmg-tournament-bracket-team-logo {border-radius:6px;background:var(--tv-soft)}
+      & .cmg-tournament-bracket-team-logo img {
+        visibility: hidden;
+      }
+      & .cmg-tournament-bracket-team-logo {
+        border-radius: 6px;
+        background: var(--tv-soft);
+      }
     }
     /* The draw shows clipped names on hover and focus. The duplicate CMG
        tooltip can cover a neighboring link while the site CSS loads. */
-    &:has(.bracket-team-name-wrapper a[href]) > .mdl-tooltip {display:none}
+    &:has(.bracket-team-name-wrapper a[href]) > .mdl-tooltip {
+      display: none;
+    }
     &[data-tv-full] {
-      z-index:4;
+      z-index: 4;
       &::after {
-        content:attr(data-tv-full);position:absolute;inset:auto 2px 50% 2px;transform:translateY(50%);
-        border-radius:6px;background:var(--tv-ink);color:var(--tv-canvas);text-align:left;pointer-events:none;
-        font:600 14px/1.35 var(--tv-font);padding:8px 10px;white-space:normal;overflow-wrap:anywhere;
+        content: attr(data-tv-full);
+        position: absolute;
+        inset: auto 2px 50% 2px;
+        transform: translateY(50%);
+        border-radius: 6px;
+        background: var(--tv-ink);
+        color: var(--tv-canvas);
+        text-align: left;
+        pointer-events: none;
+        font: 600 14px/1.35 var(--tv-font);
+        padding: 8px 10px;
+        white-space: normal;
+        overflow-wrap: anywhere;
       }
     }
-    &[data-tv-found] {background:var(--tv-selected)}
-    &[data-tv-follow] .bracket-team-name {font-weight:650}
-    &[data-tv-hit] {box-shadow:inset 0 0 0 2px var(--tv-accent)}
+    &[data-tv-found] {
+      background: var(--tv-selected);
+    }
+    &[data-tv-follow] .bracket-team-name {
+      font-weight: 650;
+    }
+    &[data-tv-hit] {
+      box-shadow: inset 0 0 0 2px var(--tv-accent);
+    }
   }
-  & .cmg-tournament-bracket-match-wrapper:is(:hover,:focus-within,:has([data-tv-follow])) {
-    --edge:light-dark(#739264,#9bb68b);--match:var(--match-hover);
+  & .cmg-tournament-bracket-match-wrapper:is(:hover, :focus-within, :has([data-tv-follow])) {
+    --edge: light-dark(#739264, #9bb68b);
+    --match: var(--match-hover);
   }
-  @media (prefers-reduced-motion:no-preference) {
-    &:not(html[data-tv-reduce] *) :is(.cmg-tournament-bracket-match,.cmg-tournament-bracket-match-details) {
-      transition:background-color .16s ease,border-color .16s ease
+  @media (prefers-reduced-motion: no-preference) {
+    &:not(html[data-tv-reduce] *)
+      :is(.cmg-tournament-bracket-match, .cmg-tournament-bracket-match-details) {
+      transition:
+        background-color 0.16s ease,
+        border-color 0.16s ease;
     }
   }
   & .cmg-tournament-bracket-match-details {
-    display:flex;align-items:center;order:-1;position:static;transform:none;min-width:0;
-    padding:0 14px;box-sizing:border-box;height:36px;gap:10px;
-    background:var(--match);border-radius:6px 6px 0 0;border:1px solid var(--edge);border-bottom:0;
-    color:var(--tv-muted);font:500 12px/1.3 var(--tv-font);font-variant-numeric:tabular-nums;
-    & .match-vs {display:none}
-    & .match-date {min-width:0;line-height:14px}
-    & .match-view {margin-left:auto}
-    & .match-view a {padding:6px 0 6px 4px;color:var(--tv-ink);font-weight:590;white-space:nowrap}
-    & .match-view a::after {content:"↗";margin-left:4px}
-    & .match-view a:hover {color:var(--tv-accent)}
-    &:has(+ .cmg-tournament-bracket-match .live-stream-url) {
-      padding-left:56px;
-      &::before,&::after {display:none}
+    display: flex;
+    align-items: center;
+    order: -1;
+    position: static;
+    transform: none;
+    min-width: 0;
+    padding: 0 14px;
+    box-sizing: border-box;
+    height: 36px;
+    gap: 10px;
+    background: var(--match);
+    border-radius: 6px 6px 0 0;
+    border: 1px solid var(--edge);
+    border-bottom: 0;
+    color: var(--tv-muted);
+    font: 500 12px/1.3 var(--tv-font);
+    font-variant-numeric: tabular-nums;
+    & .match-vs {
+      display: none;
     }
-    &:not(:has(.match-date,.match-view))::after {content:"Pending";margin-left:auto}
+    & .match-date {
+      min-width: 0;
+      line-height: 14px;
+    }
+    & .match-view {
+      margin-left: auto;
+    }
+    & .match-view a {
+      padding: 6px 0 6px 4px;
+      color: var(--tv-ink);
+      font-weight: 590;
+      white-space: nowrap;
+    }
+    & .match-view a::after {
+      content: '↗';
+      margin-left: 4px;
+    }
+    & .match-view a:hover {
+      color: var(--tv-accent);
+    }
+    &:has(+ .cmg-tournament-bracket-match .live-stream-url) {
+      padding-left: 56px;
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+    &:not(:has(.match-date, .match-view))::after {
+      content: 'Pending';
+      margin-left: auto;
+    }
   }
-  & [data-tv-decided] > .cmg-tournament-bracket-match-details:not(:has(.match-date,.match-view))::after {content:"Completed"}
-  & [data-tv-bye] > .cmg-tournament-bracket-match-details:not(:has(.match-date,.match-view))::after {content:"Bye"}
+  &
+    [data-tv-decided]
+    > .cmg-tournament-bracket-match-details:not(:has(.match-date, .match-view))::after {
+    content: 'Completed';
+  }
+  &
+    [data-tv-bye]
+    > .cmg-tournament-bracket-match-details:not(:has(.match-date, .match-view))::after {
+    content: 'Bye';
+  }
   & .cmg-tournament-bracket-match-details[data-tv-series]::before {
-    content:attr(data-tv-series);flex:none;color:var(--tv-ink);font-weight:620;white-space:nowrap;
+    content: attr(data-tv-series);
+    flex: none;
+    color: var(--tv-ink);
+    font-weight: 620;
+    white-space: nowrap;
   }
   & .bracket-division-toggle {
-    padding:14px 16px;background:var(--tv-panel);border-radius:7px;gap:8px;
-    & .bracket-division-name,& .bracket-division-toggle-icon i {color:var(--tv-ink)}
-    & .bracket-division-name-current-team {color:var(--gold)}
+    padding: 14px 16px;
+    background: var(--tv-panel);
+    border-radius: 7px;
+    gap: 8px;
+    & .bracket-division-name,
+    & .bracket-division-toggle-icon i {
+      color: var(--tv-ink);
+    }
+    & .bracket-division-name-current-team {
+      color: var(--gold);
+    }
   }
-  & .bracket-division-content {background:none;padding:14px 0}
+  & .bracket-division-content {
+    background: none;
+    padding: 14px 0;
+  }
   /* Keep the native links and the complete search index in round view. */
   &[data-tv-round-view] {
-    & .tournament-details-tab-bracket-buttons:has(#button-expand) {display:none}
+    & .tournament-details-tab-bracket-buttons:has(#button-expand) {
+      display: none;
+    }
     & .cmg-tournament-bracket {
-      display:block;box-sizing:border-box;width:100%;cursor:auto;
-      & > .cmg-tournament-bracket-round:not([data-tv-single]) {display:none}
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      cursor: auto;
+      & > .cmg-tournament-bracket-round:not([data-tv-single]) {
+        display: none;
+      }
       & > [data-tv-single] {
-        display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,276px),1fr));
-        align-content:start;width:auto;gap:14px;--row:42px;
-        & .tv-draw-heading {grid-column:1/-1}
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 276px), 1fr));
+        align-content: start;
+        width: auto;
+        gap: 14px;
+        --row: 42px;
+        & .tv-draw-heading {
+          grid-column: 1/-1;
+        }
         & > .cmg-tournament-bracket-match-wrapper {
-          padding:0;
-          &::before,&::after {display:none}
+          padding: 0;
+          &::before,
+          &::after {
+            display: none;
+          }
         }
       }
     }
   }
   @container bracket (max-width:1000px) {
-    & .cmg-tournament-bracket {--space:24px;padding-inline:12px;--stage:220px}
+    & .cmg-tournament-bracket {
+      --space: 24px;
+      padding-inline: 12px;
+      --stage: 220px;
+    }
   }
   @container bracket (max-width:760px) {
-    & .tv-draw-tools {order:-2;width:100%;gap:4px}
-    & .tv-draw-tools label {flex:1 1 144px}
-    & .tv-draw-tools input[type=search] {flex:1 1 80px;width:80px}
-    & .tournament-details-tab-bracket-buttons > div.mdl-button {padding:0 6px;font-size:13px}
-    & .tournament-details-tab-bracket-buttons:has(#button-show-winner-bracket) {gap:8px}
-    &[data-tv-path] .tournament-details-tab-bracket-buttons:has(#button-expand) {display:none}
-    &[data-tv-path] .tv-draw-tools button:nth-of-type(3) {display:none}
-    &[data-tv-path] .tv-draw-tools label {flex:1 1 118px}
-    & .cmg-tournament-bracket {--stage:248px}
+    & .tv-draw-tools {
+      order: -2;
+      width: 100%;
+      gap: 4px;
+    }
+    & .tv-draw-tools label {
+      flex: 1 1 144px;
+    }
+    & .tv-draw-tools input[type='search'] {
+      flex: 1 1 80px;
+      width: 80px;
+    }
+    & .tournament-details-tab-bracket-buttons > div.mdl-button {
+      padding: 0 6px;
+      font-size: 13px;
+    }
+    & .tournament-details-tab-bracket-buttons:has(#button-show-winner-bracket) {
+      gap: 8px;
+    }
+    &[data-tv-path] .tournament-details-tab-bracket-buttons:has(#button-expand) {
+      display: none;
+    }
+    &[data-tv-path] .tv-draw-tools button:nth-of-type(3) {
+      display: none;
+    }
+    &[data-tv-path] .tv-draw-tools label {
+      flex: 1 1 118px;
+    }
+    & .cmg-tournament-bracket {
+      --stage: 248px;
+    }
     &[data-tv-path] .cmg-tournament-bracket {
-      display:flex;flex-direction:column;align-items:center;gap:0;width:100%;padding-block:0 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      width: 100%;
+      padding-block: 0 12px;
       & .cmg-tournament-bracket-round {
-        display:grid;grid-template-columns:minmax(94px,27%) minmax(0,1fr);align-items:center;gap:10px;
-        flex:none;width:100%;max-width:none;padding:0;
-        & .tv-draw-heading {position:static;font-size:14px;border:0;justify-content:start;gap:5px;background:none}
-        & .tv-draw-heading small {display:none}
+        display: grid;
+        grid-template-columns: minmax(94px, 27%) minmax(0, 1fr);
+        align-items: center;
+        gap: 10px;
+        flex: none;
+        width: 100%;
+        max-width: none;
+        padding: 0;
+        & .tv-draw-heading {
+          position: static;
+          font-size: 14px;
+          border: 0;
+          justify-content: start;
+          gap: 5px;
+          background: none;
+        }
+        & .tv-draw-heading small {
+          display: none;
+        }
         & > .cmg-tournament-bracket-match-wrapper {
-          min-height:0;padding:12px 0;
-          &[data-tv-in]::before {width:2px;height:24px;top:-12px;left:38px}
+          min-height: 0;
+          padding: 12px 0;
+          &[data-tv-in]::before {
+            width: 2px;
+            height: 24px;
+            top: -12px;
+            left: 38px;
+          }
         }
       }
     }
   }
   @container bracket (max-width:448px) {
-    & .tv-draw-tools {row-gap:8px}
-    & .tv-draw-tools label {flex-basis:calc(100% - 88px)}
-    & .tv-draw-tools button {padding-inline:10px}
+    & .tv-draw-tools {
+      row-gap: 8px;
+    }
+    & .tv-draw-tools label {
+      flex-basis: calc(100% - 88px);
+    }
+    & .tv-draw-tools button {
+      padding-inline: 10px;
+    }
     &[data-tv-round-view] .tv-draw-tools {
-      & .tv-draw-path {display:none}
-      & select {flex:auto;min-width:0}
+      & .tv-draw-path {
+        display: none;
+      }
+      & select {
+        flex: auto;
+        min-width: 0;
+      }
     }
     &[data-tv-path] .cmg-tournament-bracket .cmg-tournament-bracket-round {
-      grid-template-columns:1fr;gap:0;
-      & .tv-draw-heading {height:40px;padding-left:40px;background:none}
+      grid-template-columns: 1fr;
+      gap: 0;
+      & .tv-draw-heading {
+        height: 40px;
+        padding-left: 40px;
+        background: none;
+      }
       & > .cmg-tournament-bracket-match-wrapper {
-        padding:0;
-          &[data-tv-in]::before {height:40px;top:-40px;left:22px}
+        padding: 0;
+        &[data-tv-in]::before {
+          height: 40px;
+          top: -40px;
+          left: 22px;
+        }
       }
     }
   }

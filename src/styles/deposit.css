@@ -1,128 +1,318 @@
 /* Deposit Funds is a native CMG document. Keep its artwork, method order,
    radio inputs, validation messages, amounts and action states in place. */
-@media (min-width:840px) {
+@media (min-width: 840px) {
   html:has(#bank-deposit-page-container) {
-    color-scheme:light dark;
-    --deposit-bg:light-dark(#f8faf7,#191a19);
-    --deposit-ink:light-dark(#19211c,#f7faf6);
-    --deposit-muted:light-dark(#525e57,#bec5c0);
-    --deposit-line:light-dark(#d5dcd7,#393e3a);
-    --deposit-accent:light-dark(#116631,#89e887);
-    --deposit-focus:light-dark(#326446,#8cb89b);
-    --deposit-error:light-dark(#ab1f33,#ff969a);
-    --deposit-face:"TV Instrument",system-ui,sans-serif;
-    background:var(--deposit-bg);
-    & body {margin:0;background:var(--deposit-bg);color:var(--deposit-ink)}
+    color-scheme: light dark;
+    --deposit-bg: light-dark(#f8faf7, #191a19);
+    --deposit-ink: light-dark(#19211c, #f7faf6);
+    --deposit-muted: light-dark(#525e57, #bec5c0);
+    --deposit-line: light-dark(#d5dcd7, #393e3a);
+    --deposit-accent: light-dark(#116631, #89e887);
+    --deposit-focus: light-dark(#326446, #8cb89b);
+    --deposit-error: light-dark(#ab1f33, #ff969a);
+    --deposit-face: 'TV Instrument', system-ui, sans-serif;
+    background: var(--deposit-bg);
+    & body {
+      margin: 0;
+      background: var(--deposit-bg);
+      color: var(--deposit-ink);
+    }
 
     /* Use the existing fixed artwork as one continuous panel. */
     & .layout-sidebar-container {
-      --art:clamp(280px,36vw,800px);
+      --art: clamp(280px, 36vw, 800px);
       & .sidebar-image {
-        inset:0 auto 0 0;width:var(--art);height:100dvh;
-        background-position:center;background-size:cover;
-        & .image-mask {opacity:1;background:linear-gradient(160deg,#11151208 25%,#0d191247 62%,#08120fbb)}
-        & :is(.left-triangle,.right-triangle) {border:0}
+        inset: 0 auto 0 0;
+        width: var(--art);
+        height: 100dvh;
+        background-position: center;
+        background-size: cover;
+        & .image-mask {
+          opacity: 1;
+          background: linear-gradient(160deg, #11151208 25%, #0d191247 62%, #08120fbb);
+        }
+        & :is(.left-triangle, .right-triangle) {
+          border: 0;
+        }
       }
       & .main-content {
-        box-sizing:border-box;float:none;width:calc(100% - var(--art));
-        max-width:none;min-width:0;min-height:100dvh;height:auto;margin:0 0 0 var(--art);
-        padding:clamp(24px,5vh,64px) clamp(24px,5vw,88px);
-        @media(max-height:756px) {padding-block:16px}
+        box-sizing: border-box;
+        float: none;
+        width: calc(100% - var(--art));
+        max-width: none;
+        min-width: 0;
+        min-height: 100dvh;
+        height: auto;
+        margin: 0 0 0 var(--art);
+        padding: clamp(24px, 5vh, 64px) clamp(24px, 5vw, 88px);
+        @media (max-height: 756px) {
+          padding-block: 16px;
+        }
       }
-      &:not(:has(.sidebar-image)) {--art:0px}
+      &:not(:has(.sidebar-image)) {
+        --art: 0px;
+      }
       /* CMG can collapse the illustration column below Bootstrap's md breakpoint. */
-      @media(max-width:991px) {
-        --art:0px;
-        & .sidebar-image {width:0;overflow:hidden}
+      @media (max-width: 991px) {
+        --art: 0px;
+        & .sidebar-image {
+          width: 0;
+          overflow: hidden;
+        }
       }
     }
 
-    & :is(#bank-deposit-page-container,.bank-deposit-page) {
-      font:480 15px/1.48 var(--deposit-face);font-variant-numeric:tabular-nums;
-      color:var(--deposit-muted);
-      & :is(h1,.header.large,.h1-mixin) {
-        display:block;margin:0 0 18px;padding:0;border:0;color:var(--deposit-ink);
-        font:600 clamp(40px,3.6vw,58px)/1 "TV Barlow",sans-serif;text-transform:uppercase;
-        letter-spacing:-.015em;
-        &::before {content:none}
-        &::after {content:".";color:var(--deposit-accent)}
+    & :is(#bank-deposit-page-container, .bank-deposit-page) {
+      font: 480 15px/1.48 var(--deposit-face);
+      font-variant-numeric: tabular-nums;
+      color: var(--deposit-muted);
+      & :is(h1, .header.large, .h1-mixin) {
+        display: block;
+        margin: 0 0 18px;
+        padding: 0;
+        border: 0;
+        color: var(--deposit-ink);
+        font:
+          600 clamp(40px, 3.6vw, 58px)/1 'TV Barlow',
+          sans-serif;
+        text-transform: uppercase;
+        letter-spacing: -0.015em;
+        &::before {
+          content: none;
+        }
+        &::after {
+          content: '.';
+          color: var(--deposit-accent);
+        }
       }
       & .balance {
-        display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
-        gap:4px 12px;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--deposit-line);
-        font:540 15px/1.35 var(--deposit-face);text-transform:none;color:var(--deposit-muted);
-        & > span {padding:0;color:var(--deposit-ink);font:660 24px/1.1 var(--deposit-face);letter-spacing:-.03em}
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        margin: 0 0 18px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--deposit-line);
+        font: 540 15px/1.35 var(--deposit-face);
+        text-transform: none;
+        color: var(--deposit-muted);
+        & > span {
+          padding: 0;
+          color: var(--deposit-ink);
+          font: 660 24px/1.1 var(--deposit-face);
+          letter-spacing: -0.03em;
+        }
       }
       & label.mdl-radio {
-        display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-        width:100%;min-height:42px;height:auto;box-sizing:border-box;cursor:pointer;
-        margin:2px 0;padding:8px 14px;border-radius:7px;font:550 15px/1.35 var(--deposit-face);
-        color:var(--deposit-ink);accent-color:var(--deposit-accent);
-        &.is-upgraded {padding-left:42px}
-        & .mdl-radio__label {font:inherit;color:inherit;text-transform:none;overflow-wrap:anywhere}
-        & .mdl-radio__outer-circle {left:14px;top:calc(50% - 8px);border:1.5px solid var(--deposit-muted)}
-        & .mdl-radio__inner-circle {left:18px;top:calc(50% - 4px);background:var(--deposit-accent);box-shadow:none}
-        & .mdl-radio__ripple-container {top:calc(50% - 21px);left:1px}
-        &:hover {background:light-dark(#edf0ed,#242825)}
-        &:has(input:checked) {
-          background:light-dark(#def2e4,#24362b);
-          & .mdl-radio__outer-circle {border:2px solid var(--deposit-accent)}
-          & .mdl-radio__inner-circle {transform:scale(1)}
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        width: 100%;
+        min-height: 42px;
+        height: auto;
+        box-sizing: border-box;
+        cursor: pointer;
+        margin: 2px 0;
+        padding: 8px 14px;
+        border-radius: 7px;
+        font: 550 15px/1.35 var(--deposit-face);
+        color: var(--deposit-ink);
+        accent-color: var(--deposit-accent);
+        &.is-upgraded {
+          padding-left: 42px;
         }
-        &:has(input:disabled) {color:var(--deposit-muted);cursor:not-allowed}
-        &:has(input:focus-visible) {outline:2px solid var(--deposit-focus);outline-offset:1px}
+        & .mdl-radio__label {
+          font: inherit;
+          color: inherit;
+          text-transform: none;
+          overflow-wrap: anywhere;
+        }
+        & .mdl-radio__outer-circle {
+          left: 14px;
+          top: calc(50% - 8px);
+          border: 1.5px solid var(--deposit-muted);
+        }
+        & .mdl-radio__inner-circle {
+          left: 18px;
+          top: calc(50% - 4px);
+          background: var(--deposit-accent);
+          box-shadow: none;
+        }
+        & .mdl-radio__ripple-container {
+          top: calc(50% - 21px);
+          left: 1px;
+        }
+        &:hover {
+          background: light-dark(#edf0ed, #242825);
+        }
+        &:has(input:checked) {
+          background: light-dark(#def2e4, #24362b);
+          & .mdl-radio__outer-circle {
+            border: 2px solid var(--deposit-accent);
+          }
+          & .mdl-radio__inner-circle {
+            transform: scale(1);
+          }
+        }
+        &:has(input:disabled) {
+          color: var(--deposit-muted);
+          cursor: not-allowed;
+        }
+        &:has(input:focus-visible) {
+          outline: 2px solid var(--deposit-focus);
+          outline-offset: 1px;
+        }
       }
       & .lowest-fees-badge {
-        width:auto;min-width:0;max-width:100%;height:auto;margin:0;padding:0 4px;overflow:visible;
-        color:var(--deposit-accent)!important;background:none;box-shadow:none;font:620 13px/1.4 var(--deposit-face);
-        text-transform:none;vertical-align:middle;white-space:normal;
+        width: auto;
+        min-width: 0;
+        max-width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 0 4px;
+        overflow: visible;
+        color: var(--deposit-accent) !important;
+        background: none;
+        box-shadow: none;
+        font: 620 13px/1.4 var(--deposit-face);
+        text-transform: none;
+        vertical-align: middle;
+        white-space: normal;
       }
       & .mdl-textfield:has(> .mdl-textfield__input) {
-        display:flex;flex-direction:column;width:100%;height:auto;margin:18px 0 6px;padding:0;gap:6px;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        margin: 18px 0 6px;
+        padding: 0;
+        gap: 6px;
         & > .mdl-textfield__label {
-          order:-1;position:static;visibility:visible;opacity:1;white-space:normal;padding:0;
-          color:var(--deposit-ink);font:580 14px/1.4 var(--deposit-face);transition:none;
-          &::after {content:none}
+          order: -1;
+          position: static;
+          visibility: visible;
+          opacity: 1;
+          white-space: normal;
+          padding: 0;
+          color: var(--deposit-ink);
+          font: 580 14px/1.4 var(--deposit-face);
+          transition: none;
+          &::after {
+            content: none;
+          }
         }
         & > .mdl-textfield__input {
-          box-sizing:border-box;width:100%;height:auto;min-height:48px;padding:11px 14px;
-          color:var(--deposit-ink);background:light-dark(#fff,#212421);border:1px solid light-dark(#86948c,#686e68);
-          border-radius:7px;font:580 18px/1.35 var(--deposit-face);font-variant-numeric:tabular-nums;
-          &:focus {outline:2px solid transparent;outline-offset:0;border-color:transparent;box-shadow:0 0 0 2px var(--deposit-focus)}
+          box-sizing: border-box;
+          width: 100%;
+          height: auto;
+          min-height: 48px;
+          padding: 11px 14px;
+          color: var(--deposit-ink);
+          background: light-dark(#fff, #212421);
+          border: 1px solid light-dark(#86948c, #686e68);
+          border-radius: 7px;
+          font: 580 18px/1.35 var(--deposit-face);
+          font-variant-numeric: tabular-nums;
+          &:focus {
+            outline: 2px solid transparent;
+            outline-offset: 0;
+            border-color: transparent;
+            box-shadow: 0 0 0 2px var(--deposit-focus);
+          }
         }
         &.is-invalid {
-          --deposit-focus:var(--deposit-error);
-          & > .mdl-textfield__input:not(:focus) {border-color:var(--deposit-error)}
+          --deposit-focus: var(--deposit-error);
+          & > .mdl-textfield__input:not(:focus) {
+            border-color: var(--deposit-error);
+          }
         }
-        & .mdl-textfield__error {position:static;white-space:normal}
+        & .mdl-textfield__error {
+          position: static;
+          white-space: normal;
+        }
       }
-      & :is(.payment-method-warning,.mdl-textfield__error,.text-danger) {color:var(--deposit-error)!important}
-      & :is(p,small,.method-description) {font-family:var(--deposit-face);color:var(--deposit-muted);line-height:1.5}
+      & :is(.payment-method-warning, .mdl-textfield__error, .text-danger) {
+        color: var(--deposit-error) !important;
+      }
+      & :is(p, small, .method-description) {
+        font-family: var(--deposit-face);
+        color: var(--deposit-muted);
+        line-height: 1.5;
+      }
       & .values-table {
-        margin:18px 0 22px;padding-block:10px 0;border-top:1px solid var(--deposit-line);
-        & :is(.amount,.fees,.total) {
-          display:flow-root;padding:4px 0;margin:0;background:none;border:none;
-          font:500 15px/1.4 var(--deposit-face);color:var(--deposit-muted);
+        margin: 18px 0 22px;
+        padding-block: 10px 0;
+        border-top: 1px solid var(--deposit-line);
+        & :is(.amount, .fees, .total) {
+          display: flow-root;
+          padding: 4px 0;
+          margin: 0;
+          background: none;
+          border: none;
+          font: 500 15px/1.4 var(--deposit-face);
+          color: var(--deposit-muted);
         }
-        & span {color:var(--deposit-ink);font-weight:590;font-variant-numeric:tabular-nums}
+        & span {
+          color: var(--deposit-ink);
+          font-weight: 590;
+          font-variant-numeric: tabular-nums;
+        }
         & .total {
-          margin-top:8px;padding-top:13px;border-top:1px solid var(--deposit-line);
-          color:var(--deposit-ink);font-weight:650;line-height:26px;
-          & span {font-size:23px;font-weight:680;letter-spacing:-.025em}
+          margin-top: 8px;
+          padding-top: 13px;
+          border-top: 1px solid var(--deposit-line);
+          color: var(--deposit-ink);
+          font-weight: 650;
+          line-height: 26px;
+          & span {
+            font-size: 23px;
+            font-weight: 680;
+            letter-spacing: -0.025em;
+          }
         }
       }
       & .mdl-button:not(.mdl-button--icon) {
-        box-sizing:border-box;min-height:46px;height:auto;white-space:normal;padding:10px;
-        border-radius:7px;box-shadow:none;text-transform:none;font:620 16px/1.4 var(--deposit-face);transition:none;
-        &:hover:not(:disabled,[aria-disabled=true]) {box-shadow:inset 0 0 0 1px currentColor}
-        &:is(.dark-button-secondary,a) {border:1px solid var(--deposit-line);color:var(--deposit-ink)!important;background:none}
-        &:is(.dark-button-primary,[type=submit]):enabled {background:var(--deposit-accent);color:light-dark(white,#112014)}
-        &:is(:disabled,[aria-disabled=true]) {background:light-dark(#e1e6e2,#333733)!important;color:var(--deposit-muted)!important;cursor:not-allowed}
-        &:focus-visible {outline:2px solid var(--deposit-focus);outline-offset:3px}
+        box-sizing: border-box;
+        min-height: 46px;
+        height: auto;
+        white-space: normal;
+        padding: 10px;
+        border-radius: 7px;
+        box-shadow: none;
+        text-transform: none;
+        font: 620 16px/1.4 var(--deposit-face);
+        transition: none;
+        &:hover:not(:disabled, [aria-disabled='true']) {
+          box-shadow: inset 0 0 0 1px currentColor;
+        }
+        &:is(.dark-button-secondary, a) {
+          border: 1px solid var(--deposit-line);
+          color: var(--deposit-ink) !important;
+          background: none;
+        }
+        &:is(.dark-button-primary, [type='submit']):enabled {
+          background: var(--deposit-accent);
+          color: light-dark(white, #112014);
+        }
+        &:is(:disabled, [aria-disabled='true']) {
+          background: light-dark(#e1e6e2, #333733) !important;
+          color: var(--deposit-muted) !important;
+          cursor: not-allowed;
+        }
+        &:focus-visible {
+          outline: 2px solid var(--deposit-focus);
+          outline-offset: 3px;
+        }
       }
     }
-    & .main-content :is(#bank-deposit-page-container,.bank-deposit-page) {
-      width:100%;box-sizing:border-box;min-width:0;max-width:608px;padding:0;
+    & .main-content :is(#bank-deposit-page-container, .bank-deposit-page) {
+      width: 100%;
+      box-sizing: border-box;
+      min-width: 0;
+      max-width: 608px;
+      padding: 0;
     }
   }
 }

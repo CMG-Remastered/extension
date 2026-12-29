@@ -1,0 +1,239 @@
+/* Entry team identity */
+/* Entry rosters keep the game cover and its context in one balanced unit. */
+.entry-team-summary {
+  min-width: 0;
+  max-width: 100%;
+  padding: 20px;
+}
+.entry-team-summary > .eyebrow,
+.listing-match-sheet .entry-team-summary > .eyebrow {
+  display: block;
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.entry-team-summary .team-identity-card,
+.roster-review:has(#lineup-form) .invite-context .team-identity-card {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.entry-team-summary .team-identity-card > .team-badge.team-game-art,
+.roster-review:has(#lineup-form) .invite-context .team-identity-card > .team-badge.team-game-art {
+  width: 64px;
+  min-width: 64px;
+  height: 88px;
+  margin: 0;
+  align-self: center;
+}
+.entry-team-summary .team-identity-card .team-identity-copy,
+.roster-review:has(#lineup-form) .invite-context .team-identity-card .team-identity-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.entry-team-summary .team-identity-card .team-game-name,
+.roster-review:has(#lineup-form) .invite-context .team-identity-card .team-game-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.entry-team-summary .team-identity-card .team-identity-name,
+.roster-review:has(#lineup-form) .invite-context .team-identity-card .team-identity-name {
+  display: block;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.entry-team-summary .team-identity-card .team-identity-meta,
+.roster-review:has(#lineup-form) .invite-context .team-identity-card .team-identity-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0;
+  min-width: 0;
+}
+.entry-team-summary .team-identity-card :is(.team-ladder-label, .team-format-label),
+.roster-review:has(#lineup-form)
+  .invite-context
+  .team-identity-card
+  :is(.team-ladder-label, .team-format-label) {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  min-height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+}
+.entry-team-summary > p,
+.entry-team-summary > .entry-roster-explanation {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.entry-team-summary > strong {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.entry-team-summary > :is(.primary-button, .quiet-button),
+.listing-match-sheet .entry-team-summary > .primary-button {
+  margin-top: 20px;
+  min-height: 48px;
+  font-size: 16px;
+  white-space: normal;
+}
+@media (max-width: 430px) {
+  .listing-match-sheet .entry-team-summary {
+    padding: 16px;
+  }
+  .entry-team-summary .team-identity-card,
+  .roster-review:has(#lineup-form) .invite-context .team-identity-card {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .entry-team-summary .team-identity-card > .team-badge.team-game-art,
+  .roster-review:has(#lineup-form) .invite-context .team-identity-card > .team-badge.team-game-art {
+    width: 56px;
+    min-width: 56px;
+    height: 80px;
+  }
+  .entry-team-summary .team-identity-card .team-identity-name,
+  .roster-review:has(#lineup-form) .invite-context .team-identity-card .team-identity-name {
+    font-size: 16px;
+  }
+}
+
+/* Home party layout */
+/* Home party polish: one centered, four-place lineup using the existing palette. */
+.dashboard-session .dashboard-party-line p {
+  overflow-wrap: anywhere;
+}
+.cmg-shell #workspace .dashboard-party-avatars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 8px;
+  width: 100%;
+  margin: 28px 0 24px;
+  padding: 0;
+}
+.cmg-shell #workspace .dashboard-session .dashboard-party-avatars > .dashboard-party-place {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 84px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #bcbcbc;
+}
+.dashboard-party-place > .avatar,
+.dashboard-party-open {
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-size: 20px;
+}
+.dashboard-party-place > .avatar {
+  background: #363636;
+  color: #eee;
+}
+.dashboard-party-place > .avatar-self {
+  background: #363636;
+  color: var(--lime);
+}
+.dashboard-party-open {
+  border: 1px dashed #ffffff3d;
+  color: #aaa;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+.dashboard-party-open > .icon {
+  width: 20px;
+  height: 20px;
+}
+.dashboard-party-name {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+.dashboard-party-place:has(> .avatar-self) > .dashboard-party-name {
+  color: #eee;
+}
+.dashboard-party-place:hover > .dashboard-party-open {
+  border-color: var(--lime);
+  background: #ffffff08;
+  color: var(--lime);
+}
+.dashboard-party-place:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
+}
+.dashboard-session .dashboard-session-action {
+  margin-top: auto;
+  border-top: 1px solid #ffffff12;
+  padding-top: 12px;
+  min-height: 48px;
+}
+@media (max-width: 380px) {
+  .dashboard-party-place > .avatar,
+  .dashboard-party-open {
+    width: 48px;
+    height: 48px;
+  }
+  .cmg-shell #workspace .dashboard-party-avatars {
+    gap: 8px;
+    margin: 24px 0;
+  }
+  .cmg-shell #workspace .dashboard-session .dashboard-party-avatars > .dashboard-party-place {
+    min-height: 76px;
+  }
+}

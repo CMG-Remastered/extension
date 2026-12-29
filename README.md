@@ -15,6 +15,7 @@ python tools/build.py --verify
 This checks the contents against [the 154 release file hashes](releases/0.43.8.sha256) and builds both `dist/extension/` and `dist/CMG-Remastered-0.43.8.zip`.
 
 Published ZIP SHA-256
+
 ```text
 65e8cfcd2d12afffeed900be34b305e5fbcaec161dad3cdcc41c72c7e98fcd69
 ```

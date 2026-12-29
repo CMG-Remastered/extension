@@ -12,11 +12,15 @@ function card(id, details = '') {
 
 test('entry fees stay separate from prizes and duplicate cards retain details in either order', async t => {
   const details = 'Entry<br>$5<br>Prize<br>$40<br>Dec 21, 9:00 PM EST<br>'
-  const page = await openFixture(t, directory, `<!doctype html><main>
+  const page = await openFixture(
+    t,
+    directory,
+    `<!doctype html><main>
     ${card(101, 'Entry<br>$5<br>')}
     ${card(102)}${card(102, details)}
     ${card(103, details)}${card(103)}
-  </main>`)
+  </main>`,
+  )
   const ui = page.frameLocator('dialog[data-team-view-home] iframe')
   const rows = ui.locator('.tournament-row')
   await rows.nth(2).waitFor()
@@ -27,6 +31,9 @@ test('entry fees stay separate from prizes and duplicate cards retain details in
   for (const id of [102, 103]) {
     assert.match(await cup(id).locator('.tournament-entry').innerText(), /\$5/)
     assert.equal(await cup(id).locator('.tournament-prize strong').innerText(), '$40')
-    assert.equal(await cup(id).locator('.tournament-start strong').innerText(), 'Dec 21, 9:00 PM EST')
+    assert.equal(
+      await cup(id).locator('.tournament-start strong').innerText(),
+      'Dec 21, 9:00 PM EST',
+    )
   }
 })

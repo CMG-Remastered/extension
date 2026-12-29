@@ -1,0 +1,1634 @@
+/* Match rulebook */
+.match-offer-list {
+  display: grid;
+  gap: 16px;
+  border: 0;
+  background: none;
+  margin-top: 24px;
+}
+.match-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, auto);
+  align-items: center;
+  gap: 24px 32px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #ffffff0b;
+  border-radius: 12px;
+  background: #222323;
+}
+.match-offer-details {
+  min-width: 0;
+}
+.match-offer-heading {
+  min-width: 0;
+}
+.match-offer-heading-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  min-width: 0;
+}
+.match-offer-heading-meta .available {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  min-width: 0;
+  max-width: 100%;
+}
+.match-offer-heading-meta .available .status-dot {
+  flex: none;
+}
+.match-offer-format {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #bbb;
+}
+.match-offer-heading h2 {
+  font: 500 26px/1.25 var(--sans);
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+.match-offer-reward {
+  flex: 0 1 auto;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+  text-align: left;
+}
+.match-offer-reward strong {
+  font: 600 44px/1.05 var(--display);
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.match-offer-reward > span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.match-offer-reward > .match-offer-price-label {
+  margin-bottom: 4px;
+}
+.match-offer-context {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 8px 0 16px;
+  overflow-wrap: anywhere;
+}
+.match-offer-context > span {
+  padding-inline: 4px;
+}
+.match-offer-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.match-offer-rules > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #dedede;
+}
+.match-offer-rules > li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.match-offer-rules .icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 2px;
+  color: #9e9e9e;
+}
+.match-offer footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px 32px;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0 0 32px;
+  border-left: 1px solid var(--line);
+}
+.match-offer-actions {
+  display: grid;
+  flex: 1 1 150px;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  justify-items: stretch;
+}
+.match-offer footer .quiet-button {
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  min-width: 0;
+  height: auto;
+  white-space: normal;
+  line-height: 1.4;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 12px 16px;
+  gap: 16px;
+  justify-content: space-between;
+  background: #ffffff05;
+}
+.match-offer footer .quiet-button .icon {
+  flex: none;
+}
+@media (max-width: 1000px) {
+  .match-offer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .match-offer footer {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 20px 0 0;
+    justify-content: space-between;
+  }
+  .match-offer-actions {
+    flex: 0 1 190px;
+  }
+}
+.listing-match-sheet .listing-match-context > .eyebrow {
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.listing-match-sheet .entry-team-summary > .primary-button {
+  height: auto;
+  min-height: 48px;
+  white-space: normal;
+  line-height: 1.4;
+  padding: 12px 16px;
+}
+.match-rules-overview {
+  margin: 24px 0;
+  min-width: 0;
+}
+.match-rules-overview > h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font: 500 18px/1.4 var(--sans);
+  margin: 0 0 16px;
+}
+.match-rules-overview > h3 > small {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.match-rules-overview > dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin: 0;
+}
+.match-rules-overview > dl > div {
+  min-width: 0;
+}
+.match-rules-overview dt {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.match-rules-overview dd {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.match-rules-overview dd > small {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.match-map-summary {
+  margin-top: 24px;
+  padding: 20px;
+  background: #ffffff05;
+  border-radius: 8px;
+}
+.match-map-summary > div {
+  display: grid;
+  gap: 4px;
+}
+.match-map-summary strong {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.match-map-summary > div > span,
+.match-map-summary > p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.match-map-summary > p {
+  margin: 12px 0;
+}
+.match-map-disclosure > summary,
+.match-veto-history > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.4;
+  list-style: none;
+}
+.match-map-disclosure > summary::-webkit-details-marker,
+.match-veto-history > summary::-webkit-details-marker {
+  display: none;
+}
+.match-map-disclosure > summary .icon,
+.match-veto-history > summary .icon {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.16s ease;
+}
+.match-map-disclosure[open] > summary .icon,
+.match-veto-history[open] > summary .icon {
+  transform: rotate(180deg);
+}
+.match-map-disclosure ol,
+.match-veto-history ol {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.match-map-disclosure li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 0 12px;
+  padding: 12px 0;
+  min-width: 0;
+}
+.match-map-disclosure li > span {
+  grid-row: span 2;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.match-map-disclosure li > strong {
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.match-map-disclosure li > small {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.match-veto {
+  padding: 24px;
+  background: #242525;
+  border: 1px solid #ffffff0c;
+  border-radius: 12px;
+  margin: 24px 0;
+  scroll-margin-top: 100px;
+  min-width: 0;
+}
+.match-veto > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+.match-veto > header > div {
+  min-width: 0;
+}
+.match-veto > header span {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.match-veto h2 {
+  font: 500 26px/1.25 var(--sans);
+  margin: 4px 0 0;
+  text-wrap: balance;
+}
+.match-veto > header > strong {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  font-weight: 500;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.match-veto > p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 12px 0 20px;
+}
+.match-veto-pool {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.match-veto-map {
+  display: grid;
+  align-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  min-height: 96px;
+  padding: 16px;
+  text-align: left;
+  background: #ffffff06;
+  border: 1px solid #ffffff10;
+  border-radius: 8px;
+  color: var(--text);
+}
+.match-veto-choices {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.match-veto-legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+label.match-veto-map {
+  grid-template-columns: minmax(0, 1fr) 20px;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease;
+}
+label.match-veto-map:hover {
+  background: #ffffff0c;
+  border-color: #ffffff30;
+}
+.match-veto-map > input[type='radio'] {
+  appearance: none;
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 2px solid #999;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+.match-veto-map > input[type='radio']:checked {
+  border-color: var(--lime);
+  background: var(--lime);
+}
+.match-veto-map > input[type='radio']:checked::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid #171818;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.match-veto-map:has(input:checked) {
+  border-color: var(--lime);
+  background: #8bff6608;
+}
+.match-veto-map:has(input:focus-visible) {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+.match-veto-map > input[type='radio']:focus-visible {
+  outline: none;
+}
+.match-veto-map > input ~ strong {
+  grid-column: 1;
+  grid-row: 1;
+}
+.match-veto-map > input ~ small {
+  grid-column: 1/-1;
+}
+.match-veto-choice-picked {
+  visibility: hidden;
+}
+.match-veto-map:has(input:checked) .match-veto-choice-picked {
+  visibility: visible;
+  color: var(--lime);
+}
+.match-veto-map > span {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.match-veto-map > strong {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.match-veto-map > small {
+  font-size: 14px;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.match-veto-map > small > .icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.match-veto-map.is-banned {
+  background: #0001;
+  border-color: transparent;
+  color: #999;
+}
+.match-veto-map.is-banned > strong {
+  text-decoration: line-through;
+  text-decoration-color: #777;
+}
+.match-veto-map.is-assigned > small {
+  color: var(--lime);
+}
+.match-veto-commit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.match-veto-commit > div {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.match-veto-commit p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.match-veto-commit #match-veto-selection {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.match-veto-commit > .primary-button {
+  flex: 0 1 auto;
+  min-width: 160px;
+  max-width: 100%;
+  height: auto;
+  min-height: 48px;
+  padding: 12px 20px;
+  white-space: normal;
+  line-height: 1.5;
+}
+.match-veto-commit > .primary-button:disabled {
+  opacity: 1;
+  background: #ffffff0c;
+  color: #aaa;
+  border-color: transparent;
+  cursor: not-allowed;
+}
+.competition-veto-saved {
+  display: flex;
+  align-items: flex-start;
+  flex: 1 1 280px;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.5;
+}
+.competition-veto-saved > .icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 4px;
+  color: var(--lime);
+}
+.competition-veto-saved > span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.competition-veto-saved strong {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+.competition-veto-saved small {
+  font-size: 14px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.match-veto-receipt-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.match-veto-receipt-picks > span {
+  min-width: 0;
+}
+.match-veto-receipt-picks b {
+  font-weight: 500;
+  color: var(--text);
+}
+.competition-veto-saved:focus-visible,
+.match-veto:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
+}
+.match-veto-history {
+  margin-top: 16px;
+}
+.match-veto-history li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  padding-block: 4px;
+}
+.match-veto-history li > span {
+  color: var(--muted);
+}
+.match-veto-history li > strong {
+  font-weight: 500;
+  text-align: right;
+}
+.entry-rules-confirmation {
+  margin: 20px 0;
+}
+.entry-rules-confirmation > p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.entry-rules-confirmation > details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.entry-rules-confirmation .icon {
+  width: 16px;
+  height: 16px;
+}
+.draft-advanced-rules {
+  border: 0;
+  margin: 24px 0;
+  padding: 0;
+  min-width: 0;
+}
+.draft-advanced-rules > legend {
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 500;
+  margin-bottom: 16px;
+  padding: 0;
+}
+.draft-advanced-rules > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.draft-advanced-rules label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.draft-advanced-rules select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  font-size: 16px;
+  color: var(--text);
+}
+.draft-advanced-rules > p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 16px 0 0;
+}
+.match-selected-maps {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.match-selected-maps > li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: #ffffff05;
+  border-radius: 4px;
+}
+.match-selected-maps > li > span {
+  font-size: 13px;
+  color: var(--muted);
+  flex: none;
+}
+.match-selected-maps > li > strong {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .match-offer {
+    padding: 20px;
+    gap: 20px;
+  }
+  .match-offer-heading h2 {
+    font-size: 24px;
+  }
+  .match-offer footer {
+    gap: 20px 24px;
+  }
+  .match-offer-actions {
+    flex: 1 1 150px;
+  }
+  .match-rules-overview > dl {
+    gap: 16px;
+  }
+  .match-veto {
+    padding: 20px;
+  }
+  .match-veto-pool {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .match-veto-map {
+    min-height: 80px;
+    padding: 12px;
+  }
+  .match-veto-map:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+  .match-veto-map > strong {
+    font-size: 16px;
+  }
+  .match-map-summary {
+    padding: 16px;
+  }
+  .match-veto > header {
+    gap: 12px;
+  }
+  .match-veto h2 {
+    font-size: 24px;
+  }
+  .match-veto > header > strong {
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .match-offer {
+    padding: 16px;
+  }
+  .match-offer-heading h2 {
+    font-size: 22px;
+  }
+  .match-offer footer {
+    gap: 16px;
+  }
+  .match-offer-reward strong {
+    font-size: 40px;
+  }
+  .match-offer-reward > span {
+    font-size: 12px;
+  }
+  .match-veto {
+    padding: 16px;
+  }
+  .match-veto h2 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 400px) {
+  .draft-advanced-rules > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 601px) and (max-width: 1000px) {
+  .match-veto-pool {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .match-veto-commit > .primary-button {
+    width: 100%;
+  }
+  .match-veto-commit {
+    gap: 16px;
+  }
+  .match-veto-commit > div {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .cmg-shell #workspace.is-type-expanded .match-veto-pool {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cmg-shell #workspace.is-type-expanded .match-veto > header {
+    flex-wrap: wrap;
+  }
+  .cmg-shell #workspace.is-type-expanded .match-veto > header > strong {
+    max-width: none;
+  }
+}
+@media (forced-colors: active) {
+  .match-veto-map > input[type='radio'] {
+    appearance: auto;
+  }
+  .match-veto-map > input[type='radio']:checked::before {
+    display: none;
+  }
+  .match-veto-map:has(input:checked) {
+    border-color: Highlight;
+  }
+  .match-veto-map:has(input:focus-visible) {
+    outline-color: Highlight;
+  }
+  .match-veto-map.is-banned {
+    border-color: GrayText;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .match-map-disclosure > summary .icon,
+  .match-veto-history > summary .icon,
+  label.match-veto-map {
+    transition: none;
+  }
+}
+
+/* Competitive draft field. Craft informed by Unslop, Damir Sokolovsky (CC BY 4.0).
+   Scope the compact context to the veto stage; the room's other states keep their layout. */
+.cmg-shell
+  #workspace
+  .match-chat-layout[data-match-dock-kind='competition']:has(
+    .match-veto:not(.is-complete),
+    .competition-veto-saved
+  )
+  .match-dock-match-title {
+  padding-block: 12px;
+  align-items: center;
+}
+.cmg-shell
+  #workspace
+  .match-chat-layout[data-match-dock-kind='competition']:has(
+    .match-veto:not(.is-complete),
+    .competition-veto-saved
+  )
+  .match-dock-match-title
+  p {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.cmg-shell
+  #workspace
+  .match-chat-layout[data-match-dock-kind='competition']:has(
+    .match-veto:not(.is-complete),
+    .competition-veto-saved
+  )
+  .match-dock-match-title
+  h1 {
+  font-size: 24px;
+  margin: 0;
+}
+.cmg-shell
+  #workspace
+  .match-chat-layout[data-match-dock-kind='competition']:has(
+    .match-veto:not(.is-complete),
+    .competition-veto-saved
+  )
+  .match-dock-match-title
+  div
+  > span {
+  display: none;
+}
+.cmg-shell
+  #workspace
+  .match-chat-layout[data-match-dock-kind='competition']:has(
+    .match-veto:not(.is-complete),
+    .competition-veto-saved
+  )
+  .match-dock-tabs {
+  margin-bottom: 0;
+}
+.cmg-shell
+  #workspace
+  .match-dock-context-scroll:has(> .match-veto:not(.is-complete), .competition-veto-saved)
+  > .compact-match-summary {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 24px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 16px 0;
+  margin: 0;
+}
+.cmg-shell
+  #workspace
+  .match-dock-context-scroll:has(> .match-veto:not(.is-complete), .competition-veto-saved)
+  > .compact-match-summary
+  > .compact-match-game {
+  display: none;
+}
+.cmg-shell
+  #workspace
+  .match-dock-context-scroll:has(> .match-veto:not(.is-complete), .competition-veto-saved)
+  > .compact-match-summary
+  .compact-match-matchup {
+  grid-column: 1;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.cmg-shell
+  #workspace
+  .match-dock-context-scroll:has(> .match-veto:not(.is-complete), .competition-veto-saved)
+  > .compact-match-summary
+  h2 {
+  font-size: 18px;
+  margin: 0;
+  gap: 4px 8px;
+}
+.cmg-shell
+  #workspace
+  .match-dock-context-scroll:has(> .match-veto:not(.is-complete), .competition-veto-saved)
+  > .compact-match-summary
+  .compact-match-opponent {
+  font-size: 16px;
+}
+.cmg-shell
+  #workspace
+  .match-dock-context-scroll:has(> .match-veto:not(.is-complete), .competition-veto-saved)
+  > .compact-match-summary
+  .compact-match-location {
+  margin: 0;
+}
+.cmg-shell
+  #workspace
+  .match-dock-context-scroll:has(> .match-veto:not(.is-complete), .competition-veto-saved)
+  > .compact-match-summary
+  > .compact-match-result {
+  display: none;
+}
+.cmg-shell
+  #workspace
+  .match-dock-context-scroll:has(> .match-veto:not(.is-complete), .competition-veto-saved)
+  > .compact-match-summary
+  .compact-match-footer {
+  border: 0;
+  padding-top: 12px;
+  gap: 20px;
+}
+.cmg-shell
+  #workspace
+  .match-dock-context-scroll:has(.competition-veto-saved)
+  > .compact-match-summary
+  .match-support-channel {
+  display: none;
+}
+
+.cmg-shell #workspace .match-veto {
+  --veto-surface: var(--panel);
+  --veto-edge: var(--line);
+  --veto-ink: var(--text);
+  --veto-secondary: var(--muted);
+  --veto-accent: var(--lime);
+  padding: 24px 0 0;
+  margin: 0 0 32px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--veto-ink);
+}
+.cmg-shell #workspace .match-veto > header {
+  gap: 12px 24px;
+  align-items: flex-end;
+}
+.cmg-shell #workspace .match-veto > header > div > span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--veto-secondary);
+}
+.cmg-shell #workspace .match-veto h2 {
+  font: 600 48px/1.05 var(--display);
+  letter-spacing: -0.02em;
+  margin: 4px 0 0;
+  text-wrap: initial;
+}
+.cmg-shell #workspace .match-veto .match-veto-stage-meta {
+  display: grid;
+  gap: 4px;
+  text-align: right;
+}
+.cmg-shell #workspace .match-veto-stage-meta > strong {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.cmg-shell #workspace .match-veto > p {
+  margin: 12px 0 24px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--veto-secondary);
+}
+.cmg-shell #workspace .match-veto-pool {
+  display: grid;
+  grid-template-columns: repeat(var(--veto-map-count), minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--veto-edge);
+  border-radius: 4px;
+  overflow: visible;
+  background: var(--veto-surface);
+}
+.cmg-shell #workspace .match-veto-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px;
+  grid-template-rows: auto 1fr auto;
+  align-content: stretch;
+  gap: 16px 8px;
+  min-width: 0;
+  min-height: 208px;
+  padding: 20px 16px;
+  border: 0;
+  border-inline-start: 1px solid var(--veto-edge);
+  border-radius: 0;
+  background: transparent;
+  color: var(--veto-ink);
+}
+.cmg-shell #workspace .match-veto-map:first-child {
+  border-inline-start: 0;
+}
+.cmg-shell #workspace .match-veto-map:last-child:nth-child(odd) {
+  grid-column: auto;
+}
+.cmg-shell #workspace .match-veto-map > .match-veto-map-number {
+  grid-column: 1;
+  grid-row: 1;
+  font: 500 56px/0.95 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  color: var(--veto-secondary);
+  opacity: 0.6;
+}
+.cmg-shell #workspace .match-veto-map > strong,
+.cmg-shell #workspace .match-veto-map > input ~ strong {
+  grid-column: 1/-1;
+  grid-row: 2;
+  align-self: end;
+  font: 600 32px/1.25 var(--display);
+  overflow-wrap: anywhere;
+}
+.cmg-shell #workspace .match-veto-map > small,
+.cmg-shell #workspace .match-veto-map > input ~ small {
+  grid-column: 1/-1;
+  grid-row: 3;
+  min-height: 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--veto-secondary);
+}
+.cmg-shell #workspace .match-veto-map > input[type='radio'] {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  appearance: none;
+  position: relative;
+  inline-size: 20px;
+  block-size: 20px;
+  border: 1.5px solid var(--veto-secondary);
+  border-radius: 50%;
+  background: transparent;
+  margin: 4px 0 0;
+}
+.cmg-shell #workspace .match-veto-map > input[type='radio']:checked {
+  border-color: var(--veto-accent);
+  background: transparent;
+}
+.cmg-shell #workspace .match-veto-map > input[type='radio']:checked::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  inline-size: auto;
+  block-size: auto;
+  border: 0;
+  border-radius: 50%;
+  background: var(--veto-accent);
+  transform: none;
+}
+.cmg-shell #workspace label.match-veto-map {
+  cursor: pointer;
+  transition: background-color 160ms ease-out;
+}
+.cmg-shell #workspace label.match-veto-map:hover {
+  background: color-mix(in srgb, var(--veto-ink) 4%, transparent);
+}
+.cmg-shell #workspace .match-veto-map:has(input:checked) {
+  background: color-mix(in srgb, var(--veto-accent) 7%, var(--veto-surface));
+  box-shadow: inset 0 -3px var(--veto-accent);
+}
+.cmg-shell #workspace .match-veto-map:has(input:checked) .match-veto-choice-picked {
+  color: var(--veto-accent);
+}
+.cmg-shell #workspace .match-veto-map:has(input:focus-visible) {
+  outline: 2px solid var(--veto-accent);
+  outline-offset: -4px;
+  z-index: 1;
+}
+.cmg-shell #workspace .match-veto-map.is-banned {
+  background: color-mix(in srgb, var(--veto-ink) 3%, transparent);
+  color: var(--veto-secondary);
+}
+.cmg-shell #workspace .match-veto-map.is-banned > strong {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+}
+.cmg-shell #workspace .match-veto-map.is-assigned > small {
+  color: var(--veto-accent);
+}
+.cmg-shell #workspace .match-veto-commit {
+  margin: 0;
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid var(--veto-edge);
+  gap: 16px 32px;
+  align-items: center;
+}
+.cmg-shell #workspace .match-veto-commit #match-veto-selection {
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 0 0 4px;
+  font-weight: 500;
+}
+.cmg-shell #workspace .match-veto-commit #match-veto-commit-note {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--veto-secondary);
+}
+.cmg-shell #workspace .match-veto-commit > #confirm-map-ban {
+  min-height: 56px;
+  min-width: 240px;
+  padding: 16px 24px;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 16px;
+  line-height: 1.5;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: var(--lime);
+  color: var(--veto-action-text, #152015);
+}
+.cmg-shell #workspace .match-veto-commit > #confirm-map-ban:disabled {
+  background: var(--veto-surface);
+  color: var(--veto-secondary);
+  border-color: var(--veto-edge);
+  cursor: not-allowed;
+}
+.cmg-shell #workspace .match-veto > .match-veto-host {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 12px 0 0;
+}
+.cmg-shell #workspace .match-veto-host > strong {
+  font-weight: 400;
+  color: var(--veto-ink);
+}
+.cmg-shell #workspace .competition-veto-saved {
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1 1 360px;
+}
+.cmg-shell #workspace .competition-veto-saved > .icon {
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+}
+.cmg-shell #workspace .competition-veto-saved > span {
+  gap: 8px;
+}
+.cmg-shell #workspace .competition-veto-saved strong {
+  font: 600 28px/1.1 var(--display);
+}
+.cmg-shell #workspace .competition-veto-saved small {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cmg-shell #workspace .match-veto-receipt-picks {
+  gap: 4px 24px;
+}
+.cmg-shell
+  #workspace
+  .compact-match-summary:has(.competition-veto-saved)
+  .competition-primary-action {
+  min-height: 56px;
+  min-width: 240px;
+  padding: 16px 24px;
+  border-radius: 4px;
+  justify-content: space-between;
+  gap: 24px;
+  white-space: normal;
+  height: auto;
+  line-height: 1.5;
+}
+.cmg-shell #workspace .match-dock-context-scroll:has(.competition-veto-saved) > .match-series {
+  margin: 24px 0 32px;
+  border-radius: 4px;
+}
+.cmg-shell #workspace .match-dock-context-scroll:has(.competition-veto-saved) .match-series-map h3 {
+  font: 600 28px/1.15 var(--display);
+}
+/* A variable-size pool becomes a ledger on narrow screens: no orphan tiles. */
+@media (max-width: 1100px) {
+  .cmg-shell #workspace .match-veto-pool {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cmg-shell #workspace .match-veto-map {
+    grid-template-columns: max-content minmax(0, 1fr) auto 20px;
+    grid-template-rows: auto;
+    align-items: center;
+    min-height: 64px;
+    padding: 12px 16px;
+    gap: 8px 16px;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--veto-edge);
+  }
+  .cmg-shell #workspace .match-veto-map:first-child {
+    border-block-start: 0;
+  }
+  .cmg-shell #workspace .match-veto-map > .match-veto-map-number {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 32px;
+    align-self: center;
+  }
+  .cmg-shell #workspace .match-veto-map > strong,
+  .cmg-shell #workspace .match-veto-map > input ~ strong {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    font-size: 24px;
+  }
+  .cmg-shell #workspace .match-veto-map > small,
+  .cmg-shell #workspace .match-veto-map > input ~ small {
+    grid-column: 3;
+    grid-row: 1;
+    min-height: 0;
+  }
+  .cmg-shell #workspace .match-veto-map > input[type='radio'] {
+    grid-column: 4;
+    grid-row: 1;
+    align-self: center;
+    margin: 0;
+  }
+  .cmg-shell #workspace .match-veto-map:has(input:checked) {
+    box-shadow: inset 3px 0 var(--veto-accent);
+  }
+  .cmg-shell
+    #workspace
+    .match-dock-context-scroll:has(> .match-veto:not(.is-complete), .competition-veto-saved)
+    > .compact-match-summary
+    .compact-match-location {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .cmg-shell #workspace .match-veto {
+    padding-top: 20px;
+    margin-bottom: 24px;
+  }
+  .cmg-shell #workspace .match-veto h2 {
+    font-size: 36px;
+  }
+  .cmg-shell #workspace .match-veto-stage-meta > strong {
+    font-size: 14px;
+  }
+  .cmg-shell #workspace .match-veto > p {
+    font-size: 14px;
+    margin: 12px 0 20px;
+  }
+  .cmg-shell #workspace .match-veto-map {
+    grid-template-columns: max-content minmax(0, 1fr) 20px;
+    padding: 12px;
+    gap: 4px 12px;
+    min-height: 60px;
+  }
+  .cmg-shell #workspace .match-veto-map > .match-veto-map-number {
+    font-size: 28px;
+    grid-row: 1/3;
+  }
+  .cmg-shell #workspace .match-veto-map > strong,
+  .cmg-shell #workspace .match-veto-map > input ~ strong {
+    font-size: 24px;
+    line-height: 1.25;
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .cmg-shell #workspace .match-veto-map > input[type='radio'] {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+  .cmg-shell #workspace .match-veto-map > small,
+  .cmg-shell #workspace .match-veto-map > input ~ small {
+    display: none;
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .cmg-shell #workspace .match-veto-map:has(input:checked) > strong,
+  .cmg-shell #workspace .match-veto-map.is-banned > strong,
+  .cmg-shell #workspace .match-veto-map.is-assigned > strong {
+    grid-row: 1;
+  }
+  .cmg-shell #workspace .match-veto-map:has(input:checked) > small,
+  .cmg-shell #workspace .match-veto-map.is-banned > small,
+  .cmg-shell #workspace .match-veto-map.is-assigned > small {
+    display: flex;
+  }
+  .cmg-shell #workspace .match-veto-commit {
+    padding-block: 16px;
+    gap: 16px;
+  }
+  .cmg-shell #workspace .match-veto-commit > div {
+    flex-basis: 100%;
+  }
+  .cmg-shell #workspace .match-veto-commit > #confirm-map-ban {
+    width: 100%;
+    min-width: 0;
+  }
+  .cmg-shell
+    #workspace
+    .match-dock-context-scroll:has(> .match-veto:not(.is-complete), .competition-veto-saved)
+    > .compact-match-summary {
+    gap: 8px 12px;
+    padding: 12px 0;
+  }
+  .cmg-shell
+    #workspace
+    .match-dock-context-scroll:has(> .match-veto:not(.is-complete), .competition-veto-saved)
+    > .compact-match-summary
+    .compact-match-matchup {
+    gap: 4px 12px;
+    display: block;
+  }
+  .cmg-shell
+    #workspace
+    .match-dock-context-scroll:has(> .match-veto:not(.is-complete), .competition-veto-saved)
+    > .compact-match-summary
+    h2 {
+    font-size: 16px;
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  .cmg-shell
+    #workspace
+    .match-dock-context-scroll:has(> .match-veto:not(.is-complete), .competition-veto-saved)
+    > .compact-match-summary
+    .compact-match-opponent {
+    font-size: 14px;
+  }
+  .cmg-shell
+    #workspace
+    .match-dock-context-scroll:has(> .match-veto:not(.is-complete), .competition-veto-saved)
+    > .compact-match-summary
+    .compact-match-location {
+    font-size: 13px;
+  }
+  .cmg-shell
+    #workspace
+    .match-chat-layout[data-match-dock-kind='competition']:has(
+      .match-veto:not(.is-complete),
+      .competition-veto-saved
+    )
+    .match-dock-match-title {
+    padding-block: 8px;
+  }
+  .cmg-shell #workspace .competition-veto-saved {
+    flex-basis: 100%;
+  }
+  .cmg-shell
+    #workspace
+    .compact-match-summary:has(.competition-veto-saved)
+    .competition-primary-action {
+    width: 100%;
+    min-width: 0;
+  }
+}
+@media (forced-colors: active) {
+  .cmg-shell #workspace .match-veto-map > input[type='radio'] {
+    appearance: auto;
+  }
+  .cmg-shell #workspace .match-veto-map > input[type='radio']:checked::before {
+    display: none;
+  }
+  .cmg-shell #workspace .match-veto-map:has(input:checked) {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  .cmg-shell #workspace .match-veto-map:has(input:focus-visible) {
+    outline-style: double;
+    outline-width: 4px;
+  }
+  .cmg-shell #workspace .match-veto-map > .match-veto-map-number {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmg-shell #workspace .match-veto-map:has(input:checked),
+  .cmg-shell #workspace .competition-veto-saved {
+    animation: none;
+  }
+  .cmg-shell #workspace label.match-veto-map {
+    transition: none;
+  }
+}
+:root[data-theme='light'] .cmg-shell #workspace .match-chat-layout .match-veto {
+  --veto-action-text: #ffffff;
+  background: transparent;
+}
+/* Keep the ordered-map continuation readable after Ready as well. */
+:root[data-theme='light']
+  .cmg-shell
+  #workspace
+  .match-chat-layout[data-match-dock-kind='competition']
+  .compact-match-summary {
+  background: var(--panel);
+  color: var(--text);
+}
+:root[data-theme='light']
+  .cmg-shell
+  #workspace
+  .match-dock-context-scroll:has(> .match-veto:not(.is-complete), .competition-veto-saved)
+  > .compact-match-summary {
+  background: transparent;
+}
+:root[data-theme='light']
+  .cmg-shell
+  #workspace
+  .match-chat-layout[data-match-dock-kind='competition']
+  .compact-match-summary
+  .game-identity-stamp
+  > span
+  > strong {
+  color: var(--text);
+}
+:root[data-theme='light']
+  .cmg-shell
+  #workspace
+  .match-chat-layout[data-match-dock-kind='competition']
+  .compact-match-summary
+  .match-support-channel {
+  color: var(--muted);
+}
+:root[data-theme='light']
+  .cmg-shell
+  #workspace
+  .match-chat-layout[data-match-dock-kind='competition']
+  .match-dock-context-scroll
+  > .match-series {
+  --series-line: var(--line);
+  --series-muted: var(--muted);
+  background: var(--panel);
+  color: var(--text);
+}
+:root[data-theme='light']
+  .cmg-shell
+  #workspace
+  .match-chat-layout[data-match-dock-kind='competition']
+  .match-series-map {
+  background: var(--panel);
+  color: var(--text);
+}
+
+/* Real map scenes carry the detail; the scrim protects names and native state. */
+.cmg-shell #workspace .match-veto-pool:has(> .has-map-art) {
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.cmg-shell #workspace .match-veto-pool:has(> .has-map-art) > .match-veto-map {
+  min-height: 252px;
+  border: 1px solid var(--veto-edge);
+  border-radius: 8px;
+}
+.cmg-shell #workspace .match-veto-map.has-map-art {
+  --veto-image-accent: #a2ff92;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 252px;
+  border: 1px solid var(--veto-edge);
+  border-radius: 8px;
+  background: #171c18;
+  box-shadow: none;
+}
+.cmg-shell #workspace .match-veto-map-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: block;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.cmg-shell #workspace .match-veto-map-art > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.9;
+  transition: opacity 180ms ease-out;
+}
+.cmg-shell #workspace .match-veto-map.has-map-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 12, 9, 0.28) 0%,
+    rgba(6, 12, 9, 0.1) 28%,
+    rgba(6, 12, 9, 0.68) 60%,
+    rgba(6, 12, 9, 0.96) 100%
+  );
+}
+.cmg-shell #workspace .match-veto-map.has-map-art > .match-veto-map-number {
+  font-size: 24px;
+  line-height: 1;
+  color: #fff;
+  opacity: 0.9;
+  text-shadow: 0 1px 4px #000;
+}
+.cmg-shell #workspace .match-veto-map.has-map-art > strong {
+  color: #fff;
+  text-shadow: 0 1px 4px #0006;
+}
+.cmg-shell #workspace .match-veto-map.has-map-art > small {
+  color: #e2e9e3;
+}
+.cmg-shell #workspace .match-veto-map.has-map-art > input[type='radio'] {
+  border-color: #fff;
+  background: #09110bc7;
+  box-shadow: 0 0 0 4px #09110b40;
+}
+.cmg-shell #workspace label.match-veto-map.has-map-art:hover .match-veto-map-art > img {
+  opacity: 1;
+}
+.cmg-shell #workspace .match-veto-map.has-map-art:has(input:checked) {
+  border-color: var(--veto-image-accent);
+  outline: 2px solid var(--veto-image-accent);
+  outline-offset: -2px;
+  background: #171c18;
+  box-shadow: inset 0 -4px var(--veto-image-accent);
+}
+.cmg-shell #workspace .match-veto-map.has-map-art:has(input:checked)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border: 2px solid var(--veto-image-accent);
+  border-radius: inherit;
+}
+.cmg-shell #workspace .match-veto-map.has-map-art > input[type='radio']:checked {
+  border-color: var(--veto-image-accent);
+}
+.cmg-shell #workspace .match-veto-map.has-map-art > input[type='radio']:checked::before {
+  background: var(--veto-image-accent);
+}
+.cmg-shell #workspace .match-veto-map.has-map-art:has(input:checked) .match-veto-choice-picked {
+  color: var(--veto-image-accent);
+}
+.cmg-shell #workspace .match-veto-map.has-map-art:has(input:focus-visible) {
+  outline: 3px solid #fff;
+  outline-offset: -7px;
+}
+.cmg-shell #workspace .match-veto-map.has-map-art.is-banned .match-veto-map-art > img {
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+.cmg-shell #workspace .match-veto-map.has-map-art.is-banned > strong {
+  color: #e2e9e3;
+}
+.cmg-shell #workspace .match-veto-map.has-map-art.is-assigned > small {
+  color: var(--veto-image-accent);
+}
+@media (max-width: 1100px) {
+  .cmg-shell #workspace .match-veto-pool:has(> .has-map-art) > .match-veto-map {
+    min-height: 88px;
+  }
+  .cmg-shell #workspace .match-veto-map.has-map-art {
+    min-height: 88px;
+    padding: 16px;
+    grid-template-columns: 32px minmax(0, 1fr) auto 20px;
+  }
+  .cmg-shell #workspace .match-veto-map.has-map-art::before {
+    background: linear-gradient(
+      90deg,
+      rgba(6, 12, 9, 0.9),
+      rgba(6, 12, 9, 0.72) 56%,
+      rgba(6, 12, 9, 0.62) 100%
+    );
+  }
+  .cmg-shell #workspace .match-veto-map-art > img {
+    object-position: center 42%;
+  }
+}
+@media (max-width: 600px) {
+  .cmg-shell #workspace .match-veto-map.has-map-art {
+    min-height: 88px;
+    padding: 12px;
+    grid-template-columns: max-content minmax(0, 1fr) 20px;
+  }
+  .cmg-shell #workspace .match-veto-map.has-map-art > .match-veto-map-number {
+    font-size: 20px;
+  }
+}
+@media (forced-colors: active) {
+  .cmg-shell #workspace .match-veto-map.has-map-art {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+  .cmg-shell #workspace .match-veto-map-art,
+  .cmg-shell #workspace .match-veto-map.has-map-art::before {
+    display: none;
+  }
+  .cmg-shell #workspace .match-veto-map.has-map-art > strong,
+  .cmg-shell #workspace .match-veto-map.has-map-art > small,
+  .cmg-shell #workspace .match-veto-map.has-map-art > .match-veto-map-number {
+    color: CanvasText;
+    text-shadow: none;
+  }
+  .cmg-shell #workspace .match-veto-map.has-map-art:has(input:checked) {
+    outline-color: Highlight;
+  }
+  .cmg-shell #workspace .match-veto-map.has-map-art:has(input:checked) .match-veto-choice-picked {
+    color: Highlight;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmg-shell #workspace .match-veto-map-art > img {
+    transition: none;
+  }
+}

@@ -1,0 +1,1245 @@
+/* Mobile spacing refinement */
+/* Measured mobile rhythm corrections. Team poster geometry and competition
+   canvases keep their own composition; this layer changes neither typography
+   scale nor material styling. */
+@media (max-width: 900px) {
+  /* 1. Utility pages share the 16px outer gutter and a 24px opening beat. */
+  .app-body:not(:has(.competition-switch)) #workspace:not(:has(.team-mobile-workspace)) {
+    padding-top: 24px;
+  }
+  /* 2. The selected-game hero uses the same 24px internal spacing step. */
+  .app-body .home-play {
+    padding: 24px;
+  }
+  /* 3. Related controls stay contiguous rather than acquiring page-specific gaps. */
+  .app-body
+    :is(
+      .site-inline-actions,
+      .commerce-balance-actions,
+      .home-play > div > div,
+      .account-savebar > div
+    ) {
+    gap: 8px;
+  }
+  /* 4. The two prominent action pairs start one consistent beat after their copy. */
+  .app-body :is(.home-play > div > div, .commerce-balance-actions) {
+    margin-top: 24px;
+  }
+  /* 5. Reading/list section headings have a deliberate, shared separation. */
+  .app-body
+    #workspace:not(:has(.play-workspace)):not(:has(.team-mobile-workspace))
+    :is(.section-top, .commerce-section-heading) {
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  /* 6. Browser heading margins no longer inflate otherwise compact header rows. */
+  .app-body
+    #workspace:not(:has(.play-workspace)):not(:has(.team-mobile-workspace))
+    :is(.section-top, .commerce-section-heading)
+    > h2 {
+    margin: 0;
+    line-height: 1.25;
+  }
+  /* 7. Quiet text actions receive a real touch target, including short labels. */
+  .app-body #workspace:not(:has(.team-mobile-workspace)) .text-button {
+    min-width: 44px;
+    min-height: 44px;
+    padding-block: 4px;
+    align-items: center;
+  }
+  /* 8. Keyboard/automatic scrolling leaves controls clear of fixed navigation. */
+  .app-body #workspace :is(button, a, input, select, textarea) {
+    scroll-margin-block: 80px calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Desktop spacing refinement */
+/* Desktop craft: retain the established page cap, Arena density and roster posters.
+   Eight scoped spacing corrections; no surface, palette or material changes. */
+@media (min-width: 901px) {
+  /* 1. Settings and support are reading/writing workspaces, not full-width fields. */
+  .app-body .account-main {
+    max-width: 640px;
+  }
+  .app-body #support-case-form {
+    max-width: 640px;
+  }
+  .app-body #workspace:has(#support-case-form) .site-split {
+    grid-template-columns: minmax(0, 640px) minmax(240px, 280px);
+    max-width: 952px;
+    gap: 32px;
+  }
+
+  /* 2. The settings rail and its form share one measured gutter. */
+  .app-body .account-layout {
+    grid-template-columns: 200px minmax(0, 640px);
+    gap: 40px;
+  }
+  .app-body .account-section-heading {
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+  }
+
+  /* 3. Align both home section headings and their first list rows. */
+  .app-body .home-operating-grid {
+    gap: 32px;
+    margin-top: 16px;
+  }
+  .app-body .home-operating-grid .section-top {
+    min-height: 44px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .app-body .home-operating-grid .section-top h2 {
+    margin: 0;
+    line-height: 1.5;
+  }
+  .app-body .home-operating-grid > section > h2 {
+    min-height: 44px;
+    margin: 0 0 12px;
+    line-height: 1.5;
+  }
+
+  /* 4. The profile sidebar is supporting context, separated by one gutter. */
+  .app-body .profile-overview {
+    gap: 32px;
+  }
+  .app-body .profile-overview > .profile-aside {
+    padding-left: 24px;
+  }
+
+  /* 5. Align cash and credit headings without changing their visual hierarchy. */
+  .app-body .commerce-wallet-grid {
+    gap: 32px;
+    padding-bottom: 32px;
+  }
+  .app-body .commerce-credits {
+    padding: 0 0 0 24px;
+  }
+  .app-body .commerce-balance-breakdown {
+    gap: 32px;
+    margin-bottom: 16px;
+  }
+  .app-body .commerce-section-heading {
+    margin-top: 32px;
+    gap: 16px;
+  }
+
+  /* 6. Keep event information and entry review close, with balanced panel insets. */
+  .app-body .event-layout:not(.event-layout-bracket) {
+    grid-template-columns: minmax(0, 1fr) 288px;
+    gap: 32px;
+  }
+  .app-body .event-entry-panel {
+    padding: 24px;
+  }
+  .app-body .event-facts {
+    gap: 24px;
+  }
+
+  /* 7. Related actions form compact clusters rather than scattered endpoints. */
+  .app-body :is(.account-savebar > div, .commerce-balance-actions, .home-play > div > div) {
+    gap: 12px;
+    align-items: center;
+  }
+  .app-body .commerce-balance-actions {
+    margin: 24px 0;
+  }
+  .app-body .home-play > div > div {
+    margin-top: 24px;
+  }
+  .app-body .account-savebar {
+    gap: 16px;
+    padding-block: 16px;
+    margin-top: 32px;
+  }
+
+  /* 8. Matchfinder context, heading and filtering use a consistent section beat. */
+  .app-body #workspace:has(.match-list) .team-context-bar {
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+  }
+  .app-body #workspace:has(.match-list) .browse-toolbar {
+    margin-top: 24px;
+    gap: 16px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .app-body .account-layout {
+    grid-template-columns: 184px minmax(0, 640px);
+    gap: 24px;
+  }
+  .app-body .event-layout:not(.event-layout-bracket) {
+    grid-template-columns: minmax(0, 1fr) 264px;
+    gap: 24px;
+  }
+}
+
+/* Final layout refinement */
+/* Logo-free artwork keeps the original full-art roster composition visible. */
+@media (max-width: 900px) {
+  .team-poster > .team-poster-shade {
+    background: linear-gradient(
+      180deg,
+      #101010e8 0%,
+      #101010a6 28%,
+      #10101025 48%,
+      #10101080 65%,
+      #101010f5 100%
+    );
+  }
+}
+.calling-cards-page .cc-library-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  overflow: visible;
+}
+.calling-cards-page .cc-library-tabs > button {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  text-align: center;
+  justify-content: center;
+  white-space: normal;
+  padding: 12px 8px;
+}
+@media (max-width: 600px) {
+  .profile-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    overflow: visible;
+  }
+  .profile-tabs > button {
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 4px;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+/* Invitation composition */
+/* Invitation identity has one grid, shared by source, destination and review. */
+.team-identity-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  padding: 0;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.team-identity-card > .team-badge.team-game-art {
+  width: 56px;
+  min-width: 56px;
+  height: 72px;
+  margin: 0;
+  align-self: center;
+}
+.team-identity-card .team-identity-copy {
+  min-width: 0;
+  gap: 6px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.team-identity-card .team-identity-name {
+  font-size: 18px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.team-identity-card .team-game-name {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+  font-weight: 500;
+}
+.team-identity-card .team-identity-meta {
+  gap: 6px 12px;
+  margin: 0;
+  min-width: 0;
+}
+.team-identity-card .team-ladder-label,
+.invite-roster-row .team-ladder-label {
+  min-height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 0;
+  font-size: 12px;
+  white-space: normal;
+}
+.team-identity-card .team-format-label,
+.invite-roster-row .team-format-label {
+  min-height: 22px;
+  font-size: 12px;
+}
+.team-identity-card .team-ladder-label > .icon,
+.invite-roster-row .team-ladder-label > .icon {
+  width: 14px;
+  height: 14px;
+}
+.invitation-composer,
+.invitation-sources,
+.invitation-destinations,
+.roster-review {
+  min-width: 0;
+}
+.invitation-composer :is(form, textarea, .destination-card),
+.invitation-sources :is(.source-roster-list, .team-picker-game-group),
+.invitation-destinations #invite-destination-results,
+.roster-review .invitation-roster {
+  min-width: 0;
+  max-width: 100%;
+}
+.invite-browser-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 20px;
+  padding: 0 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.invite-browser-intro > p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 42ch;
+  margin: 0;
+}
+.invite-browser-intro > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: 24px;
+  font-size: 12px;
+  color: var(--lime);
+}
+.invite-browser-intro .icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.invite-source-browser,
+.invite-destination-browser {
+  margin: 24px 0;
+  min-width: 0;
+}
+.invite-roster-group {
+  margin: 0 0 24px;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.invite-roster-group:last-child {
+  margin-bottom: 0;
+}
+.invite-roster-group-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0;
+  margin: 0 0 12px;
+  border: 0;
+}
+.invite-roster-group-heading > h3 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.invite-roster-group-heading > span {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex: none;
+}
+.invite-roster-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+.modal .team-picker-row.invite-roster-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 56px 16px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 104px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  text-align: left;
+  box-sizing: border-box;
+}
+.modal .team-picker-row.invite-roster-row:hover {
+  background: var(--panel-raised);
+  border-color: color-mix(in srgb, var(--text) 24%, var(--line));
+}
+.modal .team-picker-row.invite-roster-row:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.modal .invite-roster-row > .team-badge.team-game-art {
+  width: 48px;
+  min-width: 48px;
+  height: 64px;
+  margin: 0;
+}
+.modal .invite-roster-row .team-choice-copy {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+.modal .invite-roster-row .team-identity-copy {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+.modal .invite-roster-row .team-identity-name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.modal .invite-roster-row .team-identity-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 12px;
+}
+.invite-row-members {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.invite-row-summary {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.invite-row-summary > strong {
+  display: block;
+  font-size: 20px;
+  line-height: 1.1;
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+.invite-row-summary > small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.modal .invite-roster-row > .icon {
+  position: static;
+  margin: 0;
+  transform: none;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+.invite-context.invite-route-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin: 20px 0 24px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.invite-route-endpoint {
+  min-width: 0;
+  align-self: start;
+}
+.invite-route-kicker {
+  display: block;
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.invite-route-summary .team-identity-card {
+  margin: 0;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.invite-route-summary .team-identity-card strong {
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.invite-route-arrow {
+  display: grid;
+  place-items: center;
+  color: var(--lime);
+  align-self: center;
+}
+.invite-route-arrow > .icon {
+  width: 20px;
+  height: 20px;
+}
+.invitation-composer .destination-card {
+  padding: 20px;
+  margin: 16px 0;
+  border-radius: 8px;
+  text-align: left;
+}
+.invitation-composer .destination-card > .eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  letter-spacing: 0;
+  font-size: 12px;
+  text-transform: none;
+}
+.invitation-composer .destination-card > small {
+  display: block;
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.invitation-composer .destination-explanation {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 12px 0 20px;
+  max-width: 58ch;
+}
+.invitation-composer .composer-back {
+  min-height: 44px;
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 12px;
+}
+.invitation-composer .roster-address-book {
+  min-height: 52px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: normal;
+  gap: 12px;
+  width: 100%;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+.invitation-composer .roster-address-book:hover {
+  background: var(--panel-raised);
+  border-color: color-mix(in srgb, var(--text) 24%, transparent);
+}
+.invitation-composer .roster-address-book > .icon:first-child {
+  width: 20px;
+  height: 20px;
+}
+.invitation-composer .roster-address-book > .icon:last-child {
+  margin-left: auto;
+  flex: none;
+}
+.invite-selected-section {
+  margin-block: 24px;
+}
+.invite-selection-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.invite-selection-heading > h3 {
+  margin: 0;
+  color: var(--text);
+  font: 500 14px/1.5 var(--sans);
+  letter-spacing: 0;
+}
+.invite-selection-heading > span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.invitation-composer .selected-invitees {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+.invitation-composer .selected-invitees > span {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 200px;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 72px;
+  padding: 12px 8px 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+.invitation-composer .selected-invitees > span > strong {
+  font: 600 18px/1.35 var(--sans);
+  letter-spacing: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.invite-player-avatar {
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  min-width: 0;
+}
+.invite-player-avatar > .avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-raised);
+  color: var(--text);
+  font: 500 16px/1 var(--sans);
+  overflow: hidden;
+}
+.selected-invitees .invite-player-avatar {
+  width: 32px;
+  height: 32px;
+}
+.invitation-composer .selected-invitees > span > button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.invitation-composer .selected-invitees > span > button:hover {
+  background: var(--panel-raised);
+  color: var(--text);
+}
+.invitation-composer .selected-invitees > span > button:active {
+  transform: scale(0.96);
+}
+.invitation-composer .selected-invitees > span > button > .icon {
+  width: 16px;
+  height: 16px;
+}
+.invitation-composer .invitation-review-people > .roster-player {
+  min-height: 80px;
+  padding: 16px;
+  gap: 16px;
+}
+.invitation-composer .invitation-review-people > .roster-player > .avatar {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  font-size: 16px;
+}
+.invitation-composer .invitation-review-people > .roster-player strong {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.invitation-composer .invitation-review-people > .roster-player small {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.prepared-invitation > .invitation-outbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  max-width: 100%;
+}
+.invitation-outbox-actions > .quiet-button,
+.invitation-edge-modal .invitation-cancel {
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: normal;
+}
+.invitation-outbox-actions .icon {
+  width: 16px;
+  height: 16px;
+}
+.invitation-edge-modal .invitation-cancel {
+  width: 100%;
+  margin-top: 20px;
+  justify-content: center;
+}
+@media (max-width: 700px) {
+  .prepared-invitation {
+    flex-wrap: wrap;
+  }
+  .prepared-invitation > .invitation-outbox-actions {
+    width: 100%;
+  }
+  .invitation-outbox-actions > .quiet-button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+.invitation-composer .composer-review-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+.invitation-composer .composer-review-actions > button,
+.roster-review button.primary-button,
+.roster-review .composer-other-source {
+  min-height: 48px;
+  white-space: normal;
+  line-height: 1.4;
+  min-width: 0;
+}
+.roster-review .invitation-person {
+  min-width: 0;
+  padding: 12px;
+  gap: 12px;
+  min-height: 68px;
+  box-sizing: border-box;
+}
+.roster-review .invitation-person > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.roster-review .invitation-person strong {
+  font-size: 14px;
+}
+.roster-review .invitation-person small {
+  font-size: 12px;
+  line-height: 1.4;
+}
+#invite-source-form .invitation-roster {
+  display: grid;
+  gap: 8px;
+  border: 0;
+  margin: 0;
+}
+#invite-source-form .invitation-person {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 24px;
+  gap: 16px;
+  min-height: 80px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  transition:
+    background 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#invite-source-form .invitation-person:hover {
+  background: var(--panel-raised);
+}
+#invite-source-form .invitation-person:has(input:checked) {
+  background: color-mix(in srgb, var(--lime) 6%, var(--bg));
+  border-color: color-mix(in srgb, var(--lime) 36%, var(--line));
+}
+#invite-source-form .invitation-person:has(input:focus-visible) {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+#invite-source-form .invite-person-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#invite-source-form .invitation-person strong {
+  font: 600 18px/1.4 var(--sans);
+  letter-spacing: 0;
+  color: var(--text);
+}
+#invite-source-form .invitation-person small {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+#invite-source-form .invitation-person > input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  justify-self: center;
+  accent-color: var(--lime);
+}
+#invite-source-form .primary-button {
+  margin-top: 20px;
+}
+.roster-review .composer-other-source {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 12px;
+}
+.invite-source-browser,
+.invite-destination-browser {
+  container-type: inline-size;
+}
+@container (min-width:680px) {
+  .invite-roster-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .invite-browser-intro {
+    display: block;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+  }
+  .invite-browser-intro > span {
+    margin-top: 12px;
+  }
+  .invite-context.invite-route-summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+    margin-block: 16px 20px;
+  }
+  .invite-route-summary .invite-route-arrow {
+    justify-self: start;
+    margin-left: 16px;
+    height: 20px;
+  }
+  .invite-route-arrow > .icon {
+    transform: rotate(90deg);
+  }
+  .invite-route-summary .team-identity-card {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .invite-route-summary .invite-route-kicker {
+    margin-bottom: 8px;
+  }
+  .invite-source-browser,
+  .invite-destination-browser {
+    margin-block: 20px;
+  }
+  .invite-roster-group-heading > h3 {
+    font-size: 16px;
+  }
+  .invite-roster-group {
+    margin-bottom: 24px;
+  }
+  .modal .team-picker-row.invite-roster-row {
+    padding: 12px;
+    gap: 10px;
+    grid-template-columns: 48px minmax(0, 1fr) 48px 12px;
+    min-height: 104px;
+  }
+  .modal .invite-roster-row > .icon {
+    width: 12px;
+    height: 12px;
+  }
+  .modal .invite-roster-row .team-identity-name {
+    font-size: 15px;
+  }
+  .invite-row-summary > strong {
+    font-size: 21px;
+  }
+  .invite-row-members {
+    font-size: 11px;
+  }
+  .modal .invite-roster-row .team-ladder-label,
+  .modal .invite-roster-row .team-format-label {
+    font-size: 11px;
+  }
+}
+@media (max-width: 380px) {
+  .modal .team-picker-row.invite-roster-row {
+    grid-template-columns: 40px minmax(0, 1fr) 60px;
+    gap: 10px;
+    padding: 12px;
+  }
+  .modal .invite-roster-row > .team-badge.team-game-art {
+    width: 40px;
+    min-width: 40px;
+    height: 60px;
+  }
+  .modal .invite-roster-row > .icon {
+    display: none;
+  }
+  .modal .invite-roster-row .team-identity-meta {
+    gap: 2px 8px;
+  }
+  .invite-row-summary > strong {
+    font-size: 20px;
+  }
+  .invitation-composer .composer-review-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Arena room composition */
+/* Paired lineups share a fixed rhythm, including players with calling cards. */
+.match-primary .roster-columns.arena-lineups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 20px 0 24px;
+  border-bottom: 1px solid #ffffff14;
+}
+.arena-lineups .arena-lineup {
+  display: grid;
+  grid-auto-rows: 96px;
+  gap: 8px;
+  min-width: 0;
+}
+.arena-lineups .roster-player.arena-player-row {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 10px;
+  height: 96px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #ffffff05;
+  overflow: hidden;
+}
+.arena-lineups .arena-player-row > .avatar {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  margin: 0;
+  font-size: 13px;
+  background: #ffffff12;
+  color: #ecefed;
+}
+.arena-lineups .arena-player-main {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 44px 16px;
+  align-content: center;
+  gap: 2px;
+}
+.arena-lineups .arena-player-main > strong {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  line-height: 18px;
+}
+.arena-lineups .arena-player-main .competitive-player-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 44px;
+  width: 100%;
+  min-height: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: #f4f6f4;
+}
+.arena-lineups .arena-player-main .competitive-player-link:focus-visible {
+  outline: 2px solid #8fff7c;
+  outline-offset: 1px;
+  border-radius: 3px;
+}
+.arena-lineups .arena-player-main small {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  line-height: 16px;
+  color: #b8bdb9;
+}
+.arena-lineups .arena-player-row > .arena-player-status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  width: 32px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 16px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #aeb9ae;
+}
+.arena-lineups .arena-player-status.win-text {
+  color: #8fff7c;
+}
+.arena-lineups .arena-player-status svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.arena-lineups .arena-player-row > .cc-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.match-primary:has(.arena-lineups) .scoreboard {
+  padding-bottom: 8px;
+  border-bottom: 0;
+}
+.match-primary:has(.arena-lineups) .room-instructions {
+  border-top: 0;
+  padding-top: 24px;
+}
+@media (min-width: 720px) {
+  .arena-lineups .roster-player.arena-player-row {
+    padding-inline: 20px;
+  }
+  .arena-lineups .arena-player-main .competitive-player-link {
+    font-size: 14px;
+  }
+}
+@media (max-width: 479px) {
+  .match-primary .roster-columns.arena-lineups {
+    gap: 10px;
+    padding-block: 16px 20px;
+  }
+  .arena-lineups .roster-player.arena-player-row {
+    grid-template-columns: 24px minmax(0, 1fr) 16px;
+    gap: 7px;
+    padding: 12px 10px 12px 16px;
+  }
+  .arena-lineups .arena-player-row > .avatar {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    font-size: 11px;
+  }
+  .arena-lineups .arena-player-row > .arena-player-status {
+    width: 16px;
+    overflow-wrap: normal;
+    font-size: 10px;
+    line-height: 14px;
+  }
+  .arena-lineups .arena-player-main .competitive-player-link {
+    font-size: 12px;
+    line-height: 15px;
+  }
+}
+@media (prefers-contrast: more) {
+  .arena-lineups .roster-player.arena-player-row {
+    background: #303530;
+  }
+  .arena-lineups .arena-player-main small {
+    color: #e0e5e0;
+  }
+}
+
+/* Party positions follow the same left edge as their player labels and controls.
+   Craft workflow informed by unslop by Damir Sokolovsky, CC BY 4.0. */
+.cmg-shell #workspace .play-workspace .squad-slots {
+  gap: 16px;
+}
+.cmg-shell #workspace .game-banner .live-label {
+  width: max-content;
+  max-width: 100%;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #111811d9;
+  color: #fafafa;
+}
+.cmg-shell #workspace .play-workspace .squad-slots > .player-slot {
+  align-items: flex-start;
+  text-align: left;
+  padding: 20px;
+  min-height: 174px;
+  height: auto;
+}
+.cmg-shell #workspace .play-workspace .player-slot > .slot-number,
+.cmg-shell #workspace .play-workspace .player-slot.self::after {
+  display: none;
+}
+.cmg-shell #workspace .play-workspace .player-slot > .player-avatar,
+.cmg-shell #workspace .play-workspace .player-slot > .invite-circle {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  flex: none;
+  margin: 0 0 12px;
+}
+.cmg-shell #workspace .play-workspace .player-slot > strong {
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.cmg-shell #workspace .play-workspace .player-slot > .player-caption {
+  text-align: left;
+  white-space: normal;
+  line-height: 1.5;
+}
+.cmg-shell #workspace .play-workspace .player-slot > .player-status {
+  margin-top: 8px;
+}
+.cmg-shell #workspace .play-workspace .player-slot.empty:hover .invite-circle {
+  transform: none;
+}
+@media (max-width: 600px) {
+  .cmg-shell #workspace .play-workspace .squad-slots {
+    gap: 8px;
+  }
+  .cmg-shell #workspace .play-workspace .squad-slots > .player-slot {
+    min-height: 84px;
+  }
+}
+
+/* Keep the editable Arena setup above its fixed mobile queue controls.
+   The selected game and Arena title already supply the page context, so the
+   repeated banner and numbered party heading use a compact presentation. */
+@media (max-width: 600px) {
+  .cmg-shell:has(.play-workspace) .experience-play-nav {
+    margin-bottom: 12px;
+  }
+  .cmg-shell:has(.play-workspace) .page-heading {
+    margin-bottom: 12px;
+  }
+  .cmg-shell:has(.play-workspace) .game-banner.compact-banner {
+    min-height: 72px;
+    height: 72px;
+  }
+  .cmg-shell:has(.play-workspace) .compact-banner .game-banner-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 72px;
+    padding: 12px 16px;
+  }
+  .cmg-shell:has(.play-workspace) .compact-banner .game-logo {
+    order: -1;
+    width: 100px;
+    height: 48px;
+    flex: none;
+    margin: 0;
+  }
+  .cmg-shell:has(.play-workspace) .compact-banner .game-banner-content p {
+    display: none;
+  }
+  .cmg-shell:has(.play-workspace) .arena-grid {
+    margin-top: 16px;
+  }
+  .cmg-shell #workspace .play-workspace > .section-top .eyebrow {
+    display: none;
+  }
+  .cmg-shell #workspace .play-workspace > .section-top h2 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 26px;
+  }
+  .cmg-shell #workspace .play-workspace .squad-slots {
+    margin-top: 12px;
+  }
+  .cmg-shell #workspace .play-workspace .squad-slots > .player-slot {
+    padding-block: 8px;
+  }
+  .cmg-shell #workspace .play-workspace .squad-note {
+    margin: 4px 0 12px;
+  }
+  .cmg-shell #workspace .play-workspace .settings-heading {
+    padding-top: 8px;
+  }
+  .cmg-shell #workspace .play-workspace .match-preferences {
+    margin-top: 8px;
+    gap: 8px;
+  }
+}
+
+/* Preserve a complete setup-to-queue view on shorter laptop displays after
+   the full-size player identities and accessible selects are applied. */
+@media (min-width: 901px) and (max-height: 850px) {
+  .cmg-shell:has(.play-workspace) .arena-grid {
+    margin-top: 16px;
+  }
+  .cmg-shell #workspace .play-workspace > .section-top {
+    margin-bottom: 8px;
+  }
+  .cmg-shell #workspace .play-workspace .squad-slots > .player-slot {
+    padding-block: 8px;
+  }
+  .cmg-shell #workspace .play-workspace .player-slot > .player-avatar,
+  .cmg-shell #workspace .play-workspace .player-slot > .invite-circle {
+    margin-bottom: 8px;
+  }
+  .cmg-shell #workspace .play-workspace .player-slot > .player-status {
+    margin-top: 4px;
+  }
+  .cmg-shell #workspace .play-workspace .squad-note {
+    margin: 8px 0;
+  }
+  .cmg-shell #workspace .play-workspace .match-preferences {
+    margin-block: 8px;
+  }
+}

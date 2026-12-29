@@ -1,110 +1,355 @@
 /* Only the passive strip is summarized. Voting remains in CMG's dialog. */
-html[data-tv-view=native] [data-tv-surface=room] {
+html[data-tv-view='native'] [data-tv-surface='room'] {
   & .skill-play-map-veto-section:has(.tv-veto-summary) {
-    margin:0 0 24px;padding:0;background:none;
-    & .main-content {margin:0;padding:0;width:100%}
-    & .map-veto-bar {color:var(--tv-accent);background:none;border:0;margin:0 0 10px;padding:0}
-    & .map-veto-counter {color:inherit;font:550 16px/1.5 var(--tv-font);font-variant-numeric:tabular-nums}
+    margin: 0 0 24px;
+    padding: 0;
+    background: none;
+    & .main-content {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+    }
+    & .map-veto-bar {
+      color: var(--tv-accent);
+      background: none;
+      border: 0;
+      margin: 0 0 10px;
+      padding: 0;
+    }
+    & .map-veto-counter {
+      color: inherit;
+      font: 550 16px/1.5 var(--tv-font);
+      font-variant-numeric: tabular-nums;
+    }
   }
-  & [data-tv-map-list]:has(+ .tv-veto-summary) {display:none!important}
-  & .tv-veto-summary {cursor:pointer}
+  & [data-tv-map-list]:has(+ .tv-veto-summary) {
+    display: none !important;
+  }
+  & .tv-veto-summary {
+    cursor: pointer;
+  }
   & .tv-veto-summary:not(.tv-room-map) {
-    display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;
-    box-sizing:border-box;width:100%;text-align:left;padding:16px 20px;border:0;border-radius:9px;
-    color:var(--tv-ink);background:var(--tv-panel);font:550 15px var(--tv-font);
-    & .tv-map-label {color:var(--tv-accent)}
-    & strong {font:600 19px/1.2 var(--tv-font);letter-spacing:-.015em}
-    & .tv-map-review {margin-left:auto}
-    &:hover .tv-map-review {color:var(--tv-accent)}
-    &:focus-visible {outline:2px solid var(--tv-focus);outline-offset:3px}
+    display: flex;
+    align-items: center;
+    gap: 10px 20px;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    width: 100%;
+    text-align: left;
+    padding: 16px 20px;
+    border: 0;
+    border-radius: 9px;
+    color: var(--tv-ink);
+    background: var(--tv-panel);
+    font: 550 15px var(--tv-font);
+    & .tv-map-label {
+      color: var(--tv-accent);
+    }
+    & strong {
+      font: 600 19px/1.2 var(--tv-font);
+      letter-spacing: -0.015em;
+    }
+    & .tv-map-review {
+      margin-left: auto;
+    }
+    &:hover .tv-map-review {
+      color: var(--tv-accent);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--tv-focus);
+      outline-offset: 3px;
+    }
   }
 }
 
 /* The native dialog is a child of the dark match banner. Restore the page
    scheme on its controls while keeping image labels on dark artwork. */
-html[data-tv-view=native][data-tv-theme=light] [data-tv-surface=room] dialog.map-veto-dialog {color-scheme:light}
-html[data-tv-view=native]:has([data-tv-surface=room]) :is(.tv-veto-history,dialog.map-veto-dialog)[open] {
-  position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(900px,94vw);max-width:94vw;
-  padding:clamp(18px,2.2vw,32px);height:fit-content;max-height:90dvh;overflow:auto;
-  border:1px solid var(--tv-line);border-radius:14px;background:light-dark(#fff,#1e201f);color:var(--tv-ink);
-  font:500 15px/1.4 var(--tv-font);text-align:left;box-shadow:0 20px 90px #0008;
-  &::backdrop {background:#050706c9;backdrop-filter:blur(5px)}
-  & :is(.map-veto-title,h2) {font:600 30px/1.2 var(--tv-font);letter-spacing:-.025em;text-transform:none;margin:0;color:var(--tv-ink)}
-  & button {font-family:var(--tv-font);cursor:pointer}
-  & button:focus-visible {outline:2px solid var(--tv-focus);outline-offset:3px}
-  & :is(header button,.map-veto-close) {
-    display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:none;
-    background:light-dark(#eef2ef,#ffffff0b);color:var(--tv-ink);line-height:1;padding:0;
-    &:hover {background:light-dark(#d8dfda,#ffffff1f);color:var(--tv-ink)}
+html[data-tv-view='native'][data-tv-theme='light'] [data-tv-surface='room'] dialog.map-veto-dialog {
+  color-scheme: light;
+}
+html[data-tv-view='native']:has([data-tv-surface='room'])
+  :is(.tv-veto-history, dialog.map-veto-dialog)[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: min(900px, 94vw);
+  max-width: 94vw;
+  padding: clamp(18px, 2.2vw, 32px);
+  height: fit-content;
+  max-height: 90dvh;
+  overflow: auto;
+  border: 1px solid var(--tv-line);
+  border-radius: 14px;
+  background: light-dark(#fff, #1e201f);
+  color: var(--tv-ink);
+  font: 500 15px/1.4 var(--tv-font);
+  text-align: left;
+  box-shadow: 0 20px 90px #0008;
+  &::backdrop {
+    background: #050706c9;
+    backdrop-filter: blur(5px);
   }
-  & :is(ol,.map-veto-list) {
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));
-    list-style:none;padding:4px;gap:12px;margin:0;
+  & :is(.map-veto-title, h2) {
+    font: 600 30px/1.2 var(--tv-font);
+    letter-spacing: -0.025em;
+    text-transform: none;
+    margin: 0;
+    color: var(--tv-ink);
   }
-  & :is(li,.map-veto-option) {
-    color-scheme:dark;
-    position:relative;isolation:isolate;display:flex;align-items:start;flex-direction:column;justify-content:flex-end;
-    box-sizing:border-box;min-height:160px;aspect-ratio:1.55;overflow:hidden;border-radius:9px;border:0;
-    background:linear-gradient(0deg,#080b09f5,#080b09a6 40%,transparent 95%),var(--tv-scene,var(--tv-map,none)) center/cover,#353835;
-    color:#fff;padding:16px;width:100%;margin:0;gap:6px;
+  & button {
+    font-family: var(--tv-font);
+    cursor: pointer;
   }
-  & .tv-vetoed {background-color:#282929}
-  & .tv-vetoed::before {content:"";border-radius:inherit;position:absolute;inset:0;z-index:-1;backdrop-filter:grayscale(.85) brightness(.63)}
-  & li strong {font:600 18px/1.25 var(--tv-font);text-wrap:balance}
-  & li span {color:var(--tv-green);font:550 14px/1.35 var(--tv-font)}
-  & li.tv-vetoed span {color:#ffb1ae}
-  & header {display:flex;align-items:center;gap:12px;margin:0 4px 20px}
-  & header button {margin-left:auto}
-  & .map-veto-header {padding-right:45px;display:flex;align-items:start}
-  & .map-veto-header .map-veto-icon {display:none}
-  & .map-veto-empty {color:var(--tv-muted)}
-  & .map-veto-error {color:light-dark(#a02831,#ffa09c)}
-  & .map-veto-subtitle {font:400 15px/1.45 var(--tv-font);color:var(--tv-muted);margin-top:6px}
-  & .map-veto-close {top:22px;right:22px;font-size:24px}
+  & button:focus-visible {
+    outline: 2px solid var(--tv-focus);
+    outline-offset: 3px;
+  }
+  & :is(header button, .map-veto-close) {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: light-dark(#eef2ef, #ffffff0b);
+    color: var(--tv-ink);
+    line-height: 1;
+    padding: 0;
+    &:hover {
+      background: light-dark(#d8dfda, #ffffff1f);
+      color: var(--tv-ink);
+    }
+  }
+  & :is(ol, .map-veto-list) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    list-style: none;
+    padding: 4px;
+    gap: 12px;
+    margin: 0;
+  }
+  & :is(li, .map-veto-option) {
+    color-scheme: dark;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    min-height: 160px;
+    aspect-ratio: 1.55;
+    overflow: hidden;
+    border-radius: 9px;
+    border: 0;
+    background:
+      linear-gradient(0deg, #080b09f5, #080b09a6 40%, transparent 95%),
+      var(--tv-scene, var(--tv-map, none)) center/cover,
+      #353835;
+    color: #fff;
+    padding: 16px;
+    width: 100%;
+    margin: 0;
+    gap: 6px;
+  }
+  & .tv-vetoed {
+    background-color: #282929;
+  }
+  & .tv-vetoed::before {
+    content: '';
+    border-radius: inherit;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    backdrop-filter: grayscale(0.85) brightness(0.63);
+  }
+  & li strong {
+    font: 600 18px/1.25 var(--tv-font);
+    text-wrap: balance;
+  }
+  & li span {
+    color: var(--tv-green);
+    font: 550 14px/1.35 var(--tv-font);
+  }
+  & li.tv-vetoed span {
+    color: #ffb1ae;
+  }
+  & header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 4px 20px;
+  }
+  & header button {
+    margin-left: auto;
+  }
+  & .map-veto-header {
+    padding-right: 45px;
+    display: flex;
+    align-items: start;
+  }
+  & .map-veto-header .map-veto-icon {
+    display: none;
+  }
+  & .map-veto-empty {
+    color: var(--tv-muted);
+  }
+  & .map-veto-error {
+    color: light-dark(#a02831, #ffa09c);
+  }
+  & .map-veto-subtitle {
+    font: 400 15px/1.45 var(--tv-font);
+    color: var(--tv-muted);
+    margin-top: 6px;
+  }
+  & .map-veto-close {
+    top: 22px;
+    right: 22px;
+    font-size: 24px;
+  }
   & .map-veto-status {
-    background:none;border:none;padding:0;display:flex;align-items:center;
-    justify-content:space-between;flex-wrap:wrap;gap:8px;
+    background: none;
+    border: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
   }
-  & .map-veto-badge {padding:0;border:none;text-transform:none;font-size:14px;color:var(--tv-muted)}
-  & [role=timer] {font:600 15px/1.4 var(--tv-font);font-variant-numeric:tabular-nums;color:var(--tv-accent)}
+  & .map-veto-badge {
+    padding: 0;
+    border: none;
+    text-transform: none;
+    font-size: 14px;
+    color: var(--tv-muted);
+  }
+  & [role='timer'] {
+    font: 600 15px/1.4 var(--tv-font);
+    font-variant-numeric: tabular-nums;
+    color: var(--tv-accent);
+  }
   & .map-veto-option {
-    border:0;padding:0;display:block;
-    & .map-veto-option-image {transition:none}
-    &.selected::after {content:"";position:absolute;inset:0;border:3px solid #ffa09c;border-radius:inherit;pointer-events:none}
+    border: 0;
+    padding: 0;
+    display: block;
+    & .map-veto-option-image {
+      transition: none;
+    }
+    &.selected::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 3px solid #ffa09c;
+      border-radius: inherit;
+      pointer-events: none;
+    }
     & .map-veto-option-name {
-      display:block;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;line-height:1.2;text-transform:none;
-      font:600 20px/1.2 var(--tv-font);padding:42px 16px 14px;background:linear-gradient(0deg,#080b0af5,#080b0aa1 45%,transparent);color:#fff
+      display: block;
+      box-sizing: border-box;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.2;
+      text-transform: none;
+      font: 600 20px/1.2 var(--tv-font);
+      padding: 42px 16px 14px;
+      background: linear-gradient(0deg, #080b0af5, #080b0aa1 45%, transparent);
+      color: #fff;
     }
-    &:disabled {cursor:default}
+    &:disabled {
+      cursor: default;
+    }
     /* Dim the map, not its veto credit or name against the light dialog. */
-    &.vetoed-by-opponent:disabled {opacity:1}
-    &.vetoed-by-opponent .map-veto-option-image {filter:grayscale(1) brightness(.55)}
-    &:enabled:hover .map-veto-option-image {filter:brightness(1.14)}
-    &.selected {outline:3px solid #ff8884;outline-offset:-3px}
-    &.selected:focus-visible {box-shadow:0 0 0 2px #fff}
-    & :is(.map-veto-option-opponent,.map-veto-option-selected) {
-      position:absolute;inset:12px auto auto 12px;padding:6px 9px;max-width:calc(100% - 24px);
-      border-radius:5px;display:flex;flex-direction:row;align-items:center;gap:7px;
-      font:550 14px/1.3 var(--tv-font);text-transform:none;letter-spacing:0;
-      color:#fff;background:#121312ed;text-shadow:none;box-shadow:none;border:none;
-      & .map-veto-icon {display:none}
-      & span {margin:0;font:inherit;text-transform:none;text-shadow:none}
+    &.vetoed-by-opponent:disabled {
+      opacity: 1;
     }
-    & .map-veto-option-selected {color:#271514;background:#ffa09c}
+    &.vetoed-by-opponent .map-veto-option-image {
+      filter: grayscale(1) brightness(0.55);
+    }
+    &:enabled:hover .map-veto-option-image {
+      filter: brightness(1.14);
+    }
+    &.selected {
+      outline: 3px solid #ff8884;
+      outline-offset: -3px;
+    }
+    &.selected:focus-visible {
+      box-shadow: 0 0 0 2px #fff;
+    }
+    & :is(.map-veto-option-opponent, .map-veto-option-selected) {
+      position: absolute;
+      inset: 12px auto auto 12px;
+      padding: 6px 9px;
+      max-width: calc(100% - 24px);
+      border-radius: 5px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 7px;
+      font: 550 14px/1.3 var(--tv-font);
+      text-transform: none;
+      letter-spacing: 0;
+      color: #fff;
+      background: #121312ed;
+      text-shadow: none;
+      box-shadow: none;
+      border: none;
+      & .map-veto-icon {
+        display: none;
+      }
+      & span {
+        margin: 0;
+        font: inherit;
+        text-transform: none;
+        text-shadow: none;
+      }
+    }
+    & .map-veto-option-selected {
+      color: #271514;
+      background: #ffa09c;
+    }
   }
   & .map-veto-actions {
-    display:flex;justify-content:flex-end;gap:10px;padding-top:16px;border-top:var(--tv-border);margin-top:16px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: var(--tv-border);
+    margin-top: 16px;
     & button {
-      min-height:44px;min-width:108px;height:auto;margin:0;padding:10px 18px;border-radius:7px;
-      border:0;background:light-dark(#eef2ef,#303330);color:var(--tv-ink);font:550 15px/1.4 var(--tv-font);text-transform:none
+      min-height: 44px;
+      min-width: 108px;
+      height: auto;
+      margin: 0;
+      padding: 10px 18px;
+      border-radius: 7px;
+      border: 0;
+      background: light-dark(#eef2ef, #303330);
+      color: var(--tv-ink);
+      font: 550 15px/1.4 var(--tv-font);
+      text-transform: none;
     }
-    & button:disabled {opacity:.6;cursor:default}
-    & .map-veto-confirm:enabled {background:var(--tv-accent);color:light-dark(white,#131914)}
-    & button:enabled:hover {filter:brightness(1.13)}
+    & button:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    & .map-veto-confirm:enabled {
+      background: var(--tv-accent);
+      color: light-dark(white, #131914);
+    }
+    & button:enabled:hover {
+      filter: brightness(1.13);
+    }
   }
-  @media(max-width:540px) {
-    & :is(ol,.map-veto-list) {grid-template-columns:1fr}
-    & :is(li,.map-veto-option) {
-    color-scheme:dark;min-height:122px;aspect-ratio:auto}
+  @media (max-width: 540px) {
+    & :is(ol, .map-veto-list) {
+      grid-template-columns: 1fr;
+    }
+    & :is(li, .map-veto-option) {
+      color-scheme: dark;
+      min-height: 122px;
+      aspect-ratio: auto;
+    }
   }
 }

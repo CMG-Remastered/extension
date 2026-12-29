@@ -3,12 +3,16 @@ import test from 'node:test'
 import { openFixture } from './extension.mjs'
 
 const board = '/cash-matches/cross-platform/call-of-duty-modern-warfare-4'
-const offers = ['2v2', '3v3', '4v4'].map(size => `
+const offers = ['2v2', '3v3', '4v4']
+  .map(
+    size => `
   <div class="offer">
     <div>$5.00</div><div>${size}</div><div>NA | CMG Gunfight | Best of 3</div>
     <div>All Skills</div><div>Live Support</div><div>Available now</div>
     <div><button>Info</button></div><div><button class="match-accept-link">Accept</button></div>
-  </div>`).join('')
+  </div>`,
+  )
+  .join('')
 
 test('Choose format preserves Squads on Escape and filters offers by exact size on selection', async t => {
   const page = await openFixture(t, board, `<!doctype html><main>${offers}</main>`)

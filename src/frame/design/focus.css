@@ -1,0 +1,263 @@
+/* Focus system */
+/* Shared interaction finish. Loaded last so every route uses the same focus language.
+ * Craft direction informed by unslop, Damir Sokolovsky, CC BY 4.0.
+ * Outline declarations intentionally override older component-specific treatments.
+ */
+:root {
+  --focus-ring: #c6cbc3;
+  --focus-field: #8da687;
+}
+:root[data-theme='light'] {
+  --focus-ring: #4e594b;
+  --focus-field: #607b59;
+}
+
+/* A crisp, immediate indicator follows the control's existing shape. */
+:is(
+  button,
+  a[href],
+  input,
+  select,
+  textarea,
+  summary,
+  [tabindex],
+  [contenteditable='true']
+):focus-visible {
+  outline: 2px solid var(--focus-ring) !important;
+  outline-offset: var(--focus-offset, 2px) !important;
+}
+
+/* Keep rings within scrollable rows, media tiles, and segmented controls. */
+:is(
+    .site-tabs,
+    .guest-auth-switch,
+    .account-section-nav,
+    .appearance-options,
+    .mobile-bottom-nav,
+    .competition-switch
+  )
+  > button,
+:is(
+  .catalog-game,
+  .family-choice,
+  .recent-games > button,
+  .game-record summary,
+  .event-bracket-match,
+  .profile-game-cover,
+  .dashboard-event,
+  .dashboard-discover > div > button
+) {
+  --focus-offset: -3px;
+}
+:is([role='tabpanel'], .tournament-bracket-scroll):focus-visible {
+  outline-offset: -3px !important;
+}
+
+/* Pointer focus still preserves the active element and the keyboard return path. */
+:root[data-input-modality='pointer']
+  :is(
+    button,
+    a[href],
+    summary,
+    [tabindex],
+    input[type='checkbox'],
+    input[type='radio'],
+    input[type='range'],
+    input[type='file']
+  ):focus {
+  outline: none !important;
+}
+
+/* Field borders respond to editing; keyboard focus adds the shared outer ring. */
+:is(
+    input:not(
+      [type='checkbox'],
+      [type='radio'],
+      [type='range'],
+      [type='file'],
+      [type='hidden'],
+      .cmg-select-source
+    ),
+    select:not(.cmg-select-source),
+    textarea,
+    [contenteditable='true']
+  ):focus:not([aria-invalid='true']),
+.cmg-select
+  > button.cmg-select-trigger:is(:focus, [aria-expanded='true']):not([aria-invalid='true']) {
+  border-color: var(--focus-field) !important;
+}
+:root[data-input-modality='pointer'] :is(input, select, textarea, [contenteditable='true']):focus {
+  outline: none !important;
+}
+
+/* Grouped fields have one indicator, including invisible file inputs. */
+:is(.rules-search-field, .support-upload, .cash-support-compose-actions > label):focus-within {
+  outline: none !important;
+}
+:is(.rules-search-field, .support-upload, .cash-support-compose-actions > label):has(
+  :focus-visible
+) {
+  outline: 2px solid var(--focus-ring) !important;
+  outline-offset: 2px !important;
+}
+.rules-search-field:has(input:focus):not(:has([aria-invalid='true'])) {
+  border-color: var(--focus-field);
+}
+.rules-search-field input:focus,
+.cmg-select-source:focus {
+  outline: none !important;
+}
+:root[data-input-modality='pointer']
+  :is(.rules-search-field, .support-upload, .cash-support-compose-actions > label):focus-within {
+  outline: none !important;
+}
+
+/* Hidden inputs hand their indicator to the visible choice or switch. */
+.account-switch input:focus-visible + .account-switch-track,
+:is(.match-veto-map, .match-selection-player):has(input:focus-visible) {
+  outline: 2px solid var(--focus-ring) !important;
+  outline-offset: 2px !important;
+}
+:is(.match-veto-map, .match-selection-player) input:focus,
+.account-switch input:focus {
+  outline: none !important;
+}
+:root[data-input-modality='pointer'] .account-switch input:focus + .account-switch-track,
+:root[data-input-modality='pointer']
+  :is(.match-veto-map, .match-selection-player):has(input:focus) {
+  outline: none !important;
+}
+
+/* Reading anchors receive focus for announcements without framing whole sections. */
+:is(h1, h2, h3, main, [role='dialog'])[tabindex='-1']:focus {
+  outline: none !important;
+}
+
+/* Dark ink stays legible on the homepage's bright competition surface. */
+.competition-desk-route,
+.competition-desk-party .dashboard-party-place {
+  --focus-ring: #263323;
+}
+
+/* Navigation is type, not a framed control. Keyboard position is marked on the
+ * label itself; the route marker continues to identify the current page.
+ */
+.cmg-shell :is(.global-navigation > .nav-item, .mobile-bottom-nav > button):focus-visible,
+:is(.site-tabs, .guest-auth-switch, .account-section-nav, .competition-switch)
+  > button:focus-visible {
+  outline: none !important;
+}
+:root:not([data-input-modality='pointer'])
+  .cmg-shell
+  :is(.global-navigation > .nav-item, .mobile-bottom-nav > button):focus-visible
+  > span,
+:root:not([data-input-modality='pointer'])
+  :is(.site-tabs, .guest-auth-switch, .account-section-nav)
+  > button:focus-visible,
+:root:not([data-input-modality='pointer'])
+  .competition-switch
+  > button:focus-visible
+  > span
+  > strong {
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  text-decoration-skip-ink: auto;
+}
+
+/* Focus must remain recognizable when the OS replaces the site's palette. */
+@media (forced-colors: active) {
+  :root {
+    --focus-ring: Highlight;
+    --focus-field: Highlight;
+  }
+  :root[data-theme='light'] {
+    --focus-ring: Highlight;
+    --focus-field: Highlight;
+  }
+  .competition-desk-route,
+  .competition-desk-party .dashboard-party-place {
+    --focus-ring: Highlight;
+  }
+}
+
+/* Brand grid */
+/* CMG's campaign grid, kept tonal and local to three brand moments.
+ * The artwork and competition choices remain the main visual elements.
+ * Craft direction informed by Unslop by Damir Sokolovsky, CC BY 4.0.
+ */
+:root {
+  --cmg-grid-step: 48px;
+}
+
+.competition-desk-index,
+.guest-landing-hero,
+.experience-footer.cmg-footer {
+  position: relative;
+  isolation: isolate;
+}
+
+:is(.competition-desk-index, .guest-landing-hero, .experience-footer.cmg-footer)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, var(--cmg-grid-ink) 1px, transparent 1px),
+    linear-gradient(var(--cmg-grid-ink) 1px, transparent 1px);
+  background-size: var(--cmg-grid-step) var(--cmg-grid-step);
+  background-position: -1px -1px;
+  mask-image: var(--cmg-grid-fade);
+}
+
+/* Dark ink on CMG green; the quietest area stays behind the action labels. */
+.competition-desk-index {
+  --cmg-grid-ink: rgb(20 28 19 / 8%);
+  --cmg-grid-fade: linear-gradient(110deg, transparent, #000 100%);
+}
+
+/* Pale lines on the calm side of the existing game artwork. */
+.guest-landing-hero {
+  --cmg-grid-ink: rgb(230 242 225 / 7%);
+  --cmg-grid-fade: radial-gradient(ellipse at 15% 40%, #000, transparent 75%);
+}
+
+/* A closing echo near the competition links, fading before the utility nav. */
+.experience-footer.cmg-footer {
+  --cmg-grid-ink: rgb(230 242 225 / 6%);
+  --cmg-grid-fade: radial-gradient(ellipse at top left, #000, transparent 65%);
+}
+
+:root[data-theme='light'] .experience-footer.cmg-footer {
+  --cmg-grid-ink: rgb(30 48 28 / 7%);
+}
+
+@media (max-width: 600px) {
+  :root {
+    --cmg-grid-step: 32px;
+  }
+
+  .competition-desk-index {
+    --cmg-grid-ink: rgb(20 28 19 / 6%);
+  }
+
+  .guest-landing-hero {
+    --cmg-grid-ink: rgb(230 242 225 / 5%);
+  }
+
+  .experience-footer.cmg-footer {
+    --cmg-grid-ink: rgb(230 242 225 / 4%);
+  }
+
+  :root[data-theme='light'] .experience-footer.cmg-footer {
+    --cmg-grid-ink: rgb(30 48 28 / 5%);
+  }
+}
+
+@media (forced-colors: active), print {
+  :is(.competition-desk-index, .guest-landing-hero, .experience-footer.cmg-footer)::before {
+    display: none;
+  }
+}

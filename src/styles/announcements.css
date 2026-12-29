@@ -1,95 +1,265 @@
 /* CMG renders these in the popup queue. Keep a single scroll area so the
    agreement, all poll options and the final action remain reachable. */
-html:is([data-tv-view=native],:has(> body > dialog[data-team-view-home])) #pop-up-vue
-dialog.cmg-dialog[open]:is(.acknowledge-dialog,.achievement-reached-dialog) {
-  --announcement-width:500px;
-  &.acknowledge-dialog-medium {--announcement-width:620px}
-  &.acknowledge-dialog-large {--announcement-width:760px}
-  position:fixed;inset:0;margin:auto;box-sizing:border-box;
-  width:min(var(--announcement-width),100vw - 28px);max-width:none;min-width:0;
-  height:fit-content;min-height:0;max-height:calc(100dvh - 32px);
-  overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;
-  padding:clamp(16px,3vw,28px);border:var(--tv-border);border-radius:14px;
-  box-shadow:0 16px 70px #0006;font:480 15px/1.5 "TV Instrument",system-ui,sans-serif;
+html:is([data-tv-view='native'], :has(> body > dialog[data-team-view-home]))
+  #pop-up-vue
+  dialog.cmg-dialog[open]:is(.acknowledge-dialog, .achievement-reached-dialog) {
+  --announcement-width: 500px;
+  &.acknowledge-dialog-medium {
+    --announcement-width: 620px;
+  }
+  &.acknowledge-dialog-large {
+    --announcement-width: 760px;
+  }
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: min(var(--announcement-width), 100vw - 28px);
+  max-width: none;
+  min-width: 0;
+  height: fit-content;
+  min-height: 0;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  padding: clamp(16px, 3vw, 28px);
+  border: var(--tv-border);
+  border-radius: 14px;
+  box-shadow: 0 16px 70px #0006;
+  font:
+    480 15px/1.5 'TV Instrument',
+    system-ui,
+    sans-serif;
   /* Announcements can carry an inline background color from CMG. */
-  background-color:var(--tv-panel)!important;color:var(--tv-ink);text-align:center;
-  &::backdrop {background:#070b09b8;backdrop-filter:blur(5px)}
-  & :is(.acknowledge-dialog-content,.popup-container,.dialog-content,.dialog-actions) {
-    display:block;box-sizing:border-box;width:100%;height:auto;max-height:none;
-    margin:0;padding:0;overflow:visible;background:none;box-shadow:none;color:inherit;font:inherit;
+  background-color: var(--tv-panel) !important;
+  color: var(--tv-ink);
+  text-align: center;
+  &::backdrop {
+    background: #070b09b8;
+    backdrop-filter: blur(5px);
+  }
+  & :is(.acknowledge-dialog-content, .popup-container, .dialog-content, .dialog-actions) {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
   }
   & .dialog-title {
-    margin:0;padding:0;color:inherit;text-transform:none;letter-spacing:-.03em;
-    font:640 clamp(22px,3vw,27px)/1.18 "TV Instrument",system-ui,sans-serif;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    text-transform: none;
+    letter-spacing: -0.03em;
+    font:
+      640 clamp(22px, 3vw, 27px)/1.18 'TV Instrument',
+      system-ui,
+      sans-serif;
   }
-  & :is(.acknowledge-dialog-body,.dialog-content) {
-    max-width:none;margin:12px 0 0;overflow:visible;color:var(--tv-muted);
-    & p {color:inherit;font:inherit}
-    & a {color:var(--tv-accent);text-decoration:underline}
+  & :is(.acknowledge-dialog-body, .dialog-content) {
+    max-width: none;
+    margin: 12px 0 0;
+    overflow: visible;
+    color: var(--tv-muted);
+    & p {
+      color: inherit;
+      font: inherit;
+    }
+    & a {
+      color: var(--tv-accent);
+      text-decoration: underline;
+    }
   }
-  & .acknowledge-dialog-image {display:block;max-width:100%;object-fit:contain;margin:16px auto 0}
-  & :is(.acknowledge-dialog-actions,.dialog-actions) {position:static;padding:20px 0 0}
+  & .acknowledge-dialog-image {
+    display: block;
+    max-width: 100%;
+    object-fit: contain;
+    margin: 16px auto 0;
+  }
+  & :is(.acknowledge-dialog-actions, .dialog-actions) {
+    position: static;
+    padding: 20px 0 0;
+  }
   & .acknowledge-dialog-checkbox {
-    display:flex;align-items:center;margin-bottom:16px;accent-color:var(--tv-accent);
-    & .info-header-checkbox {color:var(--tv-ink);font:inherit;white-space:normal}
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    accent-color: var(--tv-accent);
+    & .info-header-checkbox {
+      color: var(--tv-ink);
+      font: inherit;
+      white-space: normal;
+    }
   }
-  & :is(.acknowledge-dialog-button,.dialog-actions button) {
-    box-sizing:border-box;width:100%;min-width:0;min-height:44px;height:auto;
-    margin:0;padding:11px 14px;border:none;border-radius:8px;white-space:normal;
-    background:var(--tv-accent);color:var(--tv-on-accent);text-transform:none;
-    font:620 15px/1.4 "TV Instrument",system-ui,sans-serif;
-    &:disabled {background:var(--tv-soft);color:var(--tv-muted);cursor:default}
-    &:enabled:hover {filter:brightness(1.08)}
+  & :is(.acknowledge-dialog-button, .dialog-actions button) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    height: auto;
+    margin: 0;
+    padding: 11px 14px;
+    border: none;
+    border-radius: 8px;
+    white-space: normal;
+    background: var(--tv-accent);
+    color: var(--tv-on-accent);
+    text-transform: none;
+    font:
+      620 15px/1.4 'TV Instrument',
+      system-ui,
+      sans-serif;
+    &:disabled {
+      background: var(--tv-soft);
+      color: var(--tv-muted);
+      cursor: default;
+    }
+    &:enabled:hover {
+      filter: brightness(1.08);
+    }
   }
-  & :is(button,a):focus-visible,
+  & :is(button, a):focus-visible,
   & .poll-dialog-option-input:focus-visible + .poll-dialog-option-box,
-  & .acknowledge-dialog-checkbox:has(:focus-visible) {outline:2px solid var(--tv-focus);outline-offset:3px}
-
-  & :is(.poll-dialog-eyebrow,.popup-header) {
-    display:block;margin:0 0 8px;border:0;padding:0;background:none;color:var(--tv-accent);
-    font:650 12px/1.4 "TV Instrument",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  & .acknowledge-dialog-checkbox:has(:focus-visible) {
+    outline: 2px solid var(--tv-focus);
+    outline-offset: 3px;
   }
-  & .poll-dialog-header, & .poll-dialog-header :is(.dialog-title,.acknowledge-dialog-body) {text-align:left}
-  & .poll-dialog-options {box-sizing:border-box;min-width:0;margin:20px 0 0;padding:0;border:0;overflow:visible}
-  & .poll-dialog-hint {color:var(--tv-muted);font:inherit;border-color:var(--tv-line);flex-wrap:wrap}
+
+  & :is(.poll-dialog-eyebrow, .popup-header) {
+    display: block;
+    margin: 0 0 8px;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: var(--tv-accent);
+    font:
+      650 12px/1.4 'TV Instrument',
+      system-ui,
+      sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  & .poll-dialog-header,
+  & .poll-dialog-header :is(.dialog-title, .acknowledge-dialog-body) {
+    text-align: left;
+  }
+  & .poll-dialog-options {
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 20px 0 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+  }
+  & .poll-dialog-hint {
+    color: var(--tv-muted);
+    font: inherit;
+    border-color: var(--tv-line);
+    flex-wrap: wrap;
+  }
   & .poll-dialog-option {
-    display:flex;gap:12px;align-items:center;box-sizing:border-box;
-    margin:6px 0 0;padding:12px;background:var(--tv-soft);border:1px solid transparent;border-radius:8px;
-    text-align:left;
-    &:hover {border-color:var(--tv-muted)}
-    & .poll-dialog-option-label {color:var(--tv-ink);font:inherit}
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    box-sizing: border-box;
+    margin: 6px 0 0;
+    padding: 12px;
+    background: var(--tv-soft);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    text-align: left;
+    &:hover {
+      border-color: var(--tv-muted);
+    }
+    & .poll-dialog-option-label {
+      color: var(--tv-ink);
+      font: inherit;
+    }
     &.poll-dialog-option-selected {
-      background:var(--tv-selected);border-color:var(--tv-accent);
-      & .poll-dialog-option-box {border-color:var(--tv-accent)}
-      & .poll-dialog-option-box-radio::after, & .poll-dialog-option-box-check {background:var(--tv-accent)}
-      & .poll-dialog-option-box-check::after {border-color:var(--tv-on-accent)}
+      background: var(--tv-selected);
+      border-color: var(--tv-accent);
+      & .poll-dialog-option-box {
+        border-color: var(--tv-accent);
+      }
+      & .poll-dialog-option-box-radio::after,
+      & .poll-dialog-option-box-check {
+        background: var(--tv-accent);
+      }
+      & .poll-dialog-option-box-check::after {
+        border-color: var(--tv-on-accent);
+      }
     }
   }
 
   &.achievement-reached-dialog {
-    --announcement-width:404px;
-    & .popup-image {height:auto;margin:0 0 14px}
+    --announcement-width: 404px;
+    & .popup-image {
+      height: auto;
+      margin: 0 0 14px;
+    }
     & .popup-image img {
-      position:static;box-sizing:border-box;width:auto;max-width:100%;height:clamp(88px,19dvh,150px);
-      object-fit:contain;background-size:contain;
+      position: static;
+      box-sizing: border-box;
+      width: auto;
+      max-width: 100%;
+      height: clamp(88px, 19dvh, 150px);
+      object-fit: contain;
+      background-size: contain;
     }
     & .dialog-content {
-      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px;
-      & > div {width:auto;margin:0;padding:0}
-      & > .form-group {grid-column:1/-1}
-      & .clearfix, &::before, &::after {display:none}
-      & :is(.twitter-share-button,.facebook-share-button) {
-        display:block;box-sizing:border-box;width:100%;padding:10px 4px;
-        background:var(--tv-soft);color:var(--tv-ink);border-radius:8px;font:inherit;
-        &:hover {background:var(--tv-selected)}
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 8px;
+      & > div {
+        width: auto;
+        margin: 0;
+        padding: 0;
+      }
+      & > .form-group {
+        grid-column: 1/-1;
+      }
+      & .clearfix,
+      &::before,
+      &::after {
+        display: none;
+      }
+      & :is(.twitter-share-button, .facebook-share-button) {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 10px 4px;
+        background: var(--tv-soft);
+        color: var(--tv-ink);
+        border-radius: 8px;
+        font: inherit;
+        &:hover {
+          background: var(--tv-selected);
+        }
       }
     }
   }
-  @media (prefers-reduced-motion:reduce) {
-    &, & * {animation:none!important;transition:none!important}
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    & * {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 }
-html[data-tv-reduce]:is([data-tv-view=native],:has(> body > dialog[data-team-view-home])) #pop-up-vue
-dialog.cmg-dialog[open]:is(.acknowledge-dialog,.achievement-reached-dialog) {
-  &, & * {animation:none!important;transition:none!important}
+html[data-tv-reduce]:is([data-tv-view='native'], :has(> body > dialog[data-team-view-home]))
+  #pop-up-vue
+  dialog.cmg-dialog[open]:is(.acknowledge-dialog, .achievement-reached-dialog) {
+  &,
+  & * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

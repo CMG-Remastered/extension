@@ -1,1 +1,1317 @@
-<!doctype html><html lang="en" data-tv-app data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CMG Remastered</title><link rel="stylesheet" href="design.css"><link rel="stylesheet" href="navigation.css"><script defer src="home.js"></script></head><body><div id="app"><div class="app-body cmg-shell"><header class="masthead topbar experience-header"><div class="masthead-inner"><a class="brand" data-view="home" href="#home" aria-label="CMG home"><img src="public/assets/cmg-logo.png" alt="CMG" loading="eager"></a><button id="current-game" class="game-context experience-game" data-action="game" aria-label="Choose game: Modern Warfare 4" aria-haspopup="dialog" aria-expanded="false"><span class="game-art-tile"><span aria-hidden="true">MW4</span><img src="public/assets/optimized/mw4-thumb.webp" alt="" loading="eager" decoding="async"></span><strong>Modern Warfare 4</strong><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><nav class="global-navigation" aria-label="Main navigation"><button class="nav-item active" data-view="home" aria-current="page"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"></path></svg><span>Home</span></button><button class="nav-item " data-view="arena"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 5v8l-8 5-8-5V8z"></path><path d="m4 8 8 5 8-5M12 13v8M8 5.5l8 5"></path></svg><span>Play</span></button><button class="nav-item " data-action="mobile-matches"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle><path d="M12 2v5m0 10v5M2 12h5m10 0h5"></path></svg><span>Matches</span></button><button class="nav-item " data-view="teams" aria-label="My teams"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 21v-3a6 6 0 0 1 12 0v3m1-16a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5"></path></svg><span>Teams</span></button><button class="nav-item " data-view="leaderboard"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9m8 11V4m8 16v-7"></path></svg><span>Rankings</span></button></nav><div class="top-actions"><button class="search-button" data-action="search" aria-label="Search CMG" title="Search CMG (Ctrl + K)"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg><kbd>⌘ K</kbd></button></div></div></header><main id="workspace" tabindex="-1" aria-labelledby="workspace-title"><section class="experience-dashboard"><section class="competition-desk home-play" aria-label="Your CMG competition"><div class="competition-desk-slate"><div class="competition-desk-index"><header class="competition-desk-context"><h1 id="workspace-title">Modern Warfare 4</h1></header><div class="competition-desk-arena-block"><button class="competition-desk-route is-primary" data-home-destination="arena" aria-label="Play Arena" data-view="arena"><span><strong>Arena</strong><small>Play with your party</small></span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></button><aside class="tv-recent"></aside></div><nav class="competition-desk-routes" aria-label="More competition options"><button class="competition-desk-route" data-home-destination="matchfinder" aria-label="Matchfinder: Cash and XP matches" data-home-match="cash"><span><strong>Cash + XP</strong><small>Matchfinder</small></span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></button><button class="competition-desk-route" data-home-destination="tournaments" aria-label="Tournaments" data-view="tournaments"><span><strong>Tournaments</strong><small>View the brackets</small></span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></button></nav></div><div class="competition-desk-art"><img src="public/assets/optimized/mw4-art.webp" alt="" fetchpriority="high" loading="eager"></div></div></section><div class="dashboard-shortcuts"><button class="dashboard-shortcut" data-view="cash"><span>Matchfinder<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></span><strong>Cash</strong><small>Head-to-head matches</small></button><button class="dashboard-shortcut" data-view="xp"><span>Matchfinder<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></span><strong>XP</strong><small>Play for ladder points</small></button><button class="dashboard-shortcut" data-view="tournaments"><span>Tournaments<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></span><strong>Brackets</strong><small>Browse all games</small></button><button class="dashboard-shortcut" data-view="leaderboard"><span>Rankings<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></span><strong>Ladders</strong><small>View leaderboards</small></button></div><div class="dashboard-bottom"><section class="dashboard-events"><header><h2>Tournaments</h2><button class="text-button" data-view="tournaments">All tournaments <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></button></header><button class="dashboard-event" data-directory="free-tournaments"><img src="public/assets/optimized/mw4-art.webp" alt="" loading="eager"><div><small>Tournaments</small><strong>Free entry</strong><span>Browse free tournaments</span></div><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button><button class="dashboard-event" data-directory="throwbacks"><img src="public/assets/optimized/mw4-art.webp" alt="" loading="eager"><div><small>Tournaments</small><strong>Throwbacks</strong><span>Browse classic titles</span></div><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></section><section class="dashboard-discover"><header><h2>Community</h2></header><div><button data-view="news" data-directory="articles"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg><span><strong>Around CMG</strong><small>Stories and game updates</small></span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></button><button data-view="support" data-directory="faq"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3v.1"></path></svg><span><strong>Get help</strong><small>Frequently asked questions</small></span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></button></div></section></div></section></main><footer class="cmg-footer"></footer><nav class="mobile-bottom-nav" aria-label="Mobile navigation"><button data-view="home" class="selected" aria-current="page"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"></path></svg><span>Home</span></button><button data-action="mobile-play" class=""><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 5v8l-8 5-8-5V8z"></path><path d="m4 8 8 5 8-5M12 13v8M8 5.5l8 5"></path></svg><span>Play</span></button><button data-action="mobile-matches" class=""><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle><path d="M12 2v5m0 10v5M2 12h5m10 0h5"></path></svg><span>Matches</span></button><button data-view="teams" class="" aria-label="My teams"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 21v-3a6 6 0 0 1 12 0v3m1-16a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5"></path></svg><span>Teams</span></button><button data-action="menu" aria-label="More" class="" aria-haspopup="dialog" aria-expanded="false" data-view="more"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span>More</span></button></nav></div></div><div id="overlay-root"></div><template id="picker"><div class="modal-backdrop"><section class="modal experience-dialog game-picker is-family-open" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1"><header class="dialog-header"><button class="icon-button modal-close" data-close="" aria-label="Close dialog"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button><h2 id="dialog-title" tabindex="-1">Choose your game</h2></header><div class="game-picker-heading"><p>Browse a family. Pick your title.</p><label class="picker-search"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg><input id="game-search" type="search" aria-label="Search games" placeholder="Search all 43 games" autocomplete="off"><kbd>/</kbd></label></div><div class="family-browser"><nav id="family-navigation" class="family-navigation" aria-label="Game families"><button class="family-choice" data-family="call-of-duty" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">MW4</span><img src="public/assets/optimized/mw4-thumb.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Call of Duty</strong><small>Modern Warfare, Black Ops &amp; Warzone</small></span><em>25</em><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button><button class="family-choice" data-family="fortnite" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Fo</span><img src="public/assets/optimized/fortnite-thumb.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Fortnite</strong><small>Battle Royale &amp; Zero Build</small></span><em>1</em><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button><button class="family-choice" data-family="rocket-league" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Ro</span><img src="public/assets/optimized/rocket-league-thumb.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Rocket League</strong><small>Car football</small></span><em>1</em><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button><button class="family-choice" data-family="sports" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Ma</span><img src="public/assets/optimized/madden27-thumb.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Sports</strong><small>Football, basketball &amp; baseball</small></span><em>5</em><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button><button class="family-choice selected" data-family="more-games" aria-pressed="true"><span class="game-art-tile"><span aria-hidden="true">Ma</span><img src="public/assets/optimized/catalog-79-thumb.webp" alt="" loading="lazy" decoding="async"></span><span><strong>More games</strong><small>Shooters, strategy &amp; more</small></span><em>11</em><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></nav><section class="family-pane" aria-label="Game titles"><div class="family-pane-heading"><button class="family-back" data-action="all-families"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>All games</button><div><h3 id="family-pane-title" tabindex="-1">More games</h3><span id="family-pane-count">11 titles</span></div></div><div id="game-results" class="game-title-grid"></div></section></div><div class="game-picker-foot"><span>43 games <i>·</i> Your team and match stay separate</span><span>CMG GAME LIBRARY</span></div></section></div></template><template id="cards"><button class="catalog-game is-current" data-game="mw4" aria-label="Choose Modern Warfare 4" aria-pressed="true"><span class="game-art-tile"><span aria-hidden="true">MW4</span><img src="public/assets/optimized/mw4-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Modern Warfare 4</strong><small>Selected</small></span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L20 5"></path></svg></button><button class="catalog-game " data-game="bo7" aria-label="Choose Black Ops 7" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">BO7</span><img src="public/assets/bo7-art.png" alt="" loading="lazy" decoding="async"></span><span><strong>Black Ops 7</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="warzone" aria-label="Choose Warzone" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Warzone</span><img src="public/assets/warzone-art.png" alt="" loading="lazy" decoding="async"></span><span><strong>Warzone</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="mw3" aria-label="Choose Modern Warfare 3" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">MW3</span><img src="public/assets/mw3-art.png" alt="" loading="lazy" decoding="async"></span><span><strong>Modern Warfare 3</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="bo6" aria-label="Choose Black Ops 6" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">BO6</span><img src="public/assets/bo6-art.png" alt="" loading="lazy" decoding="async"></span><span><strong>Black Ops 6</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="bo4" aria-label="Choose Black Ops 4" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">BO4</span><img src="public/assets/bo4-art.jpg" alt="" loading="lazy" decoding="async"></span><span><strong>Black Ops 4</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-85" aria-label="Choose Black Ops 7 Zombies" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Bl</span><img src="public/assets/optimized/catalog-85-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Black Ops 7 Zombies</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-52" aria-label="Choose Black Ops" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Bl</span><img src="public/assets/optimized/catalog-52-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Black Ops</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-4" aria-label="Choose Black Ops II" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Bl</span><img src="public/assets/optimized/catalog-4-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Black Ops II</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-15" aria-label="Choose WWII" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">WW</span><img src="public/assets/optimized/catalog-15-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>WWII</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-45" aria-label="Choose Vanguard" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Va</span><img src="public/assets/optimized/catalog-45-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Vanguard</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-36" aria-label="Choose Black Ops Cold War" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Bl</span><img src="public/assets/optimized/catalog-36-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Black Ops Cold War</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-10" aria-label="Choose Ghosts" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Gh</span><img src="public/assets/optimized/catalog-10-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Ghosts</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-12" aria-label="Choose Modern Warfare Remastered" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Mo</span><img src="public/assets/optimized/catalog-12-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Modern Warfare Remastered</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-5" aria-label="Choose Black Ops III" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Bl</span><img src="public/assets/optimized/catalog-5-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Black Ops III</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-14" aria-label="Choose Modern Warfare 3 (2011)" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Mo</span><img src="public/assets/optimized/catalog-14-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Modern Warfare 3 (2011)</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-13" aria-label="Choose Modern Warfare 2 (2009)" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Mo</span><img src="public/assets/optimized/catalog-13-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Modern Warfare 2 (2009)</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-30" aria-label="Choose Modern Warfare" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Mo</span><img src="public/assets/optimized/catalog-30-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Modern Warfare</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-11" aria-label="Choose Infinite Warfare" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">In</span><img src="public/assets/optimized/catalog-11-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Infinite Warfare</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-2" aria-label="Choose Advanced Warfare" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Ad</span><img src="public/assets/optimized/catalog-2-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Advanced Warfare</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-55" aria-label="Choose Modern Warfare 2" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Mo</span><img src="public/assets/optimized/catalog-55-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Modern Warfare 2</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-78" aria-label="Choose Black Ops 6 Zombies" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Bl</span><img src="public/assets/optimized/catalog-78-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Black Ops 6 Zombies</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-39" aria-label="Choose Black Ops Cold War Zombies" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Bl</span><img src="public/assets/optimized/catalog-39-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Black Ops Cold War Zombies</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-70" aria-label="Choose Warzone Mobile" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Wa</span><img src="public/assets/optimized/catalog-70-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Warzone Mobile</strong><small>Tournaments</small></span></button><button class="catalog-game " data-game="catalog-7" aria-label="Choose Blackout" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Bl</span><img src="public/assets/optimized/catalog-7-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Blackout</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="fortnite" aria-label="Choose Fortnite: Battle Royale" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Fo</span><img src="public/assets/optimized/fortnite-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Fortnite: Battle Royale</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="rocket-league" aria-label="Choose Rocket League" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Ro</span><img src="public/assets/optimized/rocket-league-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Rocket League</strong><small>Tournaments</small></span></button><button class="catalog-game " data-game="madden27" aria-label="Choose Madden 27" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Ma</span><img src="public/assets/optimized/madden27-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Madden 27</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="college-football-27" aria-label="Choose College Football 27" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Co</span><img src="public/assets/optimized/college-football-27-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>College Football 27</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-86" aria-label="Choose MLB The Show 26" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">ML</span><img src="public/assets/optimized/catalog-86-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>MLB The Show 26</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-77" aria-label="Choose FC 27" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">FC</span><img src="public/assets/optimized/catalog-77-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>FC 27</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-76" aria-label="Choose NBA 2K27" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">NB</span><img src="public/assets/optimized/catalog-76-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>NBA 2K27</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-50" aria-label="Choose Halo Infinite" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Ha</span><img src="public/assets/optimized/catalog-50-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Halo Infinite</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-79" aria-label="Choose Marvel Rivals" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Ma</span><img src="public/assets/optimized/catalog-79-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Marvel Rivals</strong><small>Tournaments</small></span></button><button class="catalog-game " data-game="catalog-34" aria-label="Choose Fall Guys: Ultimate Knockout" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Fa</span><img src="public/assets/optimized/catalog-34-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Fall Guys: Ultimate Knockout</strong><small>Tournaments</small></span></button><button class="catalog-game " data-game="catalog-32" aria-label="Choose Valorant" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Va</span><img src="public/assets/optimized/catalog-32-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Valorant</strong><small>Tournaments</small></span></button><button class="catalog-game " data-game="catalog-41" aria-label="Choose League of Legends" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Le</span><img src="public/assets/optimized/catalog-41-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>League of Legends</strong><small>Tournaments</small></span></button><button class="catalog-game " data-game="catalog-28" aria-label="Choose Gears 5" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Ge</span><img src="public/assets/optimized/catalog-28-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Gears 5</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-37" aria-label="Choose Rogue Company" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Ro</span><img src="public/assets/optimized/catalog-37-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Rogue Company</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-63" aria-label="Choose Clash Royale" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Cl</span><img src="public/assets/optimized/catalog-63-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Clash Royale</strong><small>Tournaments</small></span></button><button class="catalog-game " data-game="catalog-60" aria-label="Choose Penguin Paradise" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Pe</span><img src="public/assets/optimized/catalog-60-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Penguin Paradise</strong><small>Tournaments</small></span></button><button class="catalog-game " data-game="catalog-84" aria-label="Choose Battlefield 6: Redsec" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Ba</span><img src="public/assets/optimized/catalog-84-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Battlefield 6: Redsec</strong><small>Matchfinder · Tournaments</small></span></button><button class="catalog-game " data-game="catalog-1" aria-label="Choose Apex Legends" aria-pressed="false"><span class="game-art-tile"><span aria-hidden="true">Ap</span><img src="public/assets/optimized/catalog-1-art.webp" alt="" loading="lazy" decoding="async"></span><span><strong>Apex Legends</strong><small>Tournaments</small></span></button></template></body></html>
+<!doctype html>
+<html lang="en" data-tv-app data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CMG Remastered</title>
+    <link rel="stylesheet" href="design.css" />
+    <link rel="stylesheet" href="navigation.css" />
+    <script defer src="home.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <div class="app-body cmg-shell">
+        <header class="masthead topbar experience-header">
+          <div class="masthead-inner">
+            <a class="brand" data-view="home" href="#home" aria-label="CMG home"
+              ><img src="public/assets/cmg-logo.png" alt="CMG" loading="eager" /></a
+            ><button
+              id="current-game"
+              class="game-context experience-game"
+              data-action="game"
+              aria-label="Choose game: Modern Warfare 4"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+            >
+              <span class="game-art-tile"
+                ><span aria-hidden="true">MW4</span
+                ><img
+                  src="public/assets/optimized/mw4-thumb.webp"
+                  alt=""
+                  loading="eager"
+                  decoding="async" /></span
+              ><strong>Modern Warfare 4</strong
+              ><svg
+                class="icon "
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <nav class="global-navigation" aria-label="Main navigation">
+              <button class="nav-item active" data-view="home" aria-current="page">
+                <svg
+                  class="icon "
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"></path></svg
+                ><span>Home</span></button
+              ><button class="nav-item " data-view="arena">
+                <svg
+                  class="icon "
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m12 3 8 5v8l-8 5-8-5V8z"></path>
+                  <path d="m4 8 8 5 8-5M12 13v8M8 5.5l8 5"></path></svg
+                ><span>Play</span></button
+              ><button class="nav-item " data-action="mobile-matches">
+                <svg
+                  class="icon "
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="7"></circle>
+                  <path d="M12 2v5m0 10v5M2 12h5m10 0h5"></path></svg
+                ><span>Matches</span></button
+              ><button class="nav-item " data-view="teams" aria-label="My teams">
+                <svg
+                  class="icon "
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="9" cy="8" r="3"></circle>
+                  <path
+                    d="M3 21v-3a6 6 0 0 1 12 0v3m1-16a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5"
+                  ></path></svg
+                ><span>Teams</span></button
+              ><button class="nav-item " data-view="leaderboard">
+                <svg
+                  class="icon "
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 20V9m8 11V4m8 16v-7"></path></svg
+                ><span>Rankings</span>
+              </button>
+            </nav>
+            <div class="top-actions">
+              <button
+                class="search-button"
+                data-action="search"
+                aria-label="Search CMG"
+                title="Search CMG (Ctrl + K)"
+              >
+                <svg
+                  class="icon "
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                  <path d="m16 16 5 5"></path></svg
+                ><kbd>⌘ K</kbd>
+              </button>
+            </div>
+          </div>
+        </header>
+        <main id="workspace" tabindex="-1" aria-labelledby="workspace-title">
+          <section class="experience-dashboard">
+            <section class="competition-desk home-play" aria-label="Your CMG competition">
+              <div class="competition-desk-slate">
+                <div class="competition-desk-index">
+                  <header class="competition-desk-context">
+                    <h1 id="workspace-title">Modern Warfare 4</h1>
+                  </header>
+                  <div class="competition-desk-arena-block">
+                    <button
+                      class="competition-desk-route is-primary"
+                      data-home-destination="arena"
+                      aria-label="Play Arena"
+                      data-view="arena"
+                    >
+                      <span><strong>Arena</strong><small>Play with your party</small></span
+                      ><svg
+                        class="icon "
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M4 12h16m-6-6 6 6-6 6"></path>
+                      </svg>
+                    </button>
+                    <aside class="tv-recent"></aside>
+                  </div>
+                  <nav class="competition-desk-routes" aria-label="More competition options">
+                    <button
+                      class="competition-desk-route"
+                      data-home-destination="matchfinder"
+                      aria-label="Matchfinder: Cash and XP matches"
+                      data-home-match="cash"
+                    >
+                      <span><strong>Cash + XP</strong><small>Matchfinder</small></span
+                      ><svg
+                        class="icon "
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M4 12h16m-6-6 6 6-6 6"></path>
+                      </svg></button
+                    ><button
+                      class="competition-desk-route"
+                      data-home-destination="tournaments"
+                      aria-label="Tournaments"
+                      data-view="tournaments"
+                    >
+                      <span><strong>Tournaments</strong><small>View the brackets</small></span
+                      ><svg
+                        class="icon "
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M4 12h16m-6-6 6 6-6 6"></path>
+                      </svg>
+                    </button>
+                  </nav>
+                </div>
+                <div class="competition-desk-art">
+                  <img
+                    src="public/assets/optimized/mw4-art.webp"
+                    alt=""
+                    fetchpriority="high"
+                    loading="eager"
+                  />
+                </div>
+              </div>
+            </section>
+            <div class="dashboard-shortcuts">
+              <button class="dashboard-shortcut" data-view="cash">
+                <span
+                  >Matchfinder<svg
+                    class="icon "
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-6-6 6 6-6 6"></path></svg></span
+                ><strong>Cash</strong><small>Head-to-head matches</small></button
+              ><button class="dashboard-shortcut" data-view="xp">
+                <span
+                  >Matchfinder<svg
+                    class="icon "
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-6-6 6 6-6 6"></path></svg></span
+                ><strong>XP</strong><small>Play for ladder points</small></button
+              ><button class="dashboard-shortcut" data-view="tournaments">
+                <span
+                  >Tournaments<svg
+                    class="icon "
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-6-6 6 6-6 6"></path></svg></span
+                ><strong>Brackets</strong><small>Browse all games</small></button
+              ><button class="dashboard-shortcut" data-view="leaderboard">
+                <span
+                  >Rankings<svg
+                    class="icon "
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-6-6 6 6-6 6"></path></svg></span
+                ><strong>Ladders</strong><small>View leaderboards</small>
+              </button>
+            </div>
+            <div class="dashboard-bottom">
+              <section class="dashboard-events">
+                <header>
+                  <h2>Tournaments</h2>
+                  <button class="text-button" data-view="tournaments">
+                    All tournaments
+                    <svg
+                      class="icon "
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 12h16m-6-6 6 6-6 6"></path>
+                    </svg>
+                  </button>
+                </header>
+                <button class="dashboard-event" data-directory="free-tournaments">
+                  <img src="public/assets/optimized/mw4-art.webp" alt="" loading="eager" />
+                  <div>
+                    <small>Tournaments</small><strong>Free entry</strong
+                    ><span>Browse free tournaments</span>
+                  </div>
+                  <svg
+                    class="icon "
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 5 7 7-7 7"></path>
+                  </svg></button
+                ><button class="dashboard-event" data-directory="throwbacks">
+                  <img src="public/assets/optimized/mw4-art.webp" alt="" loading="eager" />
+                  <div>
+                    <small>Tournaments</small><strong>Throwbacks</strong
+                    ><span>Browse classic titles</span>
+                  </div>
+                  <svg
+                    class="icon "
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </section>
+              <section class="dashboard-discover">
+                <header><h2>Community</h2></header>
+                <div>
+                  <button data-view="news" data-directory="articles">
+                    <svg
+                      class="icon "
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+                      <path d="M3 12h18"></path></svg
+                    ><span><strong>Around CMG</strong><small>Stories and game updates</small></span
+                    ><svg
+                      class="icon "
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 12h16m-6-6 6 6-6 6"></path>
+                    </svg></button
+                  ><button data-view="support" data-directory="faq">
+                    <svg
+                      class="icon "
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3v.1"></path></svg
+                    ><span><strong>Get help</strong><small>Frequently asked questions</small></span
+                    ><svg
+                      class="icon "
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 12h16m-6-6 6 6-6 6"></path>
+                    </svg>
+                  </button>
+                </div>
+              </section>
+            </div>
+          </section>
+        </main>
+        <footer class="cmg-footer"></footer>
+        <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+          <button data-view="home" class="selected" aria-current="page">
+            <svg
+              class="icon "
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"></path></svg
+            ><span>Home</span></button
+          ><button data-action="mobile-play" class="">
+            <svg
+              class="icon "
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m12 3 8 5v8l-8 5-8-5V8z"></path>
+              <path d="m4 8 8 5 8-5M12 13v8M8 5.5l8 5"></path></svg
+            ><span>Play</span></button
+          ><button data-action="mobile-matches" class="">
+            <svg
+              class="icon "
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="7"></circle>
+              <path d="M12 2v5m0 10v5M2 12h5m10 0h5"></path></svg
+            ><span>Matches</span></button
+          ><button data-view="teams" class="" aria-label="My teams">
+            <svg
+              class="icon "
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="9" cy="8" r="3"></circle>
+              <path d="M3 21v-3a6 6 0 0 1 12 0v3m1-16a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5"></path></svg
+            ><span>Teams</span></button
+          ><button
+            data-action="menu"
+            aria-label="More"
+            class=""
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            data-view="more"
+          >
+            <svg
+              class="icon "
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16"></path></svg
+            ><span>More</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+    <div id="overlay-root"></div>
+    <template id="picker"
+      ><div class="modal-backdrop">
+        <section
+          class="modal experience-dialog game-picker is-family-open"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dialog-title"
+          tabindex="-1"
+        >
+          <header class="dialog-header">
+            <button class="icon-button modal-close" data-close="" aria-label="Close dialog">
+              <svg
+                class="icon "
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m6 6 12 12M6 18 18 6"></path>
+              </svg>
+            </button>
+            <h2 id="dialog-title" tabindex="-1">Choose your game</h2>
+          </header>
+          <div class="game-picker-heading">
+            <p>Browse a family. Pick your title.</p>
+            <label class="picker-search"
+              ><svg
+                class="icon "
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                <path d="m16 16 5 5"></path></svg
+              ><input
+                id="game-search"
+                type="search"
+                aria-label="Search games"
+                placeholder="Search all 43 games"
+                autocomplete="off"
+              /><kbd>/</kbd></label
+            >
+          </div>
+          <div class="family-browser">
+            <nav id="family-navigation" class="family-navigation" aria-label="Game families">
+              <button class="family-choice" data-family="call-of-duty" aria-pressed="false">
+                <span class="game-art-tile"
+                  ><span aria-hidden="true">MW4</span
+                  ><img
+                    src="public/assets/optimized/mw4-thumb.webp"
+                    alt=""
+                    loading="lazy"
+                    decoding="async" /></span
+                ><span
+                  ><strong>Call of Duty</strong
+                  ><small>Modern Warfare, Black Ops &amp; Warzone</small></span
+                ><em>25</em
+                ><svg
+                  class="icon "
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 5 7 7-7 7"></path>
+                </svg></button
+              ><button class="family-choice" data-family="fortnite" aria-pressed="false">
+                <span class="game-art-tile"
+                  ><span aria-hidden="true">Fo</span
+                  ><img
+                    src="public/assets/optimized/fortnite-thumb.webp"
+                    alt=""
+                    loading="lazy"
+                    decoding="async" /></span
+                ><span><strong>Fortnite</strong><small>Battle Royale &amp; Zero Build</small></span
+                ><em>1</em
+                ><svg
+                  class="icon "
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 5 7 7-7 7"></path>
+                </svg></button
+              ><button class="family-choice" data-family="rocket-league" aria-pressed="false">
+                <span class="game-art-tile"
+                  ><span aria-hidden="true">Ro</span
+                  ><img
+                    src="public/assets/optimized/rocket-league-thumb.webp"
+                    alt=""
+                    loading="lazy"
+                    decoding="async" /></span
+                ><span><strong>Rocket League</strong><small>Car football</small></span
+                ><em>1</em
+                ><svg
+                  class="icon "
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 5 7 7-7 7"></path>
+                </svg></button
+              ><button class="family-choice" data-family="sports" aria-pressed="false">
+                <span class="game-art-tile"
+                  ><span aria-hidden="true">Ma</span
+                  ><img
+                    src="public/assets/optimized/madden27-thumb.webp"
+                    alt=""
+                    loading="lazy"
+                    decoding="async" /></span
+                ><span
+                  ><strong>Sports</strong><small>Football, basketball &amp; baseball</small></span
+                ><em>5</em
+                ><svg
+                  class="icon "
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 5 7 7-7 7"></path>
+                </svg></button
+              ><button class="family-choice selected" data-family="more-games" aria-pressed="true">
+                <span class="game-art-tile"
+                  ><span aria-hidden="true">Ma</span
+                  ><img
+                    src="public/assets/optimized/catalog-79-thumb.webp"
+                    alt=""
+                    loading="lazy"
+                    decoding="async" /></span
+                ><span><strong>More games</strong><small>Shooters, strategy &amp; more</small></span
+                ><em>11</em
+                ><svg
+                  class="icon "
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 5 7 7-7 7"></path>
+                </svg>
+              </button>
+            </nav>
+            <section class="family-pane" aria-label="Game titles">
+              <div class="family-pane-heading">
+                <button class="family-back" data-action="all-families">
+                  <svg
+                    class="icon "
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 5 7 7-7 7"></path></svg
+                  >All games
+                </button>
+                <div>
+                  <h3 id="family-pane-title" tabindex="-1">More games</h3>
+                  <span id="family-pane-count">11 titles</span>
+                </div>
+              </div>
+              <div id="game-results" class="game-title-grid"></div>
+            </section>
+          </div>
+          <div class="game-picker-foot">
+            <span>43 games <i>·</i> Your team and match stay separate</span
+            ><span>CMG GAME LIBRARY</span>
+          </div>
+        </section>
+      </div></template
+    ><template id="cards"
+      ><button
+        class="catalog-game is-current"
+        data-game="mw4"
+        aria-label="Choose Modern Warfare 4"
+        aria-pressed="true"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">MW4</span
+          ><img
+            src="public/assets/optimized/mw4-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Modern Warfare 4</strong><small>Selected</small></span
+        ><svg
+          class="icon "
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m5 12 4 4L20 5"></path>
+        </svg></button
+      ><button
+        class="catalog-game "
+        data-game="bo7"
+        aria-label="Choose Black Ops 7"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">BO7</span
+          ><img src="public/assets/bo7-art.png" alt="" loading="lazy" decoding="async" /></span
+        ><span><strong>Black Ops 7</strong><small>Matchfinder · Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="warzone"
+        aria-label="Choose Warzone"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Warzone</span
+          ><img src="public/assets/warzone-art.png" alt="" loading="lazy" decoding="async" /></span
+        ><span><strong>Warzone</strong><small>Matchfinder · Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="mw3"
+        aria-label="Choose Modern Warfare 3"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">MW3</span
+          ><img src="public/assets/mw3-art.png" alt="" loading="lazy" decoding="async" /></span
+        ><span
+          ><strong>Modern Warfare 3</strong><small>Matchfinder · Tournaments</small></span
+        ></button
+      ><button
+        class="catalog-game "
+        data-game="bo6"
+        aria-label="Choose Black Ops 6"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">BO6</span
+          ><img src="public/assets/bo6-art.png" alt="" loading="lazy" decoding="async" /></span
+        ><span><strong>Black Ops 6</strong><small>Matchfinder · Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="bo4"
+        aria-label="Choose Black Ops 4"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">BO4</span
+          ><img src="public/assets/bo4-art.jpg" alt="" loading="lazy" decoding="async" /></span
+        ><span><strong>Black Ops 4</strong><small>Matchfinder · Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-85"
+        aria-label="Choose Black Ops 7 Zombies"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Bl</span
+          ><img
+            src="public/assets/optimized/catalog-85-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span
+          ><strong>Black Ops 7 Zombies</strong><small>Matchfinder · Tournaments</small></span
+        ></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-52"
+        aria-label="Choose Black Ops"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Bl</span
+          ><img
+            src="public/assets/optimized/catalog-52-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Black Ops</strong><small>Matchfinder · Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-4"
+        aria-label="Choose Black Ops II"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Bl</span
+          ><img
+            src="public/assets/optimized/catalog-4-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Black Ops II</strong><small>Matchfinder · Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-15"
+        aria-label="Choose WWII"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">WW</span
+          ><img
+            src="public/assets/optimized/catalog-15-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>WWII</strong><small>Matchfinder · Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-45"
+        aria-label="Choose Vanguard"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Va</span
+          ><img
+            src="public/assets/optimized/catalog-45-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Vanguard</strong><small>Matchfinder · Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-36"
+        aria-label="Choose Black Ops Cold War"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Bl</span
+          ><img
+            src="public/assets/optimized/catalog-36-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span
+          ><strong>Black Ops Cold War</strong><small>Matchfinder · Tournaments</small></span
+        ></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-10"
+        aria-label="Choose Ghosts"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Gh</span
+          ><img
+            src="public/assets/optimized/catalog-10-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Ghosts</strong><small>Matchfinder · Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-12"
+        aria-label="Choose Modern Warfare Remastered"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Mo</span
+          ><img
+            src="public/assets/optimized/catalog-12-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span
+          ><strong>Modern Warfare Remastered</strong><small>Matchfinder · Tournaments</small></span
+        ></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-5"
+        aria-label="Choose Black Ops III"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Bl</span
+          ><img
+            src="public/assets/optimized/catalog-5-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Black Ops III</strong><small>Matchfinder · Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-14"
+        aria-label="Choose Modern Warfare 3 (2011)"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Mo</span
+          ><img
+            src="public/assets/optimized/catalog-14-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span
+          ><strong>Modern Warfare 3 (2011)</strong><small>Matchfinder · Tournaments</small></span
+        ></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-13"
+        aria-label="Choose Modern Warfare 2 (2009)"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Mo</span
+          ><img
+            src="public/assets/optimized/catalog-13-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span
+          ><strong>Modern Warfare 2 (2009)</strong><small>Matchfinder · Tournaments</small></span
+        ></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-30"
+        aria-label="Choose Modern Warfare"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Mo</span
+          ><img
+            src="public/assets/optimized/catalog-30-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span
+          ><strong>Modern Warfare</strong><small>Matchfinder · Tournaments</small></span
+        ></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-11"
+        aria-label="Choose Infinite Warfare"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">In</span
+          ><img
+            src="public/assets/optimized/catalog-11-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span
+          ><strong>Infinite Warfare</strong><small>Matchfinder · Tournaments</small></span
+        ></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-2"
+        aria-label="Choose Advanced Warfare"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Ad</span
+          ><img
+            src="public/assets/optimized/catalog-2-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span
+          ><strong>Advanced Warfare</strong><small>Matchfinder · Tournaments</small></span
+        ></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-55"
+        aria-label="Choose Modern Warfare 2"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Mo</span
+          ><img
+            src="public/assets/optimized/catalog-55-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span
+          ><strong>Modern Warfare 2</strong><small>Matchfinder · Tournaments</small></span
+        ></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-78"
+        aria-label="Choose Black Ops 6 Zombies"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Bl</span
+          ><img
+            src="public/assets/optimized/catalog-78-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span
+          ><strong>Black Ops 6 Zombies</strong><small>Matchfinder · Tournaments</small></span
+        ></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-39"
+        aria-label="Choose Black Ops Cold War Zombies"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Bl</span
+          ><img
+            src="public/assets/optimized/catalog-39-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span
+          ><strong>Black Ops Cold War Zombies</strong><small>Matchfinder · Tournaments</small></span
+        ></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-70"
+        aria-label="Choose Warzone Mobile"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Wa</span
+          ><img
+            src="public/assets/optimized/catalog-70-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Warzone Mobile</strong><small>Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-7"
+        aria-label="Choose Blackout"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Bl</span
+          ><img
+            src="public/assets/optimized/catalog-7-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Blackout</strong><small>Matchfinder · Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="fortnite"
+        aria-label="Choose Fortnite: Battle Royale"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Fo</span
+          ><img
+            src="public/assets/optimized/fortnite-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span
+          ><strong>Fortnite: Battle Royale</strong><small>Matchfinder · Tournaments</small></span
+        ></button
+      ><button
+        class="catalog-game "
+        data-game="rocket-league"
+        aria-label="Choose Rocket League"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Ro</span
+          ><img
+            src="public/assets/optimized/rocket-league-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Rocket League</strong><small>Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="madden27"
+        aria-label="Choose Madden 27"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Ma</span
+          ><img
+            src="public/assets/optimized/madden27-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Madden 27</strong><small>Matchfinder · Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="college-football-27"
+        aria-label="Choose College Football 27"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Co</span
+          ><img
+            src="public/assets/optimized/college-football-27-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span
+          ><strong>College Football 27</strong><small>Matchfinder · Tournaments</small></span
+        ></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-86"
+        aria-label="Choose MLB The Show 26"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">ML</span
+          ><img
+            src="public/assets/optimized/catalog-86-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span
+          ><strong>MLB The Show 26</strong><small>Matchfinder · Tournaments</small></span
+        ></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-77"
+        aria-label="Choose FC 27"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">FC</span
+          ><img
+            src="public/assets/optimized/catalog-77-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>FC 27</strong><small>Matchfinder · Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-76"
+        aria-label="Choose NBA 2K27"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">NB</span
+          ><img
+            src="public/assets/optimized/catalog-76-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>NBA 2K27</strong><small>Matchfinder · Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-50"
+        aria-label="Choose Halo Infinite"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Ha</span
+          ><img
+            src="public/assets/optimized/catalog-50-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Halo Infinite</strong><small>Matchfinder · Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-79"
+        aria-label="Choose Marvel Rivals"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Ma</span
+          ><img
+            src="public/assets/optimized/catalog-79-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Marvel Rivals</strong><small>Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-34"
+        aria-label="Choose Fall Guys: Ultimate Knockout"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Fa</span
+          ><img
+            src="public/assets/optimized/catalog-34-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span
+          ><strong>Fall Guys: Ultimate Knockout</strong><small>Tournaments</small></span
+        ></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-32"
+        aria-label="Choose Valorant"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Va</span
+          ><img
+            src="public/assets/optimized/catalog-32-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Valorant</strong><small>Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-41"
+        aria-label="Choose League of Legends"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Le</span
+          ><img
+            src="public/assets/optimized/catalog-41-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>League of Legends</strong><small>Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-28"
+        aria-label="Choose Gears 5"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Ge</span
+          ><img
+            src="public/assets/optimized/catalog-28-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Gears 5</strong><small>Matchfinder · Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-37"
+        aria-label="Choose Rogue Company"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Ro</span
+          ><img
+            src="public/assets/optimized/catalog-37-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Rogue Company</strong><small>Matchfinder · Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-63"
+        aria-label="Choose Clash Royale"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Cl</span
+          ><img
+            src="public/assets/optimized/catalog-63-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Clash Royale</strong><small>Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-60"
+        aria-label="Choose Penguin Paradise"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Pe</span
+          ><img
+            src="public/assets/optimized/catalog-60-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Penguin Paradise</strong><small>Tournaments</small></span></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-84"
+        aria-label="Choose Battlefield 6: Redsec"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Ba</span
+          ><img
+            src="public/assets/optimized/catalog-84-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span
+          ><strong>Battlefield 6: Redsec</strong><small>Matchfinder · Tournaments</small></span
+        ></button
+      ><button
+        class="catalog-game "
+        data-game="catalog-1"
+        aria-label="Choose Apex Legends"
+        aria-pressed="false"
+      >
+        <span class="game-art-tile"
+          ><span aria-hidden="true">Ap</span
+          ><img
+            src="public/assets/optimized/catalog-1-art.webp"
+            alt=""
+            loading="lazy"
+            decoding="async" /></span
+        ><span><strong>Apex Legends</strong><small>Tournaments</small></span>
+      </button></template
+    >
+  </body>
+</html>

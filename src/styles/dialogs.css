@@ -1,118 +1,287 @@
 /* CMG mounts the same confirmation in several page components. Match its
    structure, including the optional popup wrapper, without moving form fields,
    replacing click handlers or overriding the dialog's open/closed state. */
-html:is([data-tv-view=native],:has(> body > dialog[data-team-view-home]))
-dialog[open]:is(.cmg-dialog.standard-dialog,.skill-play-dialog):not(
-  [data-tv-match-dialog],[data-tv-promo],.map-veto-dialog,.statistics-reset-dialog,
-  .achievement-reached-dialog,[aria-labelledby=skill-play-ready-title],
-  .tipalti-dialog,.masspay-form-dialog,.authorize-form-dialog,.request-tax-form-dialog,
-  :has(iframe),#chat-component[data-tv-panel=chat] [class*="escalate-"][class*="-confirmation-dialog"]
-) {
-  --tv-dialog-inset:clamp(16px,4vw,24px);
-  --tv-dialog-width:520px;
-  --tv-dialog-font:"TV Instrument",system-ui,sans-serif;
-  position:fixed;inset:0;margin:auto;padding:0;box-sizing:border-box;
-  width:var(--tv-dialog-width);max-width:calc(100vw - 32px);min-width:0;
-  height:fit-content;min-height:0;max-height:calc(100dvh - 32px);
-  overflow:auto;overscroll-behavior:contain;scroll-padding-block:12px;
-  font:480 15px/1.5 var(--tv-dialog-font);letter-spacing:normal;text-transform:none;
-  white-space:normal;overflow-wrap:anywhere;text-align:start;
-  color:var(--tv-ink);background:var(--tv-panel);border:var(--tv-border);border-radius:14px;
-  box-shadow:0 18px 64px #0004;
-  &::backdrop {background:light-dark(#121c18a8,#060807b8)}
-  &:not(:modal) {box-shadow:0 0 0 100vmax #060a0899,0 16px 60px #0004}
-  &:has(.dialog-content :is(table,textarea,.mdl-textfield,.form-row)) {--tv-dialog-width:600px}
-  & > .popup-container {padding:0;max-height:none;width:100%;min-width:0;flex:none;background:transparent}
-  & :is(.dialog-title,.dialog-content,.dialog-actions) {box-sizing:border-box;flex:none}
+html:is([data-tv-view='native'], :has(> body > dialog[data-team-view-home]))
+  dialog[open]:is(.cmg-dialog.standard-dialog, .skill-play-dialog):not(
+    [data-tv-match-dialog],
+    [data-tv-promo],
+    .map-veto-dialog,
+    .statistics-reset-dialog,
+    .achievement-reached-dialog,
+    [aria-labelledby='skill-play-ready-title'],
+    .tipalti-dialog,
+    .masspay-form-dialog,
+    .authorize-form-dialog,
+    .request-tax-form-dialog,
+    :has(iframe),
+    #chat-component[data-tv-panel='chat'] [class*='escalate-'][class*='-confirmation-dialog']
+  ) {
+  --tv-dialog-inset: clamp(16px, 4vw, 24px);
+  --tv-dialog-width: 520px;
+  --tv-dialog-font: 'TV Instrument', system-ui, sans-serif;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  box-sizing: border-box;
+  width: var(--tv-dialog-width);
+  max-width: calc(100vw - 32px);
+  min-width: 0;
+  height: fit-content;
+  min-height: 0;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 12px;
+  font: 480 15px/1.5 var(--tv-dialog-font);
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+  color: var(--tv-ink);
+  background: var(--tv-panel);
+  border: var(--tv-border);
+  border-radius: 14px;
+  box-shadow: 0 18px 64px #0004;
+  &::backdrop {
+    background: light-dark(#121c18a8, #060807b8);
+  }
+  &:not(:modal) {
+    box-shadow:
+      0 0 0 100vmax #060a0899,
+      0 16px 60px #0004;
+  }
+  &:has(.dialog-content :is(table, textarea, .mdl-textfield, .form-row)) {
+    --tv-dialog-width: 600px;
+  }
+  & > .popup-container {
+    padding: 0;
+    max-height: none;
+    width: 100%;
+    min-width: 0;
+    flex: none;
+    background: transparent;
+  }
+  & :is(.dialog-title, .dialog-content, .dialog-actions) {
+    box-sizing: border-box;
+    flex: none;
+  }
   & .dialog-title {
-    color:var(--tv-ink);font:640 24px/1.2 var(--tv-dialog-font);text-wrap:balance;
-    letter-spacing:-.028em;text-align:start;text-transform:none;
-    padding:var(--tv-dialog-inset) var(--tv-dialog-inset) 0;margin:0;
-    &.small-title,& + .dialog-title {font-size:16px;letter-spacing:0;padding-top:10px}
+    color: var(--tv-ink);
+    font: 640 24px/1.2 var(--tv-dialog-font);
+    text-wrap: balance;
+    letter-spacing: -0.028em;
+    text-align: start;
+    text-transform: none;
+    padding: var(--tv-dialog-inset) var(--tv-dialog-inset) 0;
+    margin: 0;
+    &.small-title,
+    & + .dialog-title {
+      font-size: 16px;
+      letter-spacing: 0;
+      padding-top: 10px;
+    }
   }
   & .dialog-content {
-    height:auto;min-height:0;max-height:none;overflow:visible;
-    padding:12px var(--tv-dialog-inset) 0;margin:0;color:var(--tv-muted);font:inherit;text-align:start;
-    &:last-child {padding-bottom:var(--tv-dialog-inset)}
-    & > :is(p,.text-center,.dialog-paragraph) {
-      font:inherit;text-align:start;white-space:normal;padding:0;margin:0;text-wrap:pretty;
-      &:not(.text-danger,.text-success,.error-text) {color:inherit}
-      & + p {margin-top:10px}
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    padding: 12px var(--tv-dialog-inset) 0;
+    margin: 0;
+    color: var(--tv-muted);
+    font: inherit;
+    text-align: start;
+    &:last-child {
+      padding-bottom: var(--tv-dialog-inset);
     }
-    & img {max-width:100%}
+    & > :is(p, .text-center, .dialog-paragraph) {
+      font: inherit;
+      text-align: start;
+      white-space: normal;
+      padding: 0;
+      margin: 0;
+      text-wrap: pretty;
+      &:not(.text-danger, .text-success, .error-text) {
+        color: inherit;
+      }
+      & + p {
+        margin-top: 10px;
+      }
+    }
+    & img {
+      max-width: 100%;
+    }
   }
   & .dialog-actions:not([hidden]) {
     /* The site lists the primary action first and places it on the right. */
-    display:flex;flex-flow:row-reverse wrap;align-items:center;justify-content:flex-start;
-    position:static;gap:8px;width:100%;height:auto;min-height:0;
-    padding:var(--tv-dialog-inset);margin:0;background:none;border:0;
-    & > div {min-width:0;margin:0;padding:0;width:auto;border:0;flex:0 1 auto}
-    & > :is(.col-12,.width-100) {width:100%}
-    & :is(button,.dialog-confirm-button,a.mdl-button) {
-      box-sizing:border-box;min-height:44px;height:auto;min-width:min(88px,100%);max-width:100%;
-      width:auto;margin:0;padding:10px 16px;background:var(--tv-soft);color:var(--tv-ink);
-      border:1px solid transparent;border-radius:8px;box-shadow:none;
-      font:600 15px/1.35 var(--tv-dialog-font);letter-spacing:0;text-align:center;
-      white-space:normal;overflow-wrap:anywhere;text-transform:none;text-decoration:none;
-      &:is(:enabled,a[href]):not([aria-disabled=true]):hover {background:var(--tv-menu-hover)}
-      &:is(:disabled,[aria-disabled=true]) {opacity:.58;cursor:not-allowed}
-      &:is(.dark-button-danger,.button-danger) {color:var(--tv-negative)}
+    display: flex;
+    flex-flow: row-reverse wrap;
+    align-items: center;
+    justify-content: flex-start;
+    position: static;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: var(--tv-dialog-inset);
+    margin: 0;
+    background: none;
+    border: 0;
+    & > div {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      width: auto;
+      border: 0;
+      flex: 0 1 auto;
     }
-    & > :is(.col-12,.width-100) :is(button,a.mdl-button) {width:100%}
-    & > :first-child :is(.dark-button-primary,.dialog-confirm-button):enabled {
-      color:var(--tv-on-accent);background:var(--tv-accent);
+    & > :is(.col-12, .width-100) {
+      width: 100%;
+    }
+    & :is(button, .dialog-confirm-button, a.mdl-button) {
+      box-sizing: border-box;
+      min-height: 44px;
+      height: auto;
+      min-width: min(88px, 100%);
+      max-width: 100%;
+      width: auto;
+      margin: 0;
+      padding: 10px 16px;
+      background: var(--tv-soft);
+      color: var(--tv-ink);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      box-shadow: none;
+      font: 600 15px/1.35 var(--tv-dialog-font);
+      letter-spacing: 0;
+      text-align: center;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-transform: none;
+      text-decoration: none;
+      &:is(:enabled, a[href]):not([aria-disabled='true']):hover {
+        background: var(--tv-menu-hover);
+      }
+      &:is(:disabled, [aria-disabled='true']) {
+        opacity: 0.58;
+        cursor: not-allowed;
+      }
+      &:is(.dark-button-danger, .button-danger) {
+        color: var(--tv-negative);
+      }
+    }
+    & > :is(.col-12, .width-100) :is(button, a.mdl-button) {
+      width: 100%;
+    }
+    & > :first-child :is(.dark-button-primary, .dialog-confirm-button):enabled {
+      color: var(--tv-on-accent);
+      background: var(--tv-accent);
     }
   }
-  & :is(a,button,input,select,textarea,[tabindex]):focus-visible {
-    outline:2px solid var(--tv-focus);outline-offset:2px;
+  & :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--tv-focus);
+    outline-offset: 2px;
   }
   /* Distinguish the two otherwise identical button pairs by CMG's action
      identifier, never by a player's name or the localized confirmation text. */
-  &:is(#skill-play-party-confirmation,[aria-labelledby=skill-play-party-confirmation-title],
-      [aria-labelledby=skill-play-invitation-title],.remove-friend-dialog,.finalize-live-support-chat-dialog,
-      :has(form input[type=hidden][name=action]:is([value=leaveteam],[value=leaveteams],
-        [value=deleteteam],[value=deleteteams],[value=disband_leave_teams],[value=deletemem],
-        [value=tournament_leave_team]))) {
-    --tv-dialog-width:448px;
-    --action-ink:light-dark(#fff,#2b0e12);
-    --action-fill:light-dark(#a7253c,#ff9c9c);
-    --action-icon:url("tv-icon:party-exit");
-    &[aria-labelledby=skill-play-invitation-title] {
-      --action-fill:var(--tv-accent);--action-ink:var(--tv-on-accent);--action-icon:url("tv-icon:invite");
+  &:is(
+    #skill-play-party-confirmation,
+    [aria-labelledby='skill-play-party-confirmation-title'],
+    [aria-labelledby='skill-play-invitation-title'],
+    .remove-friend-dialog,
+    .finalize-live-support-chat-dialog,
+    :has(
+      form
+        input[type='hidden'][name='action']:is(
+          [value='leaveteam'],
+          [value='leaveteams'],
+          [value='deleteteam'],
+          [value='deleteteams'],
+          [value='disband_leave_teams'],
+          [value='deletemem'],
+          [value='tournament_leave_team']
+        )
+    )
+  ) {
+    --tv-dialog-width: 448px;
+    --action-ink: light-dark(#fff, #2b0e12);
+    --action-fill: light-dark(#a7253c, #ff9c9c);
+    --action-icon: url('tv-icon:party-exit');
+    &[aria-labelledby='skill-play-invitation-title'] {
+      --action-fill: var(--tv-accent);
+      --action-ink: var(--tv-on-accent);
+      --action-icon: url('tv-icon:invite');
     }
     & .dialog-title:not([hidden]) {
-      display:flex;gap:12px;align-items:center;
+      display: flex;
+      gap: 12px;
+      align-items: center;
       &::before {
-        content:"";flex:none;width:26px;height:26px;background:var(--action-fill);
-        mask:var(--action-icon) center/contain no-repeat;
+        content: '';
+        flex: none;
+        width: 26px;
+        height: 26px;
+        background: var(--action-fill);
+        mask: var(--action-icon) center/contain no-repeat;
       }
     }
-    & .dialog-content {padding-top:14px;padding-bottom:0;margin-bottom:0;font-size:16px}
+    & .dialog-content {
+      padding-top: 14px;
+      padding-bottom: 0;
+      margin-bottom: 0;
+      font-size: 16px;
+    }
     & .dialog-actions {
-      & > div {flex:1 1 112px}
-      & button {width:100%;padding-inline:10px;border:1px solid var(--tv-control-line);color:var(--tv-ink);background:none}
-      & > :first-child:not(:only-child) :is(button,.dialog-confirm-button) {
-        color:var(--action-ink);background:var(--action-fill);border-color:transparent;
-        &:enabled:not([aria-disabled=true]):hover {
-          background:color-mix(in srgb,var(--action-fill) 88%,var(--tv-ink))
+      & > div {
+        flex: 1 1 112px;
+      }
+      & button {
+        width: 100%;
+        padding-inline: 10px;
+        border: 1px solid var(--tv-control-line);
+        color: var(--tv-ink);
+        background: none;
+      }
+      & > :first-child:not(:only-child) :is(button, .dialog-confirm-button) {
+        color: var(--action-ink);
+        background: var(--action-fill);
+        border-color: transparent;
+        &:enabled:not([aria-disabled='true']):hover {
+          background: color-mix(in srgb, var(--action-fill) 88%, var(--tv-ink));
         }
       }
     }
   }
-  @media(prefers-reduced-motion:no-preference) {
-    &:where(html:not([data-tv-reduce]) *):modal {animation:tv-dialog-in 150ms ease-out}
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(html:not([data-tv-reduce]) *):modal {
+      animation: tv-dialog-in 150ms ease-out;
+    }
   }
 }
 
 /* Chat uses plain [open] inside a scrolling popover. Give those dialogs
    the whole panel as their containing block, even inside a single friend row. */
-#chat-component[data-tv-panel=chat]:popover-open:has(dialog.cmg-dialog[open]:not(:modal,[class*="escalate-"])) {
-  contain:layout;
-  & dialog.cmg-dialog.standard-dialog[open]:not(:modal,[class*="escalate-"]) {
-    --tv-dialog-inset:18px;position:fixed;inset:0;z-index:32;
-    width:calc(100% - 24px);max-height:calc(100% - 24px);
-    & .dialog-title {font-size:21px}
-    & .dialog-actions > div {min-width:0}
-    & .dialog-actions button.dialog-confirm-button {min-width:0}
+#chat-component[data-tv-panel='chat']:popover-open:has(
+    dialog.cmg-dialog[open]:not(:modal, [class*='escalate-'])
+  ) {
+  contain: layout;
+  & dialog.cmg-dialog.standard-dialog[open]:not(:modal, [class*='escalate-']) {
+    --tv-dialog-inset: 18px;
+    position: fixed;
+    inset: 0;
+    z-index: 32;
+    width: calc(100% - 24px);
+    max-height: calc(100% - 24px);
+    & .dialog-title {
+      font-size: 21px;
+    }
+    & .dialog-actions > div {
+      min-width: 0;
+    }
+    & .dialog-actions button.dialog-confirm-button {
+      min-width: 0;
+    }
   }
 }

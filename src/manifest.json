@@ -10,13 +10,8 @@
   },
   "web_accessible_resources": [
     {
-      "resources": [
-        "home.html"
-      ],
-      "matches": [
-        "https://www.checkmategaming.com/*",
-        "https://checkmategaming.com/*"
-      ]
+      "resources": ["home.html"],
+      "matches": ["https://www.checkmategaming.com/*", "https://checkmategaming.com/*"]
     }
   ],
   "content_security_policy": {

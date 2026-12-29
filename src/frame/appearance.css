@@ -1,103 +1,199 @@
 /* Style only display preferences. Arena switches use their own inline SVGs. */
-@media(forced-colors:none) {
-  dialog.tv-display[open] input[role=switch] {
-    flex:none;appearance:none;display:block;position:relative;box-sizing:border-box;
-    width:42px;height:24px;border:0;border-radius:20px;padding:0;margin:0;
-    background:light-dark(#d9dfdb,#313734);box-shadow:inset 0 0 0 1px light-dark(#84908a,#727b76);
-    &::before,&::after {content:"";position:absolute;pointer-events:none}
-    &::before {
-      width:16px;height:16px;border-radius:50%;top:4px;left:4px;
-      background:light-dark(#526057,#d7ddd9);
+@media (forced-colors: none) {
+  dialog.tv-display[open] input[role='switch'] {
+    flex: none;
+    appearance: none;
+    display: block;
+    position: relative;
+    box-sizing: border-box;
+    width: 42px;
+    height: 24px;
+    border: 0;
+    border-radius: 20px;
+    padding: 0;
+    margin: 0;
+    background: light-dark(#d9dfdb, #313734);
+    box-shadow: inset 0 0 0 1px light-dark(#84908a, #727b76);
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      pointer-events: none;
     }
-    &::after {width:8px;height:2px;left:26px;top:11px;background:light-dark(#57665e,#a4b0aa);border-radius:2px}
+    &::before {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      top: 4px;
+      left: 4px;
+      background: light-dark(#526057, #d7ddd9);
+    }
+    &::after {
+      width: 8px;
+      height: 2px;
+      left: 26px;
+      top: 11px;
+      background: light-dark(#57665e, #a4b0aa);
+      border-radius: 2px;
+    }
     &:checked {
-      background:var(--tv-accent);box-shadow:none;
-      &::before {transform:translateX(18px);background:var(--tv-on-accent)}
+      background: var(--tv-accent);
+      box-shadow: none;
+      &::before {
+        transform: translateX(18px);
+        background: var(--tv-on-accent);
+      }
       &::after {
-        width:12px;height:12px;top:6px;left:7px;background:var(--tv-on-accent);
-        mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m1.5 6 3 3 6-6' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+        width: 12px;
+        height: 12px;
+        top: 6px;
+        left: 7px;
+        background: var(--tv-on-accent);
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m1.5 6 3 3 6-6' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+          center/contain no-repeat;
       }
     }
-    @media(prefers-reduced-motion:no-preference) {
-      &:where(html:not([data-tv-reduce]) *)::before {transition:transform 140ms cubic-bezier(.2,.85,.26,1)}
+    @media (prefers-reduced-motion: no-preference) {
+      &:where(html:not([data-tv-reduce]) *)::before {
+        transition: transform 140ms cubic-bezier(0.2, 0.85, 0.26, 1);
+      }
     }
   }
 }
 
 /* CMG's Activision image embeds a padded bitmap. Keep the original alt
    text and the surrounding game ID links with a small vector A. */
-html[data-tv-view=native] [data-tv-surface] img[src*="/actia-svg.svg"] {
-  content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' fill-rule='evenodd' d='M12 1 22 22h-6l-1.2-3.5H9.2L8 22H2Zm0 9.3-1.65 4.7h3.3Z'/%3E%3C/svg%3E");
-  display:inline-block;width:16px;height:16px;object-fit:contain;vertical-align:middle;
-  flex:none;background:none!important;border:0;border-radius:0;
+html[data-tv-view='native'] [data-tv-surface] img[src*='/actia-svg.svg'] {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' fill-rule='evenodd' d='M12 1 22 22h-6l-1.2-3.5H9.2L8 22H2Zm0 9.3-1.65 4.7h3.3Z'/%3E%3C/svg%3E");
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  vertical-align: middle;
+  flex: none;
+  background: none !important;
+  border: 0;
+  border-radius: 0;
 }
-html[data-tv-view=native][data-tv-theme=light] [data-tv-surface] img[src*="/actia-svg.svg"]:not(.profile-header *) {
-  filter:brightness(.24);
+html[data-tv-view='native'][data-tv-theme='light']
+  [data-tv-surface]
+  img[src*='/actia-svg.svg']:not(.profile-header *) {
+  filter: brightness(0.24);
 }
 /* Shared by the extension frame, CMG pages and CMG's own lifted panels.
    Leave color-scheme on unrecognized pages and the restored site alone. */
-:where(html[data-tv-app],html[data-tv-view=native],[data-tv-panel],[data-tv-review],[data-tv-promo],
-  body:has(> dialog[data-team-view-home]) dialog:is(.cmg-dialog,.skill-play-dialog)) {
-  color-scheme:dark;
-  --tv-canvas:light-dark(#f5f6f2,#1a1a1a);
-  --tv-ink:light-dark(#19211d,#fff);
-  --tv-muted:light-dark(#56625c,#bcbcbc);
-  --tv-panel:light-dark(#fff,#242424);
-  --tv-soft:light-dark(#eef2ef,#303130);
+:where(
+  html[data-tv-app],
+  html[data-tv-view='native'],
+  [data-tv-panel],
+  [data-tv-review],
+  [data-tv-promo],
+  body:has(> dialog[data-team-view-home]) dialog:is(.cmg-dialog, .skill-play-dialog)
+) {
+  color-scheme: dark;
+  --tv-canvas: light-dark(#f5f6f2, #1a1a1a);
+  --tv-ink: light-dark(#19211d, #fff);
+  --tv-muted: light-dark(#56625c, #bcbcbc);
+  --tv-panel: light-dark(#fff, #242424);
+  --tv-soft: light-dark(#eef2ef, #303130);
   /* Plain players sit beside dark artwork in both types of match room. */
-  --tv-roster-light:#e2e8e4;
-  --tv-roster-hover-light:#d6dfd9;
-  --tv-line:light-dark(#d8dfda,#ffffff1a);
-  --tv-selected:light-dark(#def3e2,#243729);
+  --tv-roster-light: #e2e8e4;
+  --tv-roster-hover-light: #d6dfd9;
+  --tv-line: light-dark(#d8dfda, #ffffff1a);
+  --tv-selected: light-dark(#def3e2, #243729);
   /* Leave headroom in the green channel, especially on thin strokes.
      Editing uses a lower-chroma edge than a filled action. */
-  --tv-green:#89e887;
-  --tv-green-hover:#a3f09f;
-  --tv-accent:light-dark(#116a32,var(--tv-green));
-  --tv-field-focus:light-dark(#326446,#8cb89b);
-  --tv-field-ring:0 0 0 2px var(--tv-field-focus);
-  --tv-on-accent:light-dark(#fff,#101510);
-  --tv-negative:light-dark(#a32539,#ff9494);
-  --tv-focus:light-dark(#344a3a,#e4e7e3);
-  --tv-control-line:light-dark(#c8d0ca,#424442);
-  --tv-border:1px solid var(--tv-line);
-  --tv-menu:light-dark(#fff,#282a29);
-  --tv-menu-hover:light-dark(#eef2ef,#373938);
-  --tv-menu-shadow:0 10px 30px light-dark(#172d1e1c,#0005),0 2px 5px light-dark(#172d1e0a,#0002)
+  --tv-green: #89e887;
+  --tv-green-hover: #a3f09f;
+  --tv-accent: light-dark(#116a32, var(--tv-green));
+  --tv-field-focus: light-dark(#326446, #8cb89b);
+  --tv-field-ring: 0 0 0 2px var(--tv-field-focus);
+  --tv-on-accent: light-dark(#fff, #101510);
+  --tv-negative: light-dark(#a32539, #ff9494);
+  --tv-focus: light-dark(#344a3a, #e4e7e3);
+  --tv-control-line: light-dark(#c8d0ca, #424442);
+  --tv-border: 1px solid var(--tv-line);
+  --tv-menu: light-dark(#fff, #282a29);
+  --tv-menu-hover: light-dark(#eef2ef, #373938);
+  --tv-menu-shadow:
+    0 10px 30px light-dark(#172d1e1c, #0005), 0 2px 5px light-dark(#172d1e0a, #0002);
 }
-html[data-tv-app][data-theme=dark] {--lime:var(--tv-green)}
-html[data-tv-app][data-theme=light],
-html[data-tv-theme=light] body:has(> dialog[data-team-view-home]) dialog:is(.cmg-dialog,.skill-play-dialog),
-html[data-tv-theme=light][data-tv-view=native],
-html[data-tv-theme=light] :is([data-tv-panel],[data-tv-review],[data-tv-promo]) {color-scheme:light}
-html[data-tv-view=native][data-tv-theme=light] {
-  &, & body, & .mdl-layout, & .mdl-layout__content:has([data-tv-surface]) {
-    color:var(--tv-ink);background-color:var(--tv-canvas)!important
+html[data-tv-app][data-theme='dark'] {
+  --lime: var(--tv-green);
+}
+html[data-tv-app][data-theme='light'],
+html[data-tv-theme='light']
+  body:has(> dialog[data-team-view-home])
+  dialog:is(.cmg-dialog, .skill-play-dialog),
+html[data-tv-theme='light'][data-tv-view='native'],
+html[data-tv-theme='light'] :is([data-tv-panel], [data-tv-review], [data-tv-promo]) {
+  color-scheme: light;
+}
+html[data-tv-view='native'][data-tv-theme='light'] {
+  &,
+  & body,
+  & .mdl-layout,
+  & .mdl-layout__content:has([data-tv-surface]) {
+    color: var(--tv-ink);
+    background-color: var(--tv-canvas) !important;
   }
-  & :is([data-tv-surface],[data-tv-native]) {color:var(--tv-ink)}
-  & ::selection {background:#c8eac5;color:#18381c}
+  & :is([data-tv-surface], [data-tv-native]) {
+    color: var(--tv-ink);
+  }
+  & ::selection {
+    background: #c8eac5;
+    color: #18381c;
+  }
 }
 /* Keep scrolling type from showing through the fixed navigation. */
 html[data-tv-app][data-tv-navigation] .cmg-shell .masthead {
-  background:light-dark(#fcfdfb,#202120)!important;
+  background: light-dark(#fcfdfb, #202120) !important;
 }
 html[data-tv-app] .cmg-shell .experience-header .top-actions > [data-tv-appearance] {
-  display:inline-flex;align-items:center;justify-content:center;flex:none;
-  width:34px;height:36px;padding:0;border:0;border-radius:50%;
-  color:light-dark(#39423e,#d7dbd8);background:transparent;cursor:pointer;
-  & .icon {width:20px;height:20px;stroke:currentColor;fill:none}
-  &:is(:hover,:focus-visible) {background:light-dark(#141c1310,#ffffff10);color:var(--tv-ink)}
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: light-dark(#39423e, #d7dbd8);
+  background: transparent;
+  cursor: pointer;
+  & .icon {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+  }
+  &:is(:hover, :focus-visible) {
+    background: light-dark(#141c1310, #ffffff10);
+    color: var(--tv-ink);
+  }
 }
-html[data-tv-app] .top-actions [data-tv-tool=account] .icon {width:19px;height:19px}
-@media (max-width:1439px) {
-  html[data-tv-app] .cmg-shell .top-actions.tv-personal {gap:8px}
+html[data-tv-app] .top-actions [data-tv-tool='account'] .icon {
+  width: 19px;
+  height: 19px;
 }
-@media (max-width:1379px) {
-  html[data-tv-app] .cmg-shell .top-actions .tv-invite {display:none}
+@media (max-width: 1439px) {
+  html[data-tv-app] .cmg-shell .top-actions.tv-personal {
+    gap: 8px;
+  }
 }
-@media (max-width:1240px) {
-  html[data-tv-app] .cmg-shell .top-actions [data-tv-tool=wallet] {display:none}
+@media (max-width: 1379px) {
+  html[data-tv-app] .cmg-shell .top-actions .tv-invite {
+    display: none;
+  }
 }
-@media (max-width:620px) {
-  html[data-tv-app] .cmg-shell .experience-header .top-actions > [data-tv-appearance] {display:none}
+@media (max-width: 1240px) {
+  html[data-tv-app] .cmg-shell .top-actions [data-tv-tool='wallet'] {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  html[data-tv-app] .cmg-shell .experience-header .top-actions > [data-tv-appearance] {
+    display: none;
+  }
 }

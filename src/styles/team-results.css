@@ -1,68 +1,166 @@
 /* TeamLadderMatchList and TeamTournamentMatchList share the Vue result row. */
-html[data-tv-view=native] #team-profile-page[data-tv-surface=team] .roster-matches .matches-col {
-  min-width:0;
-  container:team-results / inline-size;
-  overflow-wrap:anywhere;
+html[data-tv-view='native']
+  #team-profile-page[data-tv-surface='team']
+  .roster-matches
+  .matches-col {
+  min-width: 0;
+  container: team-results / inline-size;
+  overflow-wrap: anywhere;
 
-  & :is(.description h5,h6,.stat-value) {color:var(--tv-ink)}
-  & .description {margin:28px 0 16px}
+  & :is(.description h5, h6, .stat-value) {
+    color: var(--tv-ink);
+  }
+  & .description {
+    margin: 28px 0 16px;
+  }
   & .description h5 {
-    margin:0 0 8px;font:500 24px/1.3 var(--tv-font);letter-spacing:-.02em;text-transform:none;
+    margin: 0 0 8px;
+    font: 500 24px/1.3 var(--tv-font);
+    letter-spacing: -0.02em;
+    text-transform: none;
   }
-  & .description p {margin:0;font:400 14px/1.5 var(--tv-font);color:var(--tv-muted)}
-  @media (max-width:600px) {
-    & .description {margin:20px 0 12px}
+  & .description p {
+    margin: 0;
+    font: 400 14px/1.5 var(--tv-font);
+    color: var(--tv-muted);
   }
-  & :is(.season-ladder-container,.tournament-container,.ladder-matches-container) {
-    background:var(--tv-panel);border:var(--tv-border);border-radius:8px;box-shadow:none;margin:0 0 12px;
+  @media (max-width: 600px) {
+    & .description {
+      margin: 20px 0 12px;
+    }
   }
-  & :is(.season-ladder-name-container,.tournament-name-container) {
-    padding:14px 16px;background:none;border:0;
+  & :is(.season-ladder-container, .tournament-container, .ladder-matches-container) {
+    background: var(--tv-panel);
+    border: var(--tv-border);
+    border-radius: 8px;
+    box-shadow: none;
+    margin: 0 0 12px;
+  }
+  & :is(.season-ladder-name-container, .tournament-name-container) {
+    padding: 14px 16px;
+    background: none;
+    border: 0;
   }
   & h6 {
-    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
-    flex:1;min-width:0;margin:0;font:600 16px/1.4 var(--tv-font);text-transform:none;letter-spacing:-.01em;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font: 600 16px/1.4 var(--tv-font);
+    text-transform: none;
+    letter-spacing: -0.01em;
   }
-  & h6 span {margin:0;color:var(--tv-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  & h6 span {
+    margin: 0;
+    color: var(--tv-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
   & .recent-match-container {
-    display:grid;grid-template-columns:minmax(0,1fr) 88px 62px auto;gap:10px;align-items:center;
-    padding:16px;margin:0;flex-basis:auto;background:none;box-shadow:none;
-    border:0;border-top:var(--tv-border);border-radius:0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 88px 62px auto;
+    gap: 10px;
+    align-items: center;
+    padding: 16px;
+    margin: 0;
+    flex-basis: auto;
+    background: none;
+    box-shadow: none;
+    border: 0;
+    border-top: var(--tv-border);
+    border-radius: 0;
   }
-  & .ladder-matches-container .recent-match-container:first-child {border-top:0}
+  & .ladder-matches-container .recent-match-container:first-child {
+    border-top: 0;
+  }
   & .stat-header {
-    color:var(--tv-muted);font:400 13px/1.4 var(--tv-font);margin:0 0 4px;text-transform:none;
+    color: var(--tv-muted);
+    font: 400 13px/1.4 var(--tv-font);
+    margin: 0 0 4px;
+    text-transform: none;
   }
   & .stat-value {
-    font:600 16px/1.4 var(--tv-font);font-variant-numeric:tabular-nums;
-    max-width:none;overflow:visible;white-space:normal;
+    font: 600 16px/1.4 var(--tv-font);
+    font-variant-numeric: tabular-nums;
+    max-width: none;
+    overflow: visible;
+    white-space: normal;
   }
-  & .team-name a {display:block;color:var(--tv-ink)}
-  & .team-name a:hover {color:var(--tv-accent)}
-  & .text-success {color:var(--tv-accent)}
-  & .text-danger {color:light-dark(#ac253b,#ff7986)}
+  & .team-name a {
+    display: block;
+    color: var(--tv-ink);
+  }
+  & .team-name a:hover {
+    color: var(--tv-accent);
+  }
+  & .text-success {
+    color: var(--tv-accent);
+  }
+  & .text-danger {
+    color: light-dark(#ac253b, #ff7986);
+  }
 
   /* CMG hides status and swaps in an icon at the viewport breakpoint.
      Keep the original labeled control and reflow by available column width. */
-  & .recent-match-container > .hidden-xs {display:block!important}
-  & .match-link.visible-xs {display:none!important}
-  & :is(.recent-match-xp,.match-link) {margin:0}
-  & .match-link a {display:block}
-  & button.mdl-button {
-    float:none;box-shadow:none;transition:none;background:transparent;border:1px solid light-dark(#bac6be,#505250);border-radius:7px;
-    padding:9px 12px;min-height:40px;height:auto;max-width:100%;color:var(--tv-accent);
-    font:500 14px/1.4 var(--tv-font);text-transform:none;letter-spacing:normal;
+  & .recent-match-container > .hidden-xs {
+    display: block !important;
   }
-  & button.mdl-button:enabled:hover {background:var(--tv-soft)}
-  & button.mdl-button:disabled {color:light-dark(#68736d,#aaa);border-color:light-dark(#d8dfda,#444)}
-  & :is(button,a):focus-visible {outline:2px solid var(--tv-focus);outline-offset:2px}
+  & .match-link.visible-xs {
+    display: none !important;
+  }
+  & :is(.recent-match-xp, .match-link) {
+    margin: 0;
+  }
+  & .match-link a {
+    display: block;
+  }
+  & button.mdl-button {
+    float: none;
+    box-shadow: none;
+    transition: none;
+    background: transparent;
+    border: 1px solid light-dark(#bac6be, #505250);
+    border-radius: 7px;
+    padding: 9px 12px;
+    min-height: 40px;
+    height: auto;
+    max-width: 100%;
+    color: var(--tv-accent);
+    font: 500 14px/1.4 var(--tv-font);
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  & button.mdl-button:enabled:hover {
+    background: var(--tv-soft);
+  }
+  & button.mdl-button:disabled {
+    color: light-dark(#68736d, #aaa);
+    border-color: light-dark(#d8dfda, #444);
+  }
+  & :is(button, a):focus-visible {
+    outline: 2px solid var(--tv-focus);
+    outline-offset: 2px;
+  }
   @container team-results (max-width:480px) {
     & .recent-match-container {
-      grid-template-columns:minmax(0,1fr) minmax(0,.75fr) auto;padding:14px 12px;gap:12px 6px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr) auto;
+      padding: 14px 12px;
+      gap: 12px 6px;
     }
-    & .match-info-col {grid-column:1/-1}
-    & :is(.center-stat-header,.center-stat-value) {text-align:left}
-    & .center-stat-value {font-size:14px}
-    & button.mdl-button {padding-inline:9px}
+    & .match-info-col {
+      grid-column: 1/-1;
+    }
+    & :is(.center-stat-header, .center-stat-value) {
+      text-align: left;
+    }
+    & .center-stat-value {
+      font-size: 14px;
+    }
+    & button.mdl-button {
+      padding-inline: 9px;
+    }
   }
 }

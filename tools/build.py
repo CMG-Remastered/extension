@@ -25,6 +25,24 @@ FRAME_SCRIPTS = (
     "discovery",
     "bind",
 )
+DESIGN = (
+    "base",
+    "picker",
+    "pages",
+    "teams",
+    "controls",
+    "customization",
+    "layout",
+    "components",
+    "match-setup",
+    "rules",
+    "lineups",
+    "responsive",
+    "profiles",
+    "competition",
+    "light",
+    "focus",
+)
 CHAT = ("chat-event", "chat-details", "chat-auto", "chat-emblem", "chat-links", "mount")
 
 
@@ -102,7 +120,7 @@ def assemble():
     ):
         files[f"{name}.js"] = read(f"content/{name}.js")
     files["arrival.css"] = styles.sheet("arrival")
-    files["design.css"] = read("frame/design.css")
+    files["design.css"] = "\n".join(read(f"frame/design/{part}.css") for part in DESIGN)
     files["home.html"] = html
     files["home.js"] = frame(games, glyphs)
     files["navigation.css"] = "\n".join(map(styles.sheet, styles.NAVIGATION))

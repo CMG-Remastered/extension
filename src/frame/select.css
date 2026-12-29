@@ -1,91 +1,207 @@
 /* Keep the underlying select intact. CMG owns its value, events, validation,
    disabled state and any options Vue inserts after the page loads. */
-@supports (appearance:base-select) and selector(select::picker(select)) {
+@supports (appearance: base-select) and selector(select::picker(select)) {
   /* Match the theme roots in appearance.css. Team history and other injected
      controls can be siblings of the native surface or the frame workspace. */
-  :is(html[data-tv-view=native],html[data-tv-app],[data-tv-panel],[data-tv-review],[data-tv-promo])
-  select:not([multiple],[size]:not([size="0"],[size="1"])) {
-    &, &::picker(select) {
-      appearance:base-select!important;
-      color-scheme:inherit!important;
-      font-family:var(--tv-font,var(--sans,"TV Instrument",system-ui,sans-serif))!important;
+  :is(
+      html[data-tv-view='native'],
+      html[data-tv-app],
+      [data-tv-panel],
+      [data-tv-review],
+      [data-tv-promo]
+    )
+    select:not([multiple], [size]:not([size='0'], [size='1'])) {
+    &,
+    &::picker(select) {
+      appearance: base-select !important;
+      color-scheme: inherit !important;
+      font-family: var(--tv-font, var(--sans, 'TV Instrument', system-ui, sans-serif)) !important;
     }
     & {
-      position:relative;box-sizing:border-box;align-content:center;align-items:center;max-inline-size:100%;min-inline-size:0;
-      background-image:none!important;
-      cursor:pointer;
-      text-align:start;text-overflow:ellipsis;white-space:nowrap;
-      background-color:var(--tv-select-fill,var(--tv-panel))!important;color:var(--tv-ink)!important;
-      border-color:var(--tv-control-line)!important;border-radius:8px!important;
-      padding-inline-end:36px!important;
+      position: relative;
+      box-sizing: border-box;
+      align-content: center;
+      align-items: center;
+      max-inline-size: 100%;
+      min-inline-size: 0;
+      background-image: none !important;
+      cursor: pointer;
+      text-align: start;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      background-color: var(--tv-select-fill, var(--tv-panel)) !important;
+      color: var(--tv-ink) !important;
+      border-color: var(--tv-control-line) !important;
+      border-radius: 8px !important;
+      padding-inline-end: 36px !important;
     }
-    &:enabled:hover {border-color:light-dark(#909d94,#6a716c)!important}
-    &:disabled {cursor:not-allowed}
-    &:focus:not(:focus-visible), &:open {outline:none!important}
-    &:focus-visible:not(:open) {outline:2px solid var(--tv-focus)!important;outline-offset:2px!important}
+    &:enabled:hover {
+      border-color: light-dark(#909d94, #6a716c) !important;
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+    &:focus:not(:focus-visible),
     &:open {
-      background-color:var(--tv-menu)!important;
-      border-color:light-dark(#718679,#868e87)!important;
-      box-shadow:0 0 0 3px light-dark(#1a52200c,#ffffff0b)!important;
+      outline: none !important;
+    }
+    &:focus-visible:not(:open) {
+      outline: 2px solid var(--tv-focus) !important;
+      outline-offset: 2px !important;
+    }
+    &:open {
+      background-color: var(--tv-menu) !important;
+      border-color: light-dark(#718679, #868e87) !important;
+      box-shadow: 0 0 0 3px light-dark(#1a52200c, #ffffff0b) !important;
     }
     &::picker-icon {
-      content:"";display:block;position:absolute;inset:auto 14px 50% auto;
-      width:14px;height:14px;translate:0 50%;background:var(--tv-muted);
-      mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+      content: '';
+      display: block;
+      position: absolute;
+      inset: auto 14px 50% auto;
+      width: 14px;
+      height: 14px;
+      translate: 0 50%;
+      background: var(--tv-muted);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        center/contain no-repeat;
     }
-    &:open::picker-icon {rotate:180deg;background:var(--tv-ink)}
+    &:open::picker-icon {
+      rotate: 180deg;
+      background: var(--tv-ink);
+    }
     &::picker(select) {
-      box-sizing:border-box;
-      background:var(--tv-menu);color:var(--tv-ink);border:1px solid var(--tv-line);border-radius:11px;
-      box-shadow:var(--tv-menu-shadow);padding:5px;margin-block:6px;
-      min-inline-size:min(calc(100vw - 20px),max(190px,anchor-size(width)));
-      max-inline-size:min(100%,calc(100vw - 20px));max-block-size:min(360px,48dvh);
-      overflow-y:auto;overscroll-behavior:contain;scroll-padding:5px;
-      scrollbar-width:thin;scrollbar-color:light-dark(#b6c0b9,#585d59) transparent;
-      text-transform:none;letter-spacing:normal;
+      box-sizing: border-box;
+      background: var(--tv-menu);
+      color: var(--tv-ink);
+      border: 1px solid var(--tv-line);
+      border-radius: 11px;
+      box-shadow: var(--tv-menu-shadow);
+      padding: 5px;
+      margin-block: 6px;
+      min-inline-size: min(calc(100vw - 20px), max(190px, anchor-size(width)));
+      max-inline-size: min(100%, calc(100vw - 20px));
+      max-block-size: min(360px, 48dvh);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scroll-padding: 5px;
+      scrollbar-width: thin;
+      scrollbar-color: light-dark(#b6c0b9, #585d59) transparent;
+      text-transform: none;
+      letter-spacing: normal;
     }
-    & :is(option,optgroup) {
-      box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;text-align:start;
-      font:500 14px/1.4 var(--tv-font,var(--sans,"TV Instrument",system-ui,sans-serif))!important;
-      text-transform:none!important;letter-spacing:normal;
+    & :is(option, optgroup) {
+      box-sizing: border-box;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-align: start;
+      font: 500 14px/1.4 var(--tv-font, var(--sans, 'TV Instrument', system-ui, sans-serif)) !important;
+      text-transform: none !important;
+      letter-spacing: normal;
     }
-    & optgroup {color:var(--tv-muted);padding:4px 0}
+    & optgroup {
+      color: var(--tv-muted);
+      padding: 4px 0;
+    }
     & option:not([hidden]) {
-      position:relative;align-items:center;min-height:38px;
-      color:var(--tv-ink)!important;background:transparent!important;
-      padding:9px 36px 9px 11px!important;margin:0;border:0;border-radius:6px;
-      cursor:pointer;
+      position: relative;
+      align-items: center;
+      min-height: 38px;
+      color: var(--tv-ink) !important;
+      background: transparent !important;
+      padding: 9px 36px 9px 11px !important;
+      margin: 0;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
     }
-    & option:checked:focus-visible {outline:none!important}
-    & option:enabled:not(:checked):is(:hover,:focus-visible) {background:var(--tv-menu-hover)!important}
+    & option:checked:focus-visible {
+      outline: none !important;
+    }
+    & option:enabled:not(:checked):is(:hover, :focus-visible) {
+      background: var(--tv-menu-hover) !important;
+    }
     & option:checked {
-      color:var(--tv-accent)!important;background:var(--tv-selected)!important;font-weight:620!important;
+      color: var(--tv-accent) !important;
+      background: var(--tv-selected) !important;
+      font-weight: 620 !important;
     }
-    & option:focus-visible:not(:checked) {outline:2px solid var(--tv-focus)!important;outline-offset:-2px!important}
-    & option:disabled {opacity:.56;cursor:not-allowed}
+    & option:focus-visible:not(:checked) {
+      outline: 2px solid var(--tv-focus) !important;
+      outline-offset: -2px !important;
+    }
+    & option:disabled {
+      opacity: 0.56;
+      cursor: not-allowed;
+    }
     & option::checkmark {
-      content:"";position:absolute;right:12px;top:50%;translate:0 -50%;
-      width:16px;height:16px;background:currentColor;
-      mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m2.8 8 3.5 3.5 7-7' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+      content: '';
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      translate: 0 -50%;
+      width: 16px;
+      height: 16px;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m2.8 8 3.5 3.5 7-7' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        center/contain no-repeat;
     }
-    @media (forced-colors:active) {
-      &::picker-icon, & option::checkmark {forced-color-adjust:none;background:ButtonText!important}
-      & option:checked {outline:2px solid Highlight!important;outline-offset:-2px}
+    @media (forced-colors: active) {
+      &::picker-icon,
+      & option::checkmark {
+        forced-color-adjust: none;
+        background: ButtonText !important;
+      }
+      & option:checked {
+        outline: 2px solid Highlight !important;
+        outline-offset: -2px;
+      }
     }
-    @media (prefers-reduced-motion:no-preference) {
-      &::picker-icon {transition:rotate 140ms ease-out}
-      &::picker(select) {animation:tv-picker-in 100ms ease-out}
+    @media (prefers-reduced-motion: no-preference) {
+      &::picker-icon {
+        transition: rotate 140ms ease-out;
+      }
+      &::picker(select) {
+        animation: tv-picker-in 100ms ease-out;
+      }
     }
   }
   /* Center the label in CMG's block-level filter rows. Other controls
      retain their own display state, including hidden Vue steps. */
-  html[data-tv-view=native] #leaderboards-vue .leaderboards-filter select:not([multiple],[hidden],[size],[style*="display: none" i],[style*="display:none" i]),
-  html[data-tv-view=native] [data-tv-surface] :is(.meta-select,.filter-container,.arena-profile-game-card__season) select:not([multiple],[hidden],[size],[style*="display: none" i],[style*="display:none" i]) {
-    display:inline-flex!important;align-items:center!important
+  html[data-tv-view='native']
+    #leaderboards-vue
+    .leaderboards-filter
+    select:not([multiple], [hidden], [size], [style*='display: none' i], [style*='display:none' i]),
+  html[data-tv-view='native']
+    [data-tv-surface]
+    :is(.meta-select, .filter-container, .arena-profile-game-card__season)
+    select:not(
+      [multiple],
+      [hidden],
+      [size],
+      [style*='display: none' i],
+      [style*='display:none' i]
+    ) {
+    display: inline-flex !important;
+    align-items: center !important;
   }
-  @keyframes tv-picker-in {from {opacity:.55} to {opacity:1}}
-  html[data-tv-view=native] [data-tv-surface]
-  :is(.leaderboards-filter,.filter-container,.arena-profile-game-card__season,.meta-select):has(select:not([multiple],[size]))::after {
-    content:none!important;display:none!important;
+  @keyframes tv-picker-in {
+    from {
+      opacity: 0.55;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  html[data-tv-view='native']
+    [data-tv-surface]
+    :is(
+      .leaderboards-filter,
+      .filter-container,
+      .arena-profile-game-card__season,
+      .meta-select
+    ):has(select:not([multiple], [size]))::after {
+    content: none !important;
+    display: none !important;
   }
 }

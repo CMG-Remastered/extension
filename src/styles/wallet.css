@@ -1,135 +1,410 @@
 /* Bank keeps CMG's original anchors, tabs, payment components and claim actions. */
-html[data-tv-view=native] .bank-page[data-tv-surface=wallet] {
-  --ledger-pad:clamp(16px,1.8vw,28px);
-  font-variant-numeric:tabular-nums;
+html[data-tv-view='native'] .bank-page[data-tv-surface='wallet'] {
+  --ledger-pad: clamp(16px, 1.8vw, 28px);
+  font-variant-numeric: tabular-nums;
   & .bank-widgets-container {
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
-    background:var(--tv-line);margin:0 0 32px;border:var(--tv-border);border-radius:12px;overflow:clip;
-    &::before,&::after {display:none}
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--tv-line);
+    margin: 0 0 32px;
+    border: var(--tv-border);
+    border-radius: 12px;
+    overflow: clip;
+    &::before,
+    &::after {
+      display: none;
+    }
     /* Let the balance panels, rather than nested Bootstrap columns, own the tracks. */
-    & :is(.row,[class*="col-"]):has(.bank-widget) {
-      display:contents;
-      &::before,&::after {display:none}
+    & :is(.row, [class*='col-']):has(.bank-widget) {
+      display: contents;
+      &::before,
+      &::after {
+        display: none;
+      }
     }
     & .bank-widget {
-      display:flex;flex-direction:column;gap:20px;min-width:0;width:auto;float:none;box-sizing:border-box;
-      height:auto;box-shadow:none;border-radius:0;background:var(--tv-panel);margin:0;padding:var(--ledger-pad);
-      & :is(.bank-widget-content-container,.bank-widget-action-container) {
-        width:auto;min-height:0;padding:0;background:transparent;color:var(--tv-ink);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+      width: auto;
+      float: none;
+      box-sizing: border-box;
+      height: auto;
+      box-shadow: none;
+      border-radius: 0;
+      background: var(--tv-panel);
+      margin: 0;
+      padding: var(--ledger-pad);
+      & :is(.bank-widget-content-container, .bank-widget-action-container) {
+        width: auto;
+        min-height: 0;
+        padding: 0;
+        background: transparent;
+        color: var(--tv-ink);
       }
-      & .bank-widget-content-container {display:flex;flex-direction:column;gap:8px;flex:1}
+      & .bank-widget-content-container {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+      }
       & .bank-widget-title {
-        order:-1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-        font:550 15px/1.4 var(--tv-font);margin:0;min-height:28px;text-transform:none;
+        order: -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        font: 550 15px/1.4 var(--tv-font);
+        margin: 0;
+        min-height: 28px;
+        text-transform: none;
         & a.send-credits-link {
-          float:none;display:inline-flex;gap:6px;align-items:center;min-height:28px;
-          color:var(--tv-accent);font:600 14px/1.4 var(--tv-font)
+          float: none;
+          display: inline-flex;
+          gap: 6px;
+          align-items: center;
+          min-height: 28px;
+          color: var(--tv-accent);
+          font: 600 14px/1.4 var(--tv-font);
         }
-        & a:hover {text-decoration:underline;text-underline-offset:3px}
+        & a:hover {
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
       }
-      & .bank-widget-description {font:400 14px/1.5 var(--tv-font);color:var(--tv-muted);max-width:46ch;margin:0}
+      & .bank-widget-description {
+        font: 400 14px/1.5 var(--tv-font);
+        color: var(--tv-muted);
+        max-width: 46ch;
+        margin: 0;
+      }
       & .bank-widget-value {
-        color:var(--tv-ink);font:650 clamp(36px,3.6vw,48px)/1.08 var(--tv-heading);
-        font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+        color: var(--tv-ink);
+        font: 650 clamp(36px, 3.6vw, 48px)/1.08 var(--tv-heading);
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
       }
       & .bank-widget-action-container {
-        align-items:start;
+        align-items: start;
         & a {
-          display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;
-          min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--tv-control-line);
-          font:600 15px/1.4 var(--tv-font);background:var(--tv-canvas);color:var(--tv-ink);
-          &:hover,&:focus-visible {background:var(--tv-selected);color:var(--tv-accent);border-color:currentColor;text-decoration:none}
-          & span {display:inline-flex;flex-direction:row;align-items:center;gap:8px;width:auto;font:inherit;color:inherit}
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          box-sizing: border-box;
+          min-height: 44px;
+          padding: 8px 16px;
+          border-radius: 8px;
+          border: 1px solid var(--tv-control-line);
+          font: 600 15px/1.4 var(--tv-font);
+          background: var(--tv-canvas);
+          color: var(--tv-ink);
+          &:hover,
+          &:focus-visible {
+            background: var(--tv-selected);
+            color: var(--tv-accent);
+            border-color: currentColor;
+            text-decoration: none;
+          }
+          & span {
+            display: inline-flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+            width: auto;
+            font: inherit;
+            color: inherit;
+          }
         }
       }
-      & :is(.bank-widget-action-container a,.send-credits-link) i.cmgico {
-        display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0;
-        width:18px;height:18px;font-size:18px;line-height:1;color:var(--tv-accent);
-        &::before {margin:0;padding:0;line-height:1}
-        &.cmgico-deposit {--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 2v10M6 8l4 4 4-4M3 12v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-        &.cmgico-withdraw {--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 12V2M6 6l4-4 4 4M3 12v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-        &.cmgico-add-credits {--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M18 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM12 7.5v5M9.5 10h5M5 5a6 6 0 0 0 0 10' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
-        &.cmgico-send-credits {--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 6h14l-3-3M17 14H3l3 3' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-        &:is(.cmgico-deposit,.cmgico-withdraw,.cmgico-add-credits,.cmgico-send-credits)::before {
-          content:"";width:100%;height:100%;background:currentColor;mask:var(--symbol) center/contain no-repeat
+      & :is(.bank-widget-action-container a, .send-credits-link) i.cmgico {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
+        width: 18px;
+        height: 18px;
+        font-size: 18px;
+        line-height: 1;
+        color: var(--tv-accent);
+        &::before {
+          margin: 0;
+          padding: 0;
+          line-height: 1;
+        }
+        &.cmgico-deposit {
+          --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 2v10M6 8l4 4 4-4M3 12v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+        &.cmgico-withdraw {
+          --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 12V2M6 6l4-4 4 4M3 12v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+        &.cmgico-add-credits {
+          --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M18 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM12 7.5v5M9.5 10h5M5 5a6 6 0 0 0 0 10' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+        }
+        &.cmgico-send-credits {
+          --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 6h14l-3-3M17 14H3l3 3' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+        &:is(.cmgico-deposit, .cmgico-withdraw, .cmgico-add-credits, .cmgico-send-credits)::before {
+          content: '';
+          width: 100%;
+          height: 100%;
+          background: currentColor;
+          mask: var(--symbol) center/contain no-repeat;
         }
       }
     }
-    @media(max-width:840px) {grid-template-columns:minmax(0,1fr)}
+    @media (max-width: 840px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
-  & .row:has(>#transactions-withdrawals-wrapper):has(>#prize-claims-wrapper) {
-    display:grid;grid-template-columns:minmax(0,1fr) clamp(312px,25%,368px);align-items:start;
-    gap:clamp(16px,2vw,32px);margin:0;
-    &::before,&::after {display:none}
-    & > :is(#transactions-withdrawals-wrapper,#prize-claims-wrapper) {float:none;min-width:0;width:auto;padding:0}
-    @media(max-width:1080px) {grid-template-columns:minmax(0,1fr)}
+  & .row:has(> #transactions-withdrawals-wrapper):has(> #prize-claims-wrapper) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(312px, 25%, 368px);
+    align-items: start;
+    gap: clamp(16px, 2vw, 32px);
+    margin: 0;
+    &::before,
+    &::after {
+      display: none;
+    }
+    & > :is(#transactions-withdrawals-wrapper, #prize-claims-wrapper) {
+      float: none;
+      min-width: 0;
+      width: auto;
+      padding: 0;
+    }
+    @media (max-width: 1080px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   & #transactions-withdrawals-wrapper .transactions-withdrawals-container {
-    background:none;max-width:100%;margin-bottom:16px;
-    & .tabs-bar-container,& .mdl-tabs__tab-bar {
-      display:flex;align-items:stretch;justify-content:start;gap:clamp(8px,2vw,28px);
-      background:none;box-shadow:none;min-height:48px;height:auto;overflow:visible;border:none
+    background: none;
+    max-width: 100%;
+    margin-bottom: 16px;
+    & .tabs-bar-container,
+    & .mdl-tabs__tab-bar {
+      display: flex;
+      align-items: stretch;
+      justify-content: start;
+      gap: clamp(8px, 2vw, 28px);
+      background: none;
+      box-shadow: none;
+      min-height: 48px;
+      height: auto;
+      overflow: visible;
+      border: none;
     }
-    & .tabs-bar-container {border-bottom:var(--tv-border)}
-    & .mdl-tabs__tab-bar {width:100%}
+    & .tabs-bar-container {
+      border-bottom: var(--tv-border);
+    }
+    & .mdl-tabs__tab-bar {
+      width: 100%;
+    }
     & .tabs-bar-container .mdl-tabs__tab {
-      display:flex;align-items:center;justify-content:center;flex:0 1 auto;width:auto;min-width:0;min-height:48px;height:auto;
-      padding:4px 8px;letter-spacing:0;color:var(--tv-muted);font:550 15px/1.4 var(--tv-font);
-      text-transform:none;background:none;white-space:normal;text-align:center;overflow-wrap:anywhere;
-      &:hover {color:var(--tv-ink);background:var(--tv-panel);text-decoration:none}
-      &:focus-visible {outline-offset:-2px}
-      &.is-active,&[aria-selected=true] {color:var(--tv-ink);box-shadow:inset 0 -3px var(--tv-accent)}
-      &::after {display:none}
-      @media(max-width:460px) {font-size:14px;padding-inline:4px}
-    }
-    & .mdl-tabs__panel {overflow-x:auto}
-    & table {
-      width:100%;background:transparent;border:none;box-shadow:none;
-      & thead tr,& tbody tr {background:none}
-      & tr > :is(td,th) {
-        color:var(--tv-ink);font:500 14px/1.5 var(--tv-font);font-variant-numeric:tabular-nums;
-        border:0;border-bottom:var(--tv-border);padding:12px;height:auto;background:none;vertical-align:middle;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 1 auto;
+      width: auto;
+      min-width: 0;
+      min-height: 48px;
+      height: auto;
+      padding: 4px 8px;
+      letter-spacing: 0;
+      color: var(--tv-muted);
+      font: 550 15px/1.4 var(--tv-font);
+      text-transform: none;
+      background: none;
+      white-space: normal;
+      text-align: center;
+      overflow-wrap: anywhere;
+      &:hover {
+        color: var(--tv-ink);
+        background: var(--tv-panel);
+        text-decoration: none;
       }
-      & tr th {color:var(--tv-muted);font-size:13px;text-transform:none}
-      & tbody tr:hover {background:var(--tv-panel)}
-      & :is(.action-date,.paypal-email,.mobile-balance) {color:var(--tv-muted)}
-      & :is(.mobile-row .mobile-summary,.mobile-row .mobile-amount,.withdrawal-status-wrapper-mobile,td a) {color:var(--tv-ink)}
-      & .danger-text {color:var(--tv-negative)}
-      & td a:hover {color:var(--tv-accent)}
+      &:focus-visible {
+        outline-offset: -2px;
+      }
+      &.is-active,
+      &[aria-selected='true'] {
+        color: var(--tv-ink);
+        box-shadow: inset 0 -3px var(--tv-accent);
+      }
+      &::after {
+        display: none;
+      }
+      @media (max-width: 460px) {
+        font-size: 14px;
+        padding-inline: 4px;
+      }
+    }
+    & .mdl-tabs__panel {
+      overflow-x: auto;
+    }
+    & table {
+      width: 100%;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      & thead tr,
+      & tbody tr {
+        background: none;
+      }
+      & tr > :is(td, th) {
+        color: var(--tv-ink);
+        font: 500 14px/1.5 var(--tv-font);
+        font-variant-numeric: tabular-nums;
+        border: 0;
+        border-bottom: var(--tv-border);
+        padding: 12px;
+        height: auto;
+        background: none;
+        vertical-align: middle;
+      }
+      & tr th {
+        color: var(--tv-muted);
+        font-size: 13px;
+        text-transform: none;
+      }
+      & tbody tr:hover {
+        background: var(--tv-panel);
+      }
+      & :is(.action-date, .paypal-email, .mobile-balance) {
+        color: var(--tv-muted);
+      }
+      &
+        :is(
+          .mobile-row .mobile-summary,
+          .mobile-row .mobile-amount,
+          .withdrawal-status-wrapper-mobile,
+          td a
+        ) {
+        color: var(--tv-ink);
+      }
+      & .danger-text {
+        color: var(--tv-negative);
+      }
+      & td a:hover {
+        color: var(--tv-accent);
+      }
     }
   }
   & #prize-claims-wrapper .prize-claims-container {
-    background:var(--tv-panel);color:var(--tv-ink);border:var(--tv-border);border-radius:12px;
-    padding:0 20px;margin-bottom:24px;overflow-wrap:anywhere;
-    & h3 {font:600 18px/1.4 var(--tv-font);margin:0;padding:16px 0;color:inherit;border-bottom:var(--tv-border)}
+    background: var(--tv-panel);
+    color: var(--tv-ink);
+    border: var(--tv-border);
+    border-radius: 12px;
+    padding: 0 20px;
+    margin-bottom: 24px;
+    overflow-wrap: anywhere;
+    & h3 {
+      font: 600 18px/1.4 var(--tv-font);
+      margin: 0;
+      padding: 16px 0;
+      color: inherit;
+      border-bottom: var(--tv-border);
+    }
     & .prize-claim {
-      display:flow-root;padding:16px 0;border-bottom:var(--tv-border);
-      & .prize-claim-id {color:var(--tv-muted);font:500 13px/1.4 var(--tv-font)}
-      & .prize-claim-amount {color:var(--tv-ink);font:650 28px/1.25 var(--tv-font);font-variant-numeric:tabular-nums}
+      display: flow-root;
+      padding: 16px 0;
+      border-bottom: var(--tv-border);
+      & .prize-claim-id {
+        color: var(--tv-muted);
+        font: 500 13px/1.4 var(--tv-font);
+      }
+      & .prize-claim-amount {
+        color: var(--tv-ink);
+        font: 650 28px/1.25 var(--tv-font);
+        font-variant-numeric: tabular-nums;
+      }
       & .prize-claim-status-container {
-        max-width:60%;margin:4px 0 4px 8px;text-align:right;
+        max-width: 60%;
+        margin: 4px 0 4px 8px;
+        text-align: right;
         & .prize-claim-status {
-          display:inline-flex;align-items:center;gap:6px;text-transform:none;color:var(--tv-muted);font:600 14px/1.4 var(--tv-font);
-          &::before {content:"";width:7px;height:7px;flex:none;background:currentColor;border-radius:50%}
-          &:is(.prize-claim-status-20,.prize-claim-status-25) {color:light-dark(#804b08,#f2c475)}
-          &.prize-claim-status-30 {color:var(--tv-accent)}
-          &.prize-claim-status-40 {color:var(--tv-negative)}
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          text-transform: none;
+          color: var(--tv-muted);
+          font: 600 14px/1.4 var(--tv-font);
+          &::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            flex: none;
+            background: currentColor;
+            border-radius: 50%;
+          }
+          &:is(.prize-claim-status-20, .prize-claim-status-25) {
+            color: light-dark(#804b08, #f2c475);
+          }
+          &.prize-claim-status-30 {
+            color: var(--tv-accent);
+          }
+          &.prize-claim-status-40 {
+            color: var(--tv-negative);
+          }
         }
       }
-      & .prize-claim-tournament {clear:both;font:550 14px/1.5 var(--tv-font);color:var(--tv-ink);margin:12px 0}
+      & .prize-claim-tournament {
+        clear: both;
+        font: 550 14px/1.5 var(--tv-font);
+        color: var(--tv-ink);
+        margin: 12px 0;
+      }
       & .prize-claim-time-meta {
-        display:flex;gap:4px 12px;flex-wrap:wrap;font:450 13px/1.6 var(--tv-font);color:var(--tv-muted);font-variant-numeric:tabular-nums;
-        & .prize-claim-time-meta-label {text-transform:none;font-weight:500}
+        display: flex;
+        gap: 4px 12px;
+        flex-wrap: wrap;
+        font: 450 13px/1.6 var(--tv-font);
+        color: var(--tv-muted);
+        font-variant-numeric: tabular-nums;
+        & .prize-claim-time-meta-label {
+          text-transform: none;
+          font-weight: 500;
+        }
       }
     }
     & .pagination-component {
-      display:flex;float:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;width:100%;
-      color:var(--tv-muted);padding:8px 0;font:500 13px/1.4 var(--tv-font);
-      & .pagination-count {padding:0}
-      & .pagination-arrows {display:flex;top:0}
-      & i {display:inline-grid;place-items:center;min-width:40px;min-height:40px;padding:0;border-radius:6px}
-      & i.disabled {color:var(--tv-muted);opacity:.65}
-      & i:not(.disabled):hover {color:var(--tv-ink);background:var(--tv-soft)}
+      display: flex;
+      float: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      width: 100%;
+      color: var(--tv-muted);
+      padding: 8px 0;
+      font: 500 13px/1.4 var(--tv-font);
+      & .pagination-count {
+        padding: 0;
+      }
+      & .pagination-arrows {
+        display: flex;
+        top: 0;
+      }
+      & i {
+        display: inline-grid;
+        place-items: center;
+        min-width: 40px;
+        min-height: 40px;
+        padding: 0;
+        border-radius: 6px;
+      }
+      & i.disabled {
+        color: var(--tv-muted);
+        opacity: 0.65;
+      }
+      & i:not(.disabled):hover {
+        color: var(--tv-ink);
+        background: var(--tv-soft);
+      }
     }
   }
 }

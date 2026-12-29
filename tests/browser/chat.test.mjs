@@ -1,26 +1,19 @@
-import assert from "node:assert/strict";
-import { resolve } from "node:path";
-import test from "node:test";
-import { chromium } from "playwright";
+import assert from 'node:assert/strict'
+import { resolve } from 'node:path'
+import test from 'node:test'
+import { chromium } from 'playwright'
 
-test("chat fetches team stats only on request and leaves unrelated links alone", async (t) => {
-  const browser = await chromium.launch({ headless: true });
-  t.after(() => browser.close());
-  const page = await browser.newPage({ serviceWorkers: "block" });
-  page.setDefaultTimeout(5000);
-  const origin = "https://www.checkmategaming.com";
-  const team = origin + "/team/1234567890123456/sample-comets";
-  const links = [
-    team,
-    "https://example.test/team/123/mock",
-    origin + "/account-manage",
-  ];
+test('chat fetches team stats only on request and leaves unrelated links alone', async t => {
+  const browser = await chromium.launch({ headless: true })
+  t.after(() => browser.close())
+  const page = await browser.newPage({ serviceWorkers: 'block' })
+  page.setDefaultTimeout(5000)
+  const origin = 'https://www.checkmategaming.com'
+  const team = origin + '/team/1234567890123456/sample-comets'
+  const links = [team, 'https://example.test/team/123/mock', origin + '/account-manage']
   const messages = links
-    .map(
-      (url) =>
-        `<div class="chat-message-content"><a href="${url}">${url}</a></div>`,
-    )
-    .join("");
+    .map(url => `<div class="chat-message-content"><a href="${url}">${url}</a></div>`)
+    .join('')
   const chat = `<!doctype html>
     <div id="chat-component" data-tv-panel="chat" popover>
       <div class="chat-window">
@@ -29,58 +22,49 @@ test("chat fetches team stats only on request and leaves unrelated links alone",
           <div class="chat-window-messages-wrapper">${messages}</div>
         </div>
       </div>
-    </div>`;
+    </div>`
   const profile = `<div id="team-profile-page" data-team-id="1234567890123456">
     <div class="profile-header-name">Sample Comets</div>
     <div class="stat-contents"><span class="stat-header">Career Record</span><h3>7W - 3L</h3></div>
-  </div>`;
-  const requests = [];
-  await page.context().route("**/*", (route) => {
-    const request = route.request();
-    if (request.isNavigationRequest() && request.url() === origin + "/home") {
-      return route.fulfill({ contentType: "text/html", body: chat });
+  </div>`
+  const requests = []
+  await page.context().route('**/*', route => {
+    const request = route.request()
+    if (request.isNavigationRequest() && request.url() === origin + '/home') {
+      return route.fulfill({ contentType: 'text/html', body: chat })
     }
-    requests.push(request.url());
-    if (request.url() === team)
-      return route.fulfill({ contentType: "text/html", body: profile });
-    return route.abort();
-  });
-  await page.goto(origin + "/home");
+    requests.push(request.url())
+    if (request.url() === team) return route.fulfill({ contentType: 'text/html', body: profile })
+    return route.abort()
+  })
+  await page.goto(origin + '/home')
   await page.addScriptTag({
-    path: resolve(process.env.TV_HOME_DIR || "dist/extension", "mount.js"),
-  });
+    path: resolve(process.env.TV_HOME_DIR || 'dist/extension', 'mount.js'),
+  })
   await page.evaluate(() => {
-    document.querySelector("#chat-component").showPopover();
-    window.preview = tvChatLinks();
-    window.preview.sync();
-  });
+    document.querySelector('#chat-component').showPopover()
+    window.preview = tvChatLinks()
+    window.preview.sync()
+  })
 
-  await page.getByRole("button", { name: "Shared links" }).click();
-  const toggle = page.getByRole("switch", { name: "Auto-preview CMG links" });
-  assert.equal(await toggle.getAttribute("aria-checked"), "false");
-  await toggle.press("Escape");
-  const details = page.locator(".tv-chat-details");
-  assert.equal(await details.getAttribute("aria-expanded"), "false");
-  assert.deepEqual(requests, []);
+  await page.getByRole('button', { name: 'Shared links' }).click()
+  const toggle = page.getByRole('switch', { name: 'Auto-preview CMG links' })
+  assert.equal(await toggle.getAttribute('aria-checked'), 'false')
+  await toggle.press('Escape')
+  const details = page.locator('.tv-chat-details')
+  assert.equal(await details.getAttribute('aria-expanded'), 'false')
+  assert.deepEqual(requests, [])
 
-  await details.click();
-  const record = page.locator(".tv-chat-record strong");
-  await record.waitFor();
-  assert.equal(await record.innerText(), "7W - 3L");
-  assert.equal(await details.getAttribute("aria-expanded"), "true");
-  await details.click();
-  assert.equal(await record.isVisible(), false);
+  await details.click()
+  const record = page.locator('.tv-chat-record strong')
+  await record.waitFor()
+  assert.equal(await record.innerText(), '7W - 3L')
+  assert.equal(await details.getAttribute('aria-expanded'), 'true')
+  await details.click()
+  assert.equal(await record.isVisible(), false)
 
-  await page.evaluate(() => window.preview.stop());
-  assert.equal(
-    await page
-      .locator(".tv-chat-preview, .tv-chat-auto, .tv-chat-library")
-      .count(),
-    0,
-  );
-  assert.deepEqual(
-    await page.locator("a").evaluateAll((nodes) => nodes.map((a) => a.href)),
-    links,
-  );
-  assert.deepEqual(requests, [team]);
-});
+  await page.evaluate(() => window.preview.stop())
+  assert.equal(await page.locator('.tv-chat-preview, .tv-chat-auto, .tv-chat-library').count(), 0)
+  assert.deepEqual(await page.locator('a').evaluateAll(nodes => nodes.map(a => a.href)), links)
+  assert.deepEqual(requests, [team])
+})
