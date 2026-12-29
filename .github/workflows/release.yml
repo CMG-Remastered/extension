@@ -1,0 +1,47 @@
+name: Prepare manual release
+
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  draft:
+    if: github.ref == 'refs/heads/main' && github.repository == 'CMG-Remastered/extension'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      # Review these together against the tested ZIP before dispatching.
+      VERSION: 0.43.8
+      RELEASE_COMMIT: 83d66fbebbd0510ba80e915301bd52d882915edb
+      ZIP_SHA256: 65e8cfcd2d12afffeed900be34b305e5fbcaec161dad3cdcc41c72c7e98fcd69
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/v${{ env.VERSION }}
+          persist-credentials: false
+
+      - name: Rebuild the reviewed tag and check every file
+        run: |
+          test "$(git rev-parse HEAD)" = "$RELEASE_COMMIT"
+          /usr/bin/python3 tools/build.py --verify
+          cd dist
+          printf '%s  CMG-Remastered-%s.zip\n' "$ZIP_SHA256" "$VERSION" > SHA256.txt
+          sha256sum --check SHA256.txt
+
+      - name: Sign build provenance for the installer
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/CMG-Remastered-${{ env.VERSION }}.zip
+          create-storage-record: false
+
+      - name: Create a draft for final verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
+            --title "CMG Remastered $VERSION" --notes "" \
+            "dist/CMG-Remastered-$VERSION.zip" dist/SHA256.txt
