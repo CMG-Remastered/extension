@@ -108,7 +108,7 @@ function tvChatAuto(cards) {
     document.addEventListener('visibilitychange',schedule)
     sync()
   }
-  return {sync,visible:inView,cached(key){
+  return {sync,refresh:links.refresh,visible:inView,cached(key){
     const hit=cache.get(key)
     return hit && performance.now()-hit.time<90000 ? hit.details : null
   },remember(key,details){
@@ -123,8 +123,8 @@ function tvChatAuto(cards) {
   }}
 }
 
-// A local index of the links CMG has already rendered. Build rows only
-// while open, and jump to the original post without following its URL.
+// Each validated destination gets one link and a separate jump to its
+// latest message. Opening the index never loads a preview.
 function tvChatIndex(cards,auto) {
   const root=document.createElement('div')
   root.className='tv-chat-library'
@@ -148,14 +148,14 @@ function tvChatIndex(cards,auto) {
     if(menu.hidden) return
     const recent=new Map()
     for(const a of thread.querySelectorAll('a[data-tv-chat-link]')) {
-      if(!cards.has(a)) continue
+      if(cards.get(a)?.url!==a.href) continue
       const key=a.href
       recent.delete(key)
       recent.set(key,a)
     }
     for(const [a,row] of rows) {
-      if(recent.get(a.href)===a) continue
-      if(document.activeElement===row) button.focus({preventScroll:true})
+      if(recent.get(a.href)===a && row.firstChild.href===a.href) continue
+      if(row.contains(document.activeElement)) button.focus({preventScroll:true})
       row.remove()
       rows.delete(a)
     }
@@ -163,14 +163,24 @@ function tvChatIndex(cards,auto) {
     for(const a of [...recent.values()].reverse()) {
       let row=rows.get(a)
       if(!row) {
-        row=document.createElement('button')
-        row.type='button'
-        row.title='Jump to message'
+        row=document.createElement('div')
         row.dataset.kind=a.dataset.tvChatKind
+        const link=document.createElement('a')
+        link.href=cards.get(a).url
+        link.target='_blank'
+        link.rel='noopener noreferrer'
         const name=document.createElement('strong')
+        const label=document.createElement('span')
+        label.className='tv-chat-label'
+        name.append(label)
         const description=document.createElement('small')
-        row.append(cards.get(a).mark.cloneNode(),name,description)
-        row.onclick=event=>{
+        link.append(cards.get(a).mark.cloneNode(),name,description)
+        const jump=document.createElement('button')
+        jump.type='button'
+        jump.title='Jump to message'
+        jump.textContent='Jump'
+        row.append(link,jump)
+        jump.onclick=event=>{
           if(!event.isTrusted) return
           close()
           if(!thread?.contains(a) || cards.get(a)?.url!==a.href) return
@@ -179,9 +189,21 @@ function tvChatIndex(cards,auto) {
         }
         rows.set(a,row)
       }
-      if(row.children[1].textContent!==a.dataset.tvChatName) row.children[1].textContent=a.dataset.tvChatName
-      if(row.lastChild.textContent!==a.dataset.tvChatCaption) row.lastChild.textContent=a.dataset.tvChatCaption
-      if(row!==next) list.insertBefore(row,next)
+      const [link,jump]=row.children
+      const [mark,name,description]=link.children
+      const source=cards.get(a).mark
+      if(mark.className!==source.className || mark.style.cssText!==source.style.cssText) mark.replaceWith(source.cloneNode())
+      if(link.getAttribute('aria-label')!==a.getAttribute('aria-label')) {
+        name.firstChild.textContent=a.dataset.tvChatName
+        link.setAttribute('aria-label',a.getAttribute('aria-label'))
+        jump.setAttribute('aria-label','Jump to message for '+a.dataset.tvChatName)
+      }
+      if(description.textContent!==a.dataset.tvChatCaption) description.textContent=a.dataset.tvChatCaption
+      if(row!==next) {
+        const focused=row.contains(document.activeElement) && document.activeElement
+        list.insertBefore(row,next)
+        if(focused) focused.focus({preventScroll:true})
+      }
       next=row.nextSibling
     }
   }
@@ -214,15 +236,17 @@ function tvChatIndex(cards,auto) {
       button.focus({preventScroll:true})
     } else if(event.key==='ArrowDown' || event.key==='ArrowUp') {
       const down=event.key==='ArrowDown'
-      const sibling=down?event.target.nextElementSibling:event.target.previousElementSibling
-      const wrap=down?list.firstChild:list.lastChild
-      const target=list.contains(sibling)?sibling:wrap
-      target?.focus()
+      const row=list.contains(event.target) && event.target.parentElement
+      const sibling=row && (down?row.nextElementSibling:row.previousElementSibling)
+      const target=sibling || (down?list.firstChild:list.lastChild)
+      target?.children[row && event.target===row.lastChild?1:0].focus()
+    } else if(list.contains(event.target) && (event.key==='ArrowLeft' || event.key==='ArrowRight')) {
+      event.target.parentElement.children[event.key==='ArrowRight'?1:0].focus()
     } else return
     event.stopPropagation()
     event.preventDefault()
   }
-  return {close,sync(pane,canLoad){
+  return {close,refresh,sync(pane,canLoad){
     thread=pane
     if(auto.hidden===canLoad) auto.hidden=!canLoad
     const header=pane.parentElement.querySelector(':scope > .chat-window-header')

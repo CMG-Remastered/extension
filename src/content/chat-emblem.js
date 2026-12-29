@@ -59,3 +59,13 @@ const tvChatEmblem=(()=>{
     return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")'
   }
 })()
+
+// Read the literal attribute from the inert response. Ignore generic icons,
+// roster photos, and any resource that doesn't belong to this identity.
+function tvChatPhoto(root,type,id) {
+  const directory=type==='team'?'team-logo':type==='profile'?'avatar':null
+  if(!directory) return
+  const src=root.querySelector('.profile-avatar > img[src]')?.getAttribute('src')
+  const photo=src?.match(/^(https:\/\/(?:www\.)?checkmategaming\.com)?\/resource\/(avatar|team-logo)\/([1-9]\d{0,15})\/\d{10}(?:\d{3})?(?:_[a-f0-9]{16})?\.(?:jpe?g|png|gif)$/)
+  if(photo && photo[2]===directory && photo[3]===id) return photo[1]?src:location.origin+src
+}

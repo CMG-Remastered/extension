@@ -1,5 +1,5 @@
-// These are public fields already present in the one CMG response. Never
-// request an avatar, team member page or any markup referenced by that HTML.
+// Extract only text and validated roster paths here. No roster lookups.
+// The separate identity photo check only accepts the linked CMG account.
 function tvChatDetails(root,type) {
   const lines=[]
   const recent=Array.from(root.querySelectorAll('h3.profile-page-recent-matches > span'),s=>s.textContent.trim()).slice(0,5)
@@ -20,8 +20,9 @@ function tvChatDetails(root,type) {
   }
   if(type!=='team') return lines
   const seen=new Set()
-  const roster=document.createElement('span')
+  const roster=document.createElement('details')
   roster.className='tv-chat-roster'
+  const players=document.createElement('span')
   for(const anchor of root.querySelectorAll('.roster-item .roster-info a[href]')) {
     const path=anchor.getAttribute('href').match(/^(?:https:\/\/(?:www\.)?checkmategaming\.com)?(\/profile\/([1-9]\d{0,15})\/[\w.-]{1,80}\/?)$/)
     const name=anchor.textContent.trim()
@@ -31,15 +32,26 @@ function tvChatDetails(root,type) {
     link.href=location.origin+path[1]
     link.target='_blank'
     link.rel='noopener noreferrer'
-    link.textContent=name
-    link.title='Open '+name+' on CMG'
-    roster.append(link)
+    const label=document.createElement('span')
+    label.className='tv-chat-label'
+    // Prefer a word boundary in a handle like NorthStarGamingClub. The
+    // optional breaks leave its exact text intact for copying.
+    for(const part of name.split(/(?<=[a-z0-9])(?=[A-Z])/)) {
+      if(label.hasChildNodes()) label.append(document.createElement('wbr'))
+      label.append(part)
+    }
+    link.append(label)
+    link.setAttribute('aria-label','Open '+name+' · CMG Player in a new tab')
+    players.append(link)
     if(seen.size===8) break
   }
   if(seen.size) {
-    const heading=document.createElement('span')
+    const heading=document.createElement('summary')
     heading.textContent='Roster'
-    roster.prepend(heading)
+    const count=document.createElement('span')
+    count.textContent=seen.size+(seen.size===1?' player':' players')
+    heading.append(count)
+    roster.append(heading,players)
     lines.push(roster)
   }
   return lines

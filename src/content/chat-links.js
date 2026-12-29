@@ -4,6 +4,7 @@ function tvChatLinks() {
   const cards=new Map()
   const codes=tvChatCodes()
   const auto=tvChatAuto(cards)
+  const names=tvChatNames()
   let serial=0
   const selector='#chat-component :is(.chat-message-content-message,.chat-message-content-translation) a[href],#chat-component .chat-message-content > a[href],#chat-component .chat-message-content > .tv-chat-preview > a[href]'
   const cmg=/^https:\/\/(?:www\.)?checkmategaming\.com$/
@@ -95,6 +96,9 @@ function tvChatLinks() {
       statLine.className='tv-chat-'+kind
       const amount=document.createElement('strong')
       amount.textContent=kind==='rank'?value.replace(/^#?([\d,]+)(?:st|nd|rd|th)?$/i,'#$1'):value
+      // Preserve full ranks and records. Switch the entire group to labeled
+      // rows when even a wide bubble can't give each value breathing room.
+      if(amount.textContent.length>(kind==='rank'?7:15)) numbers.dataset.stacked=''
       const label=document.createElement('span')
       label.textContent=kind==='record'?'Record':'Rank'
       statLine.append(label,amount)
@@ -114,7 +118,21 @@ function tvChatLinks() {
     }
     if(numbers.childElementCount) lines.push(numbers)
     lines.push(...tvChatDetails(root,type))
-    return {name:name.slice(0,80),lines}
+    return {name:name.slice(0,80),lines,photo:tvChatPhoto(root,type,id)}
+  }
+
+  // Only fetch a verified CMG image as part of a requested public preview.
+  // Never pass remote markup or URLs to a live <img> in the chat.
+  async function loadPhoto(details,options) {
+    if(!details.photo) return
+    if(details.picture) return details.picture
+    const url=new URL(details.photo)
+    const image=await fetch(location.origin+url.pathname,options)
+    const limit=512*1024
+    if(!image.ok || !/^image\/(jpeg|png|gif)\b/i.test(image.headers.get('content-type')) ||
+       Number(image.headers.get('content-length'))>limit) return
+    const picture=await image.blob()
+    if(picture.size && picture.size<=limit) return details.picture=picture
   }
 
   function add(a,info) {
@@ -123,7 +141,21 @@ function tvChatLinks() {
     mark.setAttribute('aria-hidden','true')
     const emblem=tvChatEmblem(info)
     if(emblem) mark.style.setProperty('--tv-emblem',emblem)
-    a.prepend(mark)
+    const nameTag=document.createElement('span')
+    nameTag.className='tv-chat-name'
+    nameTag.setAttribute('aria-hidden','true')
+    const label=document.createElement('span')
+    label.className='tv-chat-label'
+    nameTag.append(label)
+    const original=new Map(['target','rel','aria-label'].map(attr=>[attr,a.getAttribute(attr)]))
+    a.target='_blank'
+    a.rel='noopener noreferrer'
+    a.prepend(mark,nameTag)
+    function labelLink(name) {
+      label.dataset.name=name
+      a.setAttribute('aria-label','Open '+name+' · '+info.caption+' in a new tab')
+    }
+    labelLink(info.name)
     a.dataset.tvChatLink=info.label
     a.dataset.tvChatKind=info.type
     a.dataset.tvChatCaption=info.caption
@@ -133,13 +165,14 @@ function tvChatLinks() {
     wrap.className='tv-chat-preview'
     a.before(wrap)
     wrap.append(a)
-    const card={url:info.url,mark,wrap,controller:null}
+    const card={url:info.url,mark,nameTag,original,wrap,controller:null}
     cards.set(a,card)
     if(!info.stats) return
     const button=document.createElement('button')
     const noun=info.type==='event'?'details':'stats'
     button.type='button'
     button.className='tv-chat-details'
+    button.textContent=info.type==='event'?'Details':'Stats'
     button.setAttribute('aria-expanded','false')
     const status=document.createElement('span')
     status.className='tv-chat-stats'
@@ -156,18 +189,24 @@ function tvChatLinks() {
       button.title=button.getAttribute('aria-label')
       a.dataset.tvChatCaption=status.hidden && card.metric ? info.caption+' · '+card.metric : info.caption
     }
-    function reveal() {
+    function reveal(roster) {
       if(status.hidden || !button.closest('#chat-component:popover-open')) return
       const viewport=a.closest('.chat-window-messages')?.getBoundingClientRect()
-      const action=button.getBoundingClientRect()
-      if(viewport && action.bottom>viewport.top && action.top<viewport.bottom)
-        wrap.scrollIntoView({block:wrap.offsetHeight>viewport.height?'start':'nearest',inline:'nearest',behavior:'instant'})
+      const action=(roster?.firstChild || button).getBoundingClientRect()
+      if(!viewport || action.bottom<=viewport.top || action.top>=viewport.bottom) return
+      // Leave room for both scroll margins when the expanded roster and
+      // its stats would otherwise land flush against the conversation edge.
+      const target=roster?.open && wrap.offsetHeight+30>viewport.height ? roster : wrap
+      target.scrollIntoView({block:target.offsetHeight>viewport.height?'start':'nearest',inline:'nearest',behavior:'instant'})
     }
     function expand(open) {
       status.hidden=!open
       button.setAttribute('aria-expanded',String(open))
       labelButton()
-      if(!open) return
+      if(!open) {
+        status.querySelector('.tv-chat-roster[open]')?.removeAttribute('open')
+        return
+      }
       if(!card.loaded) {
         status.textContent='Loading '+noun+'…'
         card.load(false)
@@ -180,6 +219,12 @@ function tvChatLinks() {
       if(event.key!=='Escape' || status.hidden) return
       event.preventDefault()
       event.stopPropagation()
+      const roster=event.target.closest('.tv-chat-roster[open]')
+      if(roster) {
+        roster.open=false
+        roster.firstChild.focus({preventScroll:true})
+        return
+      }
       expand(false)
       button.focus({preventScroll:true})
     }
@@ -194,8 +239,9 @@ function tvChatLinks() {
       try {
         const key=info.type+':'+info.id
         let details=automatic && auto.cached(key)
+        const options={mode:'same-origin',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal}
         if(!details) {
-          response=await fetch(info.stats,{mode:'same-origin',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal})
+          response=await fetch(info.stats,options)
           if(!response.ok || !/^text\/html\b/i.test(response.headers.get('content-type'))) throw Error('Unavailable')
           details=summary(await response.text(),info)
         }
@@ -204,13 +250,33 @@ function tvChatLinks() {
         const {name,lines}=details
         a.dataset.tvChatLink=info.kind+' · '+name
         a.dataset.tvChatName=name
-        // A short fact gives context even while closed. The reader alone
-        // controls expansion, including during a slow or automatic request.
+        labelLink(name)
+        // Keep player and team records inside Stats, including after an
+        // automatic preview. The compact identity stays the same height.
         status.replaceChildren(...(lines.length?lines.map(line=>line.cloneNode(true)):['No public '+noun]))
-        card.metric=status.querySelector('.tv-chat-record strong,.tv-chat-entry strong')?.textContent
+        const roster=status.querySelector('.tv-chat-roster')
+        if(roster) roster.ontoggle=()=>reveal(roster)
+        card.metric=status.querySelector('.tv-chat-entry strong')?.textContent
         card.loaded=true
         labelButton()
         reveal()
+        status.removeAttribute('aria-busy')
+        auto.refresh()
+        if(details.photo) {
+          // A missing, invalid or blocked photo never replaces working stats.
+          try {
+            const photo=await loadPhoto(details,options)
+            if(!photo || !current() || controller.signal.aborted) return
+            const img=new Image()
+            card.photo=URL.createObjectURL(photo)
+            img.src=card.photo
+            await img.decode()
+            if(!current() || controller.signal.aborted) return
+            mark.style.setProperty('--tv-photo','url("'+card.photo+'")')
+            mark.classList.add('has-photo')
+            auto.refresh()
+          } catch { /* Keep the local emblem. */ }
+        }
       } catch {
         if(!current() || status.hidden) return
         const retryable=!response || controller.signal.aborted || response.status>=500 || response.status===408
@@ -241,7 +307,13 @@ function tvChatLinks() {
 
   function remove(a,card) {
     card.controller?.abort()
+    if(card.photo) URL.revokeObjectURL(card.photo)
+    for(const [attr,value] of card.original) {
+      if(value===null) a.removeAttribute(attr)
+      else a.setAttribute(attr,value)
+    }
     card.mark.remove()
+    card.nameTag.remove()
     card.button?.remove()
     card.status?.remove()
     card.wrap.replaceWith(...card.wrap.childNodes)
@@ -255,10 +327,11 @@ function tvChatLinks() {
     sync() {
       for(const [a,card] of cards) {
         if(!a.isConnected || !a.matches(selector) || identify(a)?.url!==card.url ||
-           a.parentNode!==card.wrap || a.firstChild!==card.mark ||
+           a.parentNode!==card.wrap || a.firstChild!==card.mark || card.mark.nextSibling!==card.nameTag ||
            (card.button && (a.nextSibling!==card.button || card.button.nextSibling!==card.status))) remove(a,card)
       }
       const chat=document.getElementById('chat-component')
+      names.sync(chat)
       codes.sync(chat)
       if(!chat) return auto.stop()
       for(const a of chat.querySelectorAll(selector)) {
@@ -269,11 +342,63 @@ function tvChatLinks() {
       auto.sync()
     },
     stop() {
+      names.sync(null)
       auto.stop()
       codes.stop()
       for(const [a,card] of cards) remove(a,card)
     }
   }
+}
+
+// Give clipped names the link's own space. No duplicate text or floating
+// layer over the adjacent player, original URL or disclosure button.
+function tvChatNames() {
+  let panel,events,active,timer
+  function close() {
+    clearTimeout(timer)
+    active?.removeAttribute('data-reveal')
+    active=null
+  }
+  function show(event) {
+    const link=event.target.closest('a')
+    if(!link || link.contains(event.relatedTarget) || event.pointerType==='touch') return
+    const label=link.querySelector('.tv-chat-label')
+    if(!label) return
+    close()
+    if(label.scrollWidth<=label.clientWidth) return
+    active=label
+    const reveal=()=>label.setAttribute('data-reveal','')
+    if(event.type==='focusin') reveal()
+    else timer=setTimeout(reveal,180)
+  }
+  function leave(event) {
+    const link=active?.closest('a')
+    if(link?.contains(event.target) && !link.contains(event.relatedTarget)) close()
+  }
+  return {sync(chat) {
+    if(active && (!active.isConnected || !active.getClientRects().length)) close()
+    if(chat===panel) return
+    close()
+    events?.abort()
+    panel=chat
+    if(!panel) return
+    events=new AbortController()
+    const listen=(name,handler)=>panel.addEventListener(name,handler,{capture:true,signal:events.signal})
+    listen('pointerover',show)
+    listen('pointerout',leave)
+    listen('focusin',show)
+    listen('focusout',leave)
+    listen('scroll',close)
+    listen('pointerdown',close)
+    listen('beforetoggle',close)
+    listen('keydown',event=>{
+      if(active && event.key==='Escape') {
+        close()
+        event.stopPropagation()
+        event.preventDefault()
+      }
+    })
+  }}
 }
 
 // Every correction belongs to its own sender and message. Never infer which

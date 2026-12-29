@@ -84,6 +84,29 @@ function showBoard() {
   const group=size=>parseInt(size,10)===1?'Solo':parseInt(size,10)===2?'Duo':'Squads'
   const labels=['All','Solo','Duo','Squads']
   const formatNames={All:'All formats',Solo:'Singles',Duo:'Doubles',Squads:'Squads'}
+  const formatName=size=>formatNames[size] || (size==='3v3'?'Trios':formatNames[group(size)])
+  // Draw each side from the centre out. The visor and shoulder cutouts stay
+  // transparent on both themes. Use the ladder marks for unrestricted sizes.
+  function formation(size) {
+    const count=Number(/^(\d+)v\1$/i.exec(size)?.[1]) || ({Solo:1,Duo:2})[size]
+    let side=''
+    if(count && count<=5) {
+      for(let i=count-1;i>=0;i--) {
+        const step=count===5?10:13
+        side+='<g transform="translate('+(-i*step)+' 0)" opacity="'+(1-i*.13)+'">'+
+          '<path d="M-18 10V8a6 6 0 0 1 12 0l1 1-9 1v2l7-1-.5 3-3 2h-4z"/>'+
+          '<path d="M-18 10V8a6 6 0 0 1 6-6l-2 8v2l2 4h-2.5z" fill="#081927" opacity=".28"/>'+
+          '<path d="M-16 17l4 3 4-3 5 3 1 5h-20l1-5z" stroke="var(--row)" stroke-width="2" paint-order="stroke"/>'+
+          '<path d="M-16 17l4 3v5h-10l1-5z" fill="#081927" opacity=".23"/></g>'
+      }
+    } else {
+      side='<path d="M-39 5h7l-6 17h-7z" opacity=".45"/><path d="M-28 5h7l-6 17h-7z" opacity=".7"/><path d="M-17 5h7l-6 17h-7z"/>'
+    }
+    return '<svg class="tv-formation" aria-hidden="true" focusable="false" viewBox="-72 0 144 28">'+
+      '<g class="tv-formation-side" transform="translate(-8 0)">'+side+'</g>'+
+      '<g class="tv-formation-side" transform="translate(8 0) scale(-1 1)">'+side+'</g>'+
+      '<path d="M4 3l-8 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
+  }
   function choose(label) {
     selected=label
     tabChoice(key+'-size',label)
@@ -99,18 +122,44 @@ function showBoard() {
   }
   chooser.onclick=()=>{
     const picker=choiceDialog(game.name+' · '+(xp?'XP':'Cash')+' matches','Choose format')
-    const exact=[...new Set(current.map(row=>row.size))].sort((a,b)=>parseInt(a)-parseInt(b))
-    for(const label of (exact.length?['All',...exact]:labels)) {
-      const option=document.createElement('button')
-      option.className='quiet-button'
-      option.innerHTML='<strong></strong><span></span>'
-      option.querySelector('strong').textContent=formatNames[label] || label
-      option.querySelector('span').textContent=labels.includes(label)?'':formatNames[group(label)]
-      if(label===selected) option.insertAdjacentHTML('beforeend',icon('check'))
-      option.onclick=()=>{picker.close();choose(label)}
-      picker.append(option)
+    picker.classList.add('tv-format-picker')
+    const art=document.createElement('img')
+    art.alt=''
+    art.src=artFor(game)
+    picker.querySelector('header').prepend(art)
+    const list=document.createElement('div')
+    list.className='tv-format-options'
+    picker.append(list)
+    const exact=[...new Set(current.map(row=>row.size).filter(Boolean))].sort((a,b)=>parseInt(a)-parseInt(b))
+    const choices=exact.length?['All',...exact]:[...labels]
+    // The board's Squads tab can cover several exact sizes. Don't mark one
+    // of them as selected unless it actually represents the whole filter.
+    let active=selected
+    if(!choices.includes(selected)) {
+      const members=exact.filter(size=>group(size)===selected)
+      if(members.length===1) active=members[0]
+      else choices.splice(members.length?choices.indexOf(members[0]):choices.length,0,selected)
     }
-    showChoices(picker)
+    for(const label of choices) {
+      const option=document.createElement('button')
+      option.className='tv-format-option'
+      option.setAttribute('aria-pressed',String(label===active))
+      option.autofocus=label===active
+      option.innerHTML='<strong></strong><span></span>'+formation(label)+'<i aria-hidden="true">'+icon('check')+'</i>'
+      option.querySelector('strong').textContent=label==='Squads' && exact.length?'All squads':formatNames[label] || label
+      option.querySelector('span').textContent=labels.includes(label)?'':formatName(label)
+      option.onclick=()=>{picker.close();choose(label)}
+      list.append(option)
+    }
+    list.onkeydown=event=>{
+      const options=[...list.children]
+      const i=options.indexOf(event.target)
+      const next={ArrowDown:(i+1)%options.length,ArrowUp:(i+options.length-1)%options.length,Home:0,End:options.length-1}[event.key]
+      if(!Number.isInteger(next) || event.altKey || event.metaKey || event.ctrlKey) return
+      event.preventDefault()
+      options[next].focus()
+    }
+    showChoices(picker,true)
   }
   function filter() {
     const tab=labels.includes(selected)?selected:group(selected)
@@ -120,7 +169,7 @@ function showBoard() {
       button.classList.toggle('selected',active)
     }
     chooser.querySelector('.tv-format-compact').textContent=selected==='All'?'Format':formatNames[selected]||selected
-    chooser.querySelector('strong').textContent=formatNames[selected] || selected+' · '+formatNames[tab]
+    chooser.querySelector('strong').textContent=formatNames[selected] || selected+' · '+formatName(selected)
     chooser.querySelector('em').textContent=[game.name,xp?'XP Matches':'Cash Matches',formatNames[selected]||selected].join(' · ')
     const terms=search.value.trim().toLowerCase().split(/\s+/)
     let count=0

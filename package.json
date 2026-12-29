@@ -1,0 +1,21 @@
+{
+  "name": "cmg-remastered",
+  "private": true,
+  "description": "An independent desktop extension for Checkmate Gaming.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "python tools/build.py",
+    "test": "npm run build && npm run test:unit && npm run test:browser",
+    "test:unit": "python -m unittest discover -s tests && node --test tests/*.test.mjs",
+    "test:browser": "node --test --test-concurrency=1 tests/browser/*.test.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "playwright": "1.64.1",
+    "prettier": "3.10.3"
+  }
+}

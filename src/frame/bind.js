@@ -52,12 +52,19 @@ function choiceDialog(label,title) {
   picker.onclose=()=>picker.remove()
   return picker
 }
-function showChoices(picker) {
+function showChoices(picker,closeInHeader=false) {
   const cancel=document.createElement('button')
-  cancel.className='text-button'
-  cancel.textContent='Cancel'
+  if(closeInHeader) {
+    cancel.className='tv-choice-close'
+    cancel.setAttribute('aria-label','Cancel')
+    cancel.innerHTML=icon('close')
+    picker.querySelector('header').append(cancel)
+  } else {
+    cancel.className='text-button'
+    cancel.textContent='Cancel'
+    picker.append(cancel)
+  }
   cancel.onclick=()=>picker.close()
-  picker.append(cancel)
   document.body.append(picker)
   picker.showModal()
 }
