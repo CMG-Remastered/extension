@@ -2,21 +2,21 @@
 
 An independent desktop extension for Checkmate Gaming. It reorganizes match rooms, adds searchable rules, and opens team and player details inside chat.
 
-[Download on GitHub](https://github.com/CMG-Remastered/extension/releases/tag/v0.43.8) · [Install guide](https://cmg-remastered-privacy.pages.dev/help/) · [Preview](https://cmg-remastered-privacy.pages.dev/home/) · [Privacy](https://cmg-remastered-privacy.pages.dev/) · [Changes](CHANGELOG.md)
+[Download on GitHub](https://github.com/CMG-Remastered/extension/releases/tag/v0.43.9) · [Install guide](https://cmg-remastered-privacy.pages.dev/help/) · [Preview](https://cmg-remastered-privacy.pages.dev/home/) · [Privacy](https://cmg-remastered-privacy.pages.dev/) · [Changes](CHANGELOG.md)
 
-Use **CMG-Remastered-0.43.8.zip** under Assets for desktop Chrome or Brave. Updates are manual. You can [inspect the packaged files](https://cmg-remastered-privacy.pages.dev/source/) before installing.
+Use **CMG-Remastered-0.43.9.zip** under Assets for desktop Chrome or Brave. Updates are manual. You can [inspect the packaged files](https://cmg-remastered-privacy.pages.dev/source/) before installing.
 
-**0.43.9 is in development.** Google declined the store update under its [gambling policy](https://developer.chrome.com/docs/webstore/program-policies/regulated-goods-and-services).
+Google declined an earlier Chrome Web Store update under its [gambling policy](https://developer.chrome.com/docs/webstore/program-policies/regulated-goods-and-services). This independent release includes cash match listings, acceptance controls and Arena estimates.
 
 ## Build
 
 Run from the repository root with Python 3.12 or later. The build works offline and uses only the standard library.
 
 ```sh
-python tools/build.py
+python tools/build.py --verify
 ```
 
-Load `dist/extension` as an unpacked extension in Chrome or Brave. The same files go into the versioned ZIP under `dist/`. After editing a source file, rebuild, reload the extension, and refresh the CMG tab.
+Load `dist/extension` as an unpacked extension in Chrome or Brave. The same files go into the versioned ZIP under `dist/`. The verification step checks every file against the version's inventory in `releases/`. After editing a source file, run `python tools/build.py` without verification, reload the extension, and refresh the CMG tab.
 
 ## Test
 
@@ -28,7 +28,7 @@ npx playwright install chromium
 npm test
 ```
 
-The tests check the packaged files, site access, Arena results and alerts, tournament prices, chat requests, and keyboard navigation in Matchfinder. They can't detect new markup on the live site. Run `npm run format:check` for formatting.
+The tests check the packaged files, site access, late-loading ad placements, Arena results and alerts, tournament prices, chat requests, and keyboard navigation in Matchfinder. They can't detect new markup on the live site. Run `npm run format:check` for formatting.
 
 ## Where to start
 
@@ -49,19 +49,19 @@ The extension can read and change supported pages on `checkmategaming.com` and `
 From the download folder, check the ZIP against GitHub’s signed release record with the [GitHub CLI](https://cli.github.com/manual/gh_release_verify-asset).
 
 ```sh
-gh release verify-asset v0.43.8 CMG-Remastered-0.43.8.zip --repo CMG-Remastered/extension
+gh release verify-asset v0.43.9 CMG-Remastered-0.43.9.zip --repo CMG-Remastered/extension
 ```
 
 The [release workflow](.github/workflows/release.yml) runs on `main`, rebuilds the pinned release tag, and checks the files and final ZIP before creating a draft. You can also verify the workflow’s signed build record.
 
 ```sh
-gh attestation verify CMG-Remastered-0.43.8.zip --repo CMG-Remastered/extension --signer-workflow CMG-Remastered/extension/.github/workflows/release.yml
+gh attestation verify CMG-Remastered-0.43.9.zip --repo CMG-Remastered/extension --signer-workflow CMG-Remastered/extension/.github/workflows/release.yml
 ```
 
-To rebuild independently, run `python tools/build.py --verify` in a separate checkout of the [v0.43.8 tag](https://github.com/CMG-Remastered/extension/tree/v0.43.8). It compares each packaged file with the [release checksums](releases/0.43.8.sha256). The published ZIP has this SHA-256 digest.
+To rebuild independently, run `python tools/build.py --verify` in a separate checkout of the [v0.43.9 tag](https://github.com/CMG-Remastered/extension/tree/v0.43.9). It compares each packaged file with the [release checksums](releases/0.43.9.sha256). The published ZIP has this SHA-256 digest.
 
 ```text
-65e8cfcd2d12afffeed900be34b305e5fbcaec161dad3cdcc41c72c7e98fcd69
+79707212bd8f62653d5f2a44654cdfbc77fccf01422cebe10ca09e1e7a42895d
 ```
 
 Different compression libraries can produce different archive hashes from identical files. The individual checksums let you verify the contents independently.

@@ -1,6 +1,6 @@
 # Changes
 
-## 0.43.9 — In development
+## 0.43.9 — Manual release
 
 - Open shared CMG links from the chat header. Automatic previews are optional and reset when the conversation closes.
 - Filter Matchfinder offers by exact team size. Escape closes the picker and returns focus to the filter.
@@ -10,4 +10,4 @@
 
 ## 0.43.8 — Manual release
 
-The first standalone source snapshot. The [install guide](https://cmg-remastered-privacy.pages.dev/help/) and [packaged code](https://cmg-remastered-privacy.pages.dev/source/) correspond to this version.
+The first standalone source snapshot. [Download 0.43.8](https://github.com/CMG-Remastered/extension/releases/tag/v0.43.8) or [browse its source](https://github.com/CMG-Remastered/extension/tree/v0.43.8).
