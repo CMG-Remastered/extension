@@ -2,9 +2,11 @@
 
 An independent desktop extension for Checkmate Gaming. It reorganizes match rooms, adds searchable rules, and opens team and player details inside chat.
 
-[Preview](https://cmg-remastered-privacy.pages.dev/home/) · [Install the manual release](https://cmg-remastered-privacy.pages.dev/help/) · [Privacy](https://cmg-remastered-privacy.pages.dev/) · [Changes](CHANGELOG.md)
+[Download on GitHub](https://github.com/CMG-Remastered/extension/releases/tag/v0.43.8) · [Install guide](https://cmg-remastered-privacy.pages.dev/help/) · [Preview](https://cmg-remastered-privacy.pages.dev/home/) · [Privacy](https://cmg-remastered-privacy.pages.dev/) · [Changes](CHANGELOG.md)
 
-**0.43.9 is in development.** The manual download is [0.43.8](https://cmg-remastered-privacy.pages.dev/source/). Google declined the store update under its [gambling policy](https://developer.chrome.com/docs/webstore/program-policies/regulated-goods-and-services). Manual installations require manual updates.
+Use **CMG-Remastered-0.43.8.zip** under Assets for desktop Chrome or Brave. Updates are manual. You can [inspect the packaged files](https://cmg-remastered-privacy.pages.dev/source/) before installing.
+
+**0.43.9 is in development.** Google declined the store update under its [gambling policy](https://developer.chrome.com/docs/webstore/program-policies/regulated-goods-and-services).
 
 ## Build
 
@@ -44,7 +46,19 @@ The extension can read and change supported pages on `checkmategaming.com` and `
 
 ## Verify the manual release
 
-In a separate checkout of the `v0.43.8` tag, run `python tools/build.py --verify`. It compares each packaged file with the [release checksums](releases/0.43.8.sha256). The published ZIP has this SHA-256 digest.
+From the download folder, check the ZIP against GitHub’s signed release record with the [GitHub CLI](https://cli.github.com/manual/gh_release_verify-asset).
+
+```sh
+gh release verify-asset v0.43.8 CMG-Remastered-0.43.8.zip --repo CMG-Remastered/extension
+```
+
+The [release workflow](.github/workflows/release.yml) runs on `main`, rebuilds the pinned release tag, and checks the files and final ZIP before creating a draft. You can also verify the workflow’s signed build record.
+
+```sh
+gh attestation verify CMG-Remastered-0.43.8.zip --repo CMG-Remastered/extension --signer-workflow CMG-Remastered/extension/.github/workflows/release.yml
+```
+
+To rebuild independently, run `python tools/build.py --verify` in a separate checkout of the [v0.43.8 tag](https://github.com/CMG-Remastered/extension/tree/v0.43.8). It compares each packaged file with the [release checksums](releases/0.43.8.sha256). The published ZIP has this SHA-256 digest.
 
 ```text
 65e8cfcd2d12afffeed900be34b305e5fbcaec161dad3cdcc41c72c7e98fcd69
