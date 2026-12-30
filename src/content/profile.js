@@ -25,7 +25,7 @@ function tvProfile() {
   const actionObserver = new MutationObserver(syncActions)
   actionObserver.observe(header, { childList: true, subtree: true, characterData: true })
   syncActions()
-  const stopEditor = tvHeaderEditor(root)
+  const stopEditor = tvHeaderEditor()
   const annotate = () => {
     for (const el of root.querySelectorAll(
       '.recent-matches h3.profile-page-recent-matches > span',
@@ -206,28 +206,11 @@ function tvProfile() {
 
 // CMG's Croppie widget keeps the source point at the frame center in
 // transform-origin. Drive its range input so its export uses the same zoom.
-function tvHeaderEditor(root) {
+function tvHeaderEditor() {
   const selector =
     '.upload-image-form .upload-image-croppie-block.zoom .croppie-container:has(.cr-viewport[style*="1140px"])'
   const events = new AbortController()
   const listen = { capture: true, signal: events.signal }
-  // Keep only a short-lived receipt for this tab and profile. CMG navigates
-  // away on submission, so a successful crop cannot be confirmed in-dialog.
-  const receipt = 'cmgr.header.' + root.dataset.memberId
-  let notice
-  try {
-    const timestamp = Number(sessionStorage.getItem(receipt))
-    sessionStorage.removeItem(receipt)
-    if (timestamp > Date.now() - 120000) {
-      notice = document.createElement('p')
-      notice.dataset.tvHeaderReceipt = ''
-      notice.setAttribute('role', 'status')
-      notice.textContent = 'CMG Remastered prepared a 1140 × 300 JPEG for upload.'
-      root.prepend(notice)
-    }
-  } catch {
-    // Storage can be disabled independently of image uploads.
-  }
   let active
   let drag
 
@@ -388,18 +371,12 @@ function tvHeaderEditor(root) {
         }
       }
       event.formData.set(field.name, jpeg)
-      try {
-        sessionStorage.setItem(receipt, String(Date.now()))
-      } catch {
-        // The receipt is optional.
-      }
     },
     listen,
   )
 
   return () => {
     resize.disconnect()
-    notice?.remove()
     events.abort()
   }
 }
