@@ -206,6 +206,7 @@ function tvMatchList(root, update, source) {
       const response = await fetch(path, {
         mode: 'same-origin',
         credentials: 'same-origin',
+        referrerPolicy: 'no-referrer',
         cache: 'no-store',
         redirect: 'error',
         signal: controller.signal,

@@ -3,6 +3,35 @@ import test from 'node:test'
 import { openFixture } from './extension.mjs'
 
 const history = '/cmg-arena/call-of-duty-modern-warfare-4/matches'
+
+test('My Matches omits the referring page from Arena and team requests', async t => {
+  const page = await openFixture(
+    t,
+    '/my-matches?private=fixture',
+    `<!doctype html>
+    <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header shrink-sidebar">
+      <header id="header-vue" class="mdl-layout__header"><div class="header-wrapper">
+        <div class="mdl-layout__header-row"><div class="header-navigation">
+          <a href="/tournaments">Tournaments</a><a href="/ladders">XP</a>
+          <a href="/challenges">Cash</a><a href="/leaderboards">Rankings</a>
+        </div></div>
+      </div></header>
+      <main id="my-matches-vue">
+        <div class="my-matches-tabs"><a class="my-matches-tab" href="#all">All</a></div>
+      </main>
+    </div>`,
+  )
+  const member = '11111111-2222-3333-4444-555555555555'
+  const paths = [history, `/api/core/teamsForMember/${member}/null/null/null`]
+  const requests = paths.map(path => page.waitForRequest(new URL(path, page.url()).href))
+  await page.locator('#my-matches-vue').evaluate((root, id) => {
+    root.dataset.memberUuid = id
+  }, member)
+  for (const request of await Promise.all(requests)) {
+    assert.equal((await request.allHeaders()).referer, undefined, request.url())
+  }
+})
+
 const matches = [
   ['In progress', 'W'],
   ['In-Progress', 'W'],
