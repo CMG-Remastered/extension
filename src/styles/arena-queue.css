@@ -1,98 +1,98 @@
-/* The first ring owns the live timer. The second is CMG's aria-hidden copy. */
-@media (min-width: 768px) {
-  html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] .sidebar {
-    & .strikes-panel__count {
-      color: var(--tv-ink);
-    }
+html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] .sidebar {
+  & .strikes-panel__count {
+    color: var(--tv-ink);
+  }
 
-    /* The guide works even when CMG's decorative images or icon font fail. */
-    & .how-panel {
-      & summary {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        min-height: 32px;
-        cursor: pointer;
-        list-style: none;
-        &::after {
-          content: '';
-          width: 8px;
-          height: 8px;
-          margin: 0 6px 4px 10px;
-          border: solid var(--tv-muted);
-          border-width: 0 1.5px 1.5px 0;
-          transform: rotate(45deg);
-        }
-        &:hover::after {
-          border-color: var(--tv-ink);
-        }
-        &:focus-visible {
-          outline: 2px solid var(--tv-focus);
-          outline-offset: 3px;
-        }
+  /* The guide works even when CMG's decorative images or icon font fail. */
+  & .how-panel {
+    & summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 32px;
+      cursor: pointer;
+      list-style: none;
+      &::after {
+        content: '';
+        width: 8px;
+        height: 8px;
+        margin: 0 6px 4px 10px;
+        border: solid var(--tv-muted);
+        border-width: 0 1.5px 1.5px 0;
+        transform: rotate(45deg);
       }
-      &[open] summary::after {
-        transform: translateY(4px) rotate(225deg);
+      &:hover::after {
+        border-color: var(--tv-ink);
       }
-      & .side-icon,
-      & .how-panel__chevron {
-        display: none;
-      }
-      & ul {
-        counter-reset: step;
-        gap: 14px;
-        margin-top: 12px;
-      }
-      & li {
-        display: grid;
-        grid-template-columns: 22px minmax(0, 1fr);
-        gap: 10px;
-        align-items: start;
-        min-height: 0;
-        counter-increment: step;
-        &::before {
-          content: counter(step);
-          text-align: center;
-          color: var(--tv-ink);
-          background: var(--tv-soft);
-          border-radius: 50%;
-          font: 600 13px/22px var(--tv-font);
-        }
+      &:focus-visible {
+        outline: 2px solid var(--tv-focus);
+        outline-offset: 3px;
       }
     }
-    & .how-panel p,
-    & .strikes-panel__note {
-      margin: 0;
-      color: var(--tv-muted);
-      font: 400 14px/1.5 var(--tv-font);
-      text-wrap: pretty;
+    &[open] summary::after {
+      transform: translateY(4px) rotate(225deg);
     }
-    & .strikes-panel {
-      & h2 .material-icons {
-        display: none;
-      }
-      & .strikes-panel__count {
-        font: 550 15px/1.4 var(--tv-font);
-        text-transform: none;
-      }
-      & .strikes-panel__meter {
-        margin-bottom: 12px;
-      }
-      & .strikes-panel__meter span {
-        height: 6px;
-        border: 0;
-      }
-      & .strikes-panel__meter span:not(.active) {
-        background: light-dark(#e1e7e3, #434543);
-      }
-      & a {
-        color: var(--tv-accent);
-        text-decoration: underline;
-        text-underline-offset: 3px;
+    & .side-icon,
+    & .how-panel__chevron {
+      display: none;
+    }
+    & ul {
+      counter-reset: step;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    & li {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      min-height: 0;
+      counter-increment: step;
+      &::before {
+        content: counter(step);
+        text-align: center;
+        color: var(--tv-ink);
+        background: var(--tv-soft);
+        border-radius: 50%;
+        font: 600 13px/22px var(--tv-font);
       }
     }
   }
+  & .how-panel p,
+  & .strikes-panel__note {
+    margin: 0;
+    color: var(--tv-muted);
+    font: 400 14px/1.5 var(--tv-font);
+    text-wrap: pretty;
+  }
+  & .strikes-panel {
+    & h2 .material-icons {
+      display: none;
+    }
+    & .strikes-panel__count {
+      font: 550 15px/1.4 var(--tv-font);
+      text-transform: none;
+    }
+    & .strikes-panel__meter {
+      margin-bottom: 12px;
+    }
+    & .strikes-panel__meter span {
+      height: 6px;
+      border: 0;
+    }
+    & .strikes-panel__meter span:not(.active) {
+      background: light-dark(#e1e7e3, #434543);
+    }
+    & a {
+      color: var(--tv-accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
 
+/* The first ring owns the live timer. The second is CMG's aria-hidden copy. */
+@media (min-width: 768px) {
   html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] .queue-panel {
     &:has(> .progress-ring .progress-ring__time) {
       grid-template-columns: minmax(0, 1fr) auto auto;
