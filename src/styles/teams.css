@@ -536,28 +536,14 @@ html[data-tv-view='native'] #team-profile-page[data-tv-surface='team'] {
   & .roster-matches {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    column-gap: 24px;
     & > :is(.roster-col, .matches-col) {
       min-width: 0;
       width: 100%;
       margin: 0;
     }
-    @media (min-width: 1140px) {
-      &:has(> .matches-col > :not(.description)) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      &:has(> .matches-col > .description:only-child) > .roster-col {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 24px;
-        & > .description {
-          grid-column: 1/-1;
-        }
-      }
-    }
   }
   & .roster-col {
-    container-type: inline-size;
+    container: team-roster / inline-size;
   }
   & .roster-col .description {
     margin: 28px 0 16px;
@@ -587,16 +573,16 @@ html[data-tv-view='native'] #team-profile-page[data-tv-surface='team'] {
     margin: 0;
   }
   & .roster-item {
-    margin: 0;
+    margin: 0 0 8px;
     padding: 0;
-    background: light-dark(var(--tv-roster-light), var(--tv-panel));
-    border: 0;
-    border-radius: 0;
+    box-sizing: border-box;
+    background: light-dark(#f1f4f1, #222423);
+    border: 1px solid light-dark(#cbd5ce, #ffffff1c);
+    border-radius: 10px;
     min-width: 0;
-    border-bottom: var(--tv-border);
     scroll-margin-block: 100px;
     &:is(:focus-within, :hover) {
-      background: light-dark(var(--tv-roster-hover-light), var(--tv-soft));
+      border-color: light-dark(#8d9e93, #ffffff47);
     }
     & a[href*='/profile/']:is(:hover, :focus-visible) {
       color: var(--tv-accent);
@@ -606,14 +592,46 @@ html[data-tv-view='native'] #team-profile-page[data-tv-surface='team'] {
       height: 42px;
       border-radius: 50%;
       object-fit: cover;
+      box-shadow: 0 0 0 2px #10141173;
+    }
+  }
+  /* CMG pairs the wide banner and the phone illustration with separate
+     stats blocks. Only the visible block paints its artwork. */
+  & .roster-item:has(> .roster-member-stats) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: [identity] 1fr [stats] auto;
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    &:has(> .roster-member-stats.hidden-xs[style*='/resource/calling-cards/'])
+      > .roster-member-header,
+    &:has(> .roster-member-stats.visible-xs[style*='/resource/calling-cards/'])
+      > .roster-member-header-mobile {
+      color-scheme: dark;
+      --tv-social-filter: none;
+      --tv-ink: #fff;
+      --tv-muted: #e0e6e2;
+      --tv-accent: var(--tv-green);
+      background: transparent;
+      text-shadow: 0 1px 3px #000b;
+      & .member-gamertag img:is([src$='/actia-svg.svg'], [src$='/crossplatform.png']) {
+        filter: none;
+      }
     }
   }
   & .roster-member-header,
   & .roster-member-header-mobile {
-    background: none;
+    grid-row: identity;
+    z-index: 1;
+    box-sizing: border-box;
+    min-width: 0;
+    align-items: center;
+    background: light-dark(var(--tv-roster-light), #2c302e);
+    border-radius: 9px 9px 0 0;
     border: 0;
     box-shadow: none;
-    padding: 16px 16px 0;
+    padding: 10px 14px;
     width: 100%;
   }
   & .roster-member-header {
@@ -625,7 +643,7 @@ html[data-tv-view='native'] #team-profile-page[data-tv-surface='team'] {
     padding: 0;
     min-width: 0;
     max-width: 100%;
-    flex: 1 1 212px;
+    flex: 0 0 clamp(232px, 39cqi, 320px);
   }
   & .roster-member-header .left-part > :first-child {
     flex: none;
@@ -644,7 +662,7 @@ html[data-tv-view='native'] #team-profile-page[data-tv-surface='team'] {
   & .roster-member-header .right-part {
     background: transparent;
     min-width: 0;
-    flex: 1 1 250px;
+    flex: 1 1 0;
     flex-wrap: wrap;
     gap: 6px 12px;
     padding: 0;
@@ -656,20 +674,43 @@ html[data-tv-view='native'] #team-profile-page[data-tv-surface='team'] {
     flex-basis: auto;
     padding: 0;
   }
+  & .roster-member-header .networks-icons {
+    margin-left: auto;
+  }
   & .roster-item .network-icon {
     margin: 0;
   }
   & .roster-member-header-mobile .row-container {
     padding: 0;
+    min-width: 0;
+    width: 100%;
   }
   & .roster-member-header-mobile .row-container > div {
     min-width: 0;
-    gap: 8px;
-    flex-wrap: wrap;
+    margin-left: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
   }
   & .roster-member-header-mobile .row-container > div > div {
     min-width: 0;
-    flex: 1 1 160px;
+    flex: none;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px 8px;
+    &:first-child {
+      align-items: baseline;
+    }
+    & .networks-icons {
+      margin: 0 0 0 auto;
+      padding: 0;
+      gap: 4px;
+    }
+    & > div:not(.networks-icons) {
+      font-size: 12px;
+      color: var(--tv-muted);
+    }
   }
   & .roster-member-header .no-links {
     display: none;
@@ -698,7 +739,7 @@ html[data-tv-view='native'] #team-profile-page[data-tv-surface='team'] {
       height: 16px;
       object-fit: contain;
     }
-    html[data-tv-theme='light'] & img[src$='/actia-svg.svg'] {
+    html[data-tv-theme='light'] & img:is([src$='/actia-svg.svg'], [src$='/crossplatform.png']) {
       filter: brightness(0.25);
     }
   }
@@ -717,39 +758,63 @@ html[data-tv-view='native'] #team-profile-page[data-tv-surface='team'] {
     overflow-wrap: anywhere;
   }
   & .roster-member-stats {
+    grid-row: stats;
+    position: static;
+    box-sizing: border-box;
     min-width: 0;
     gap: 8px;
-    padding: 14px 16px;
+    padding: 10px 14px;
     border: 0;
+    border-top: var(--tv-border);
     box-shadow: none;
     background: transparent;
     align-items: center;
     grid-template-columns: 1fr 1fr 1.5fr 1fr;
-    /* CMG sets separate inline artwork and a dark gradient for desktop and mobile. */
+    /* Paint CMG's inline image and scrim together at the original aspect
+       ratio. The isolated roster item keeps both layers behind its content. */
     &[style*='/resource/calling-cards/'] {
+      background-size: 0 0;
+      color-scheme: dark;
       --tv-ink: #fff;
-      --tv-muted: #f5f5f5;
+      --tv-muted: #e0e6e2;
       --tv-accent: var(--tv-green);
-      --tv-line: #ffffff59;
-      background-color: #202220;
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
-      box-shadow: inset 0 0 0 100vmax #0004;
-      & .member-trophies .trophy-stats-container img {
-        filter: brightness(1.2);
+      --card-trophy: brightness(1.25) drop-shadow(0 1px 2px #0009);
+      text-shadow: 0 1px 3px #000c;
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: var(--card-radius, 9px);
+        background-image: inherit;
+        background-position: center;
+        background-repeat: no-repeat;
+        pointer-events: none;
+      }
+      &::before {
+        z-index: -1;
+        background-size: contain;
+      }
+      /* A soft backdrop fills only the gaps around the complete, sharp card. */
+      &::after {
+        z-index: -2;
+        background-color: #191e1c;
+        background-size: cover;
+        filter: blur(10px);
+        clip-path: inset(0 round var(--card-radius, 9px));
       }
     }
-    & > div {
+    & > div:not(.mdl-tooltip) {
       min-width: 0;
       width: 100%;
       padding: 0;
       margin: 0;
+      align-self: start;
       align-items: flex-start;
       text-align: left;
       overflow-wrap: anywhere;
     }
-    & .roster-member-trophies {
+    & > .roster-member-trophies {
       order: 1;
       align-self: center;
     }
@@ -774,18 +839,16 @@ html[data-tv-view='native'] #team-profile-page[data-tv-surface='team'] {
       text-align: center;
       & img {
         display: block;
-        width: clamp(30px, 4.9cqi, 36px);
-        height: clamp(30px, 4.9cqi, 36px);
+        width: 30px;
+        height: 30px;
         max-height: none;
         max-width: 100%;
         margin: 0;
         object-fit: contain;
         flex: none;
-        html:not([data-tv-theme='light']) & {
-          filter: brightness(1.2);
-        }
+        filter: var(--card-trophy, brightness(1.2));
         html[data-tv-theme='light'] & {
-          filter: brightness(0.82) saturate(1.12);
+          filter: var(--card-trophy, brightness(0.82) saturate(1.12));
         }
       }
       & > span {
@@ -875,21 +938,116 @@ html[data-tv-view='native'] #team-profile-page[data-tv-surface='team'] {
       padding-left: clamp(8px, 2cqi, 20px);
     }
   }
+  /* Between phone and desktop layouts the wide image fits the identity
+     row. The second row keeps the normal theme for its stats. */
+  @media (min-width: 768px) {
+    @container team-roster (width < 880px) {
+      & .roster-member-stats[style*='/resource/calling-cards/'] {
+        color-scheme: inherit;
+        --tv-ink: inherit;
+        --tv-muted: inherit;
+        --tv-accent: inherit;
+        --card-trophy: initial;
+        --card-radius: 9px 9px 0 0;
+        text-shadow: none;
+        &::before,
+        &::after {
+          grid-area: identity / 1 / stats / -1;
+        }
+      }
+    }
+  }
+  /* At desktop widths, size every row for the 1255 × 72 banner, including
+     rows without art. Longer player names can still increase the height. */
+  @container team-roster (min-width: 880px) {
+    & .roster-item:has(> .roster-member-stats) {
+      grid-template: [identity stats] auto / 47% minmax(0, 1fr);
+      & .roster-member-header {
+        display: grid;
+        grid-template: auto auto / 44px minmax(0, 1fr) auto;
+        grid-column: 1;
+        align-content: center;
+        gap: 3px 10px;
+        padding: 9px 14px;
+        background: transparent;
+        & .left-part,
+        & .right-part {
+          display: contents;
+        }
+        & .left-part > :first-child {
+          grid-area: 1/1/3/2;
+        }
+        & .roster-info {
+          grid-area: 1/2;
+          margin: 0;
+          display: flex;
+          flex-flow: row wrap;
+          align-items: baseline;
+          gap: 0 8px;
+          & a[href*='/profile/'] {
+            font-size: clamp(15px, 1.55cqi, 17px);
+          }
+        }
+        & .roster-info > span + span {
+          font-size: 12px;
+          white-space: nowrap;
+        }
+        & .gamertag-row {
+          grid-area: 2/2;
+        }
+        & .networks-icons {
+          grid-area: 1/3/3/4;
+          gap: 4px;
+          max-width: 116px;
+          justify-content: flex-end;
+        }
+      }
+      & .roster-member-stats.hidden-xs {
+        grid-column: 2;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(180px, 1.9fr);
+        column-gap: clamp(8px, 1.2cqi, 16px);
+        border: 0;
+        padding: 5px 14px;
+        min-height: max(68px, calc(100cqi * 72 / 1255));
+        align-content: center;
+        & .member-stat-value {
+          font-size: 16px;
+          font-weight: 600;
+        }
+        & .member-trophies {
+          max-width: none;
+        }
+      }
+    }
+  }
   @container (width < 510px) {
     & .roster-member-stats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 7px;
+      padding-block: 8px;
+      & .member-stat-value,
+      & .elo-skill-level {
+        font-size: clamp(14px, 4.3cqi, 16px);
+      }
+      & .member-stat-header {
+        font-size: 12px;
+      }
+    }
+    & .roster-member-stats > .roster-member-trophies {
+      grid-column: 1 / -1;
+      padding-top: 7px;
+      border-top: var(--tv-border);
     }
     & .roster-member-stats .member-trophies {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: none;
       gap: 6px;
     }
     & .roster-member-stats .member-trophies .trophy-stats-container {
       flex-direction: row;
-      justify-content: flex-start;
+      justify-content: center;
     }
   }
-  @container (width < 385px) {
+  @container (width < 320px) {
     & .roster-member-stats .member-trophies .trophy-stats-container {
       flex-direction: column;
       gap: 2px;
@@ -906,6 +1064,14 @@ html[data-tv-view='native'] #team-profile-page[data-tv-surface='team'] {
       border-radius: 0;
       margin: 0;
       padding: 12px 0;
+      & .rank-data > div:first-child {
+        color: var(--tv-ink);
+      }
+      & .rank-data > div:last-child,
+      & .rank-data span {
+        color: var(--tv-muted);
+        font: 500 14px/1.4 var(--tv-font);
+      }
     }
     & .profile-page-stats-block {
       gap: 10px;
@@ -1000,10 +1166,6 @@ html[data-tv-view='native'] #team-profile-page[data-tv-surface='team'] {
     }
     & .roster-item a[href*='/profile/'] {
       font-size: 14px;
-    }
-    & .user-rank-mobile .rank-data span {
-      color: var(--tv-muted);
-      font: 500 14px/1.4 var(--tv-font);
     }
     & .stat-small-desc,
     & .stat-header {

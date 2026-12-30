@@ -201,8 +201,19 @@ html[data-tv-view='native']
   & .team-table th:nth-child(5) {
     width: 11%;
   }
-  & .team-table th:nth-child(8) {
-    width: 11%;
+  /* Use the same social column on both teams, even when only one player
+     has three links. Adding a calling card should never shift the stats. */
+  & .team-table th:nth-child(8):last-child {
+    width: calc(112px + var(--roster-gap));
+  }
+  @media (max-width: 1199px) {
+    & .team-table th:nth-child(8):last-child {
+      width: calc(96px + var(--roster-gap));
+    }
+    & .team-table .networks-icons a.network-icon {
+      width: 26px;
+      height: 28px;
+    }
   }
   & .team-table .elo-skill-level-block {
     width: fit-content;
@@ -257,9 +268,6 @@ html[data-tv-view='native']
     }
     & .team-table td:nth-child(4) {
       font-size: 13px;
-    }
-    & .team-table th:nth-child(8) {
-      width: 11%;
     }
     & .team-table th {
       font-variation-settings: 'wdth' 85;
@@ -336,58 +344,6 @@ html[data-tv-view='native']
     justify-content: flex-end;
     gap: 3px;
   }
-  /* The native card trigger belongs to the last cell. Give it a column
-     inside that cell so it never covers a social link or changes its order. */
-  &:has(.team-table .calling-card-info-cell .calling-card-info) .team-table {
-    & th:nth-child(8):last-child {
-      position: relative;
-      width: calc(152px + var(--roster-gap));
-      &::before {
-        content: 'Card';
-        position: absolute;
-        left: 6px;
-        top: 50%;
-        translate: 0 -50%;
-        width: 36px;
-        text-align: center;
-      }
-    }
-    & td.calling-card-info-cell {
-      position: relative;
-      padding-left: 48px;
-    }
-    & td.calling-card-info-cell .calling-card-info {
-      inset: 50% auto auto 8px;
-      translate: 0 -50%;
-    }
-    & .trophy-stats-container {
-      white-space: nowrap;
-    }
-    @media (max-width: 1199px) {
-      & th:nth-child(8):last-child {
-        width: calc(134px + var(--roster-gap));
-      }
-      & .networks-icons a.network-icon {
-        width: 26px;
-        height: 28px;
-      }
-      & :is(th, td):first-child {
-        width: 19%;
-      }
-      & th:nth-child(2) {
-        width: 18.5%;
-      }
-      & th:is(:nth-child(3), :nth-child(4), :nth-child(5)) {
-        width: auto;
-      }
-      & .trophy-stats-container {
-        gap: 4px;
-      }
-      & tr.roster-row td:nth-child(5) {
-        font-size: 13px;
-      }
-    }
-  }
   & .username-row,
   & .roster-member-header .left-part {
     display: flex;
@@ -457,6 +413,7 @@ html[data-tv-view='native']
   }
   & .trophy-stats-container {
     display: flex;
+    white-space: nowrap;
     align-items: center;
     justify-content: flex-start;
     gap: 6px;

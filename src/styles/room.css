@@ -1485,11 +1485,6 @@ html[data-tv-view='native'] [data-tv-surface='room'] {
     outline: 2px solid var(--tv-focus);
     outline-offset: 2px;
   }
-  /* In Arena the portrait already opens the card and its unlock details.
-     CMG's extra icon is absolutely positioned over the social links. */
-  & table[data-tv-arena='roster'] tr:has(.tv-view-card) .calling-card-info-cell .calling-card-info {
-    display: none !important;
-  }
   & .skill-play-match-roster__stats {
     background: #111610da;
     border: var(--tv-border);
