@@ -20,7 +20,7 @@ function openSearch(more = false, initialQuery = '') {
   dialog.innerHTML = `<header><h2 id="tv-search-heading">${more ? 'More' : 'Search CMG'}</h2>
       ${more ? '' : '<button type="button" class="tv-players-only" aria-pressed="false" title="Search players only"><span aria-hidden="true">@</span> Players</button>'}
       <button type="button" aria-label="Close">×</button></header>
-    <input id="game-search" type="search" autocomplete="off" aria-label="Search players, games, teams and pages" aria-description="Start with @ to search players only." placeholder="Games, teams, pages or @player">
+    <input id="game-search" type="search" autocomplete="off" spellcheck="false" aria-label="Search players, games, teams and pages" aria-description="Use @ and press Enter to search for a player on CMG." placeholder="Games, teams, pages or @player">
     <div class="tv-results" aria-label="Search results"></div>`
   const close = dialog.querySelector('[aria-label=Close]')
   const scope = dialog.querySelector('.tv-players-only')
@@ -113,27 +113,28 @@ function openSearch(more = false, initialQuery = '') {
   for (const item of games)
     add('Games', item.name, () => select(item), item.slug + ' ' + item.id, item)
   let all = more,
-    timer,
-    pending = 0,
-    openBest = false,
-    exactLocal = false,
-    query = ''
+    pending = 0
   const people = document.createElement('section')
   people.className = 'tv-player-results'
   people.setAttribute('aria-label', 'Players')
   const status = document.createElement('p')
   status.setAttribute('role', 'status')
   function startLookup() {
-    clearTimeout(timer)
-    timer = null
+    const value = input.value.trim()
+    const query = value.slice(1).trim()
+    if (!value.startsWith('@') || pending || !validName(query)) return
+    input.focus()
+    status.textContent = 'Searching players…'
+    people.replaceChildren(status)
+    pending = ++playerSearchKey
     send({ playerSearch: { query, key: pending } })
   }
+  function validName(query) {
+    return query.length >= 2 && query.length <= 64 && !/[\x00-\x1f]/.test(query)
+  }
   function stopLookup() {
-    clearTimeout(timer)
-    if (pending && !timer) send({ playerSearch: { key: pending, query: '' } })
-    timer = null
+    if (pending) send({ playerSearch: { key: pending, query: '' } })
     pending = 0
-    openBest = false
   }
   function showPlayers(event) {
     if (event.source !== parent || event.origin !== host || !dialog.open || !pending) return
@@ -142,10 +143,7 @@ function openSearch(more = false, initialQuery = '') {
     pending = 0
     if (result.failed) {
       status.textContent = 'Couldn’t load players.'
-      const retry = button('Try again', () => {
-        input.focus()
-        update()
-      })
+      const retry = button('Try again', startLookup)
       retry.className = 'tv-search-retry'
       people.append(retry)
     } else if (!result.players.length) {
@@ -173,22 +171,7 @@ function openSearch(more = false, initialQuery = '') {
         row.prepend(avatar)
         people.append(row)
       }
-      // A username can be a substring of a game or destination. Keep an
-      // exact player visible without reordering a list in keyboard use.
-      if (
-        document.activeElement === input &&
-        !exactLocal &&
-        result.players[0].name.toLowerCase() === query.toLowerCase()
-      ) {
-        if (results.firstElementChild !== people) results.prepend(people)
-        results.scrollTop = 0
-      }
     }
-    // Use the same first row as a later Enter, after any exact player
-    // has moved above partial page matches. Never auto-activate Retry.
-    if (openBest && !result.failed && document.activeElement === input)
-      results.querySelector('button')?.click()
-    openBest = false
   }
   window.addEventListener('message', showPlayers)
   function update() {
@@ -196,22 +179,30 @@ function openSearch(more = false, initialQuery = '') {
     const value = input.value.trim()
     const playersOnly = value.startsWith('@')
     scope?.setAttribute('aria-pressed', String(playersOnly))
-    query = playersOnly ? value.slice(1).trim() : value
-    const words = query.toLowerCase().split(/\s+/)
     const browsing = more && !value
     dialog.classList.toggle('is-browsing', browsing)
-    const matches = playersOnly
-      ? []
-      : entries.filter(
-          entry =>
-            (!browsing || !entry.item) &&
-            words.every(word => (entry.label + ' ' + entry.aliases).toLowerCase().includes(word)),
-        )
-    const exact = matches.findIndex(entry => entry.label.toLowerCase() === query.toLowerCase())
-    exactLocal = exact >= 0
-    if (exact > 0) matches.unshift(...matches.splice(exact, 1))
     results.replaceChildren()
     results.scrollTop = 0
+    if (playersOnly) {
+      const name = value.slice(1).trim()
+      if (validName(name)) {
+        people.replaceChildren(button('Search CMG players', startLookup))
+      } else {
+        status.textContent =
+          name.length > 64 ? 'Use up to 64 characters.' : 'Enter at least two characters after @.'
+        people.replaceChildren(status)
+      }
+      results.append(people)
+      return
+    }
+    const words = value.toLowerCase().split(/\s+/)
+    const matches = entries.filter(
+      entry =>
+        (!browsing || !entry.item) &&
+        words.every(word => (entry.label + ' ' + entry.aliases).toLowerCase().includes(word)),
+    )
+    const exact = matches.findIndex(entry => entry.label.toLowerCase() === value.toLowerCase())
+    if (exact > 0) matches.unshift(...matches.splice(exact, 1))
     const full = all || !!value
     if (!full) {
       const expand = button('View all search results', () => {
@@ -262,19 +253,9 @@ function openSearch(more = false, initialQuery = '') {
       }
       results.append(row)
     }
-    if (query.length >= 2 && query.length <= 64 && !/[\x00-\x1f]/.test(query)) {
-      const title = document.createElement('h3')
-      title.textContent = 'Players'
-      status.textContent = 'Searching players…'
-      people.replaceChildren(title, status)
-      results.append(people)
-      pending = ++playerSearchKey
-      timer = setTimeout(startLookup, 230)
-    } else if (!matches.length) {
-      results.appendChild(document.createElement('p')).textContent =
-        query.length > 64
-          ? 'Try a shorter player name.'
-          : 'Enter at least two characters to find players.'
+    if (!matches.length) {
+      status.textContent = 'No local matches. Start with @ to find a player.'
+      results.append(status)
     }
   }
   function button(label, run) {
@@ -285,7 +266,9 @@ function openSearch(more = false, initialQuery = '') {
     row.onclick = run
     return row
   }
-  input.value = initialQuery
+  // Only the explicit “Search all CMG players” action from Rankings
+  // arrives with a submitted name. Typing alone never starts a lookup.
+  input.value = initialQuery ? '@' + initialQuery.replace(/^@/, '') : ''
   if (scope)
     scope.onclick = () => {
       const value = input.value.trimStart()
@@ -294,9 +277,6 @@ function openSearch(more = false, initialQuery = '') {
       update()
     }
   input.oninput = update
-  input.onblur = () => {
-    openBest = false
-  }
   close.onclick = () => dialog.close()
   dialog.onclose = () => {
     stopLookup()
@@ -326,10 +306,7 @@ function openSearch(more = false, initialQuery = '') {
     if (event.key === 'Enter' && event.target === input) {
       event.preventDefault()
       if (event.repeat) return
-      if (pending && !exactLocal) {
-        openBest = true
-        if (timer) startLookup()
-      } else rows[1]?.click()
+      rows[1]?.click()
     } else if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
       event.preventDefault()
       const index = rows.indexOf(event.target) + (event.key === 'ArrowDown' ? 1 : -1)
@@ -339,6 +316,7 @@ function openSearch(more = false, initialQuery = '') {
   document.body.append(dialog)
   update()
   dialog.showModal()
+  if (initialQuery) startLookup()
   if (more) close.focus({ preventScroll: true })
   else input.focus()
 }

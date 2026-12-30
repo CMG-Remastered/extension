@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Quick Search filters games, teams and pages on your device. To search CMG for a player, type @ and a name, then press Enter. You can also choose Players and click Search CMG players.
+- Match history requests omit the referring page. Extra history lookups wait until the tab is visible, and returning focus to the window no longer triggers an extra party refresh.
+- The profile editor explains the crop before upload. It no longer saves a timestamp under your profile ID to show a confirmation after reload.
 - The chat badge now follows CMG’s chat button. A pending friend request you sent no longer appears as an unread message.
 - Profile headers keep the wide 1140 × 300 crop when uploaded. Drag to position the image and the editor compresses the JPEG to fit the upload limit.
 - Arena groups Auto-accept with Join Queue and keeps the sound and tab switches together underneath. Hover or focus a switch to see what it does. Touchscreens show the explanation under the label.

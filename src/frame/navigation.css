@@ -843,18 +843,24 @@ body:has(.tv-search[open]) {
   }
 }
 
+.tv-search .tv-results [role='status'] {
+  margin: 4px 0;
+  color: var(--tv-muted);
+  font: 500 14px/1.5 var(--sans);
+}
 .tv-search .tv-player-results {
   display: block;
-  margin: 14px 0 0;
   padding: 0;
   text-align: left;
-  & h3 {
-    margin: 4px 0 6px;
-  }
-  & [role='status'] {
-    margin: 12px 0 4px;
-    color: var(--tv-muted);
-    font: 500 14px/1.5 var(--sans);
+  & button:only-child:not([data-tv-player]) {
+    min-height: 44px;
+    background: var(--tv-selected);
+    color: var(--tv-accent);
+    border-radius: 7px;
+    padding-inline: 12px;
+    & .icon {
+      color: inherit;
+    }
   }
   & .tv-search-retry {
     width: max-content;
