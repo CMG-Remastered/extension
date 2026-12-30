@@ -945,78 +945,8 @@ html[data-tv-theme='light']
   filter: var(--tv-social-filter, brightness(0.25));
 }
 
-/* Keep CMG's original focus target and tooltip pairing on equipped cards. */
-html[data-tv-view='native']
-  [data-tv-surface]
-  :is(.calling-card-info-cell, .calling-card-info-host) {
-  & .calling-card-info {
-    position: absolute;
-    display: grid;
-    place-items: center;
-    box-sizing: border-box;
-    width: 32px;
-    height: 32px;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0;
-    line-height: 1;
-    color: light-dark(#21342b, #e6ede9);
-    background: light-dark(#eff4f1, #171d1b);
-    &::before {
-      content: '';
-      display: block;
-      width: 20px;
-      height: 20px;
-      background: currentColor;
-      mask: url('tv-icon:calling-card') center/contain no-repeat;
-    }
-    & > :is(i, svg, .material-icons) {
-      display: none;
-    }
-    &:is(:focus-visible, :hover) {
-      background: light-dark(#d9eddf, #26382d);
-      color: var(--tv-accent);
-    }
-    &:focus-visible {
-      outline: 2px solid var(--tv-focus);
-      outline-offset: 2px;
-    }
-    @media (forced-colors: active) {
-      &::before {
-        forced-color-adjust: none;
-        background: ButtonText;
-      }
-    }
-  }
-  & .mdl-tooltip.calling-card-info-tooltip {
-    box-sizing: border-box;
-    max-width: min(240px, 80vw);
-    padding: 9px 12px;
-    font: 540 13px/1.45 var(--tv-font);
-    overflow-wrap: anywhere;
-    text-align: left;
-    color: var(--tv-ink);
-    background: var(--tv-panel);
-    border: var(--tv-border);
-    box-shadow: 0 6px 20px #0002;
-    border-radius: 8px;
-    pointer-events: none;
-    &.is-active {
-      animation: none;
-      transform: none;
-    }
-  }
-}
-html[data-tv-view='native']
-  [data-tv-surface]
-  .roster-member-stats.calling-card-info-host:has(.calling-card-info) {
-  position: relative;
-  padding-right: 52px;
-  & .calling-card-info {
-    inset: 50% 10px auto auto;
-    translate: 0 -50%;
-  }
+/* CMG can append these controls after the roster renders. Keep them out
+   of both the layout and tab order while the redesign is active. */
+html[data-tv-view='native'] [data-tv-surface] :is(.calling-card-info, .calling-card-info-tooltip) {
+  display: none !important;
 }

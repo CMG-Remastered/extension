@@ -314,9 +314,8 @@ html[data-tv-view='native'] :is(#skill-play-game-vue, .skill-play-page) [data-tv
           border-left: 0 !important;
         }
       }
-      /* Keep four short slots in one row until a real invitation or removal
-         control needs room. Names and actions remain in the source markup. */
-      &
+      /* Only the compact versus view uses the gapless four-seat strip. */
+      &:has(.roster-side--enemy .player:not([data-tv-vacant]))
         .roster-side--team
         .players:not(:has(button:not(.tv-slot-invite), .player--invited)):has(
           > .player:nth-child(4):last-child
@@ -821,7 +820,10 @@ html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] {
           }
           &:has(.player__leader)::after {
             color: var(--tv-accent);
-            padding-left: 21px;
+            /* The crown sits beside the role only in horizontal seats. */
+            @container (width > 930px) {
+              padding-left: 21px;
+            }
           }
           & .player__leader {
             position: static;
@@ -870,7 +872,7 @@ html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] {
             font: 510 14px/1.4 var(--tv-font);
             letter-spacing: 0;
           }
-          &:has(.tv-slot-invite) {
+          &:where(:has(.tv-slot-invite)) {
             position: relative;
             padding: 0;
             min-height: 58px;
@@ -913,9 +915,20 @@ html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] {
         }
       }
     }
+    /* A solo player has no Leave party action to identify their seat. */
+    &
+      .roster-side--team:has(h2[data-tv-seats^='1 /'])
+      .players:has(.tv-slot-invite)
+      > .player:not([data-tv-vacant], :has(.player__leader, .player--invited))::after {
+      content: 'You';
+    }
     @container (max-width:930px) {
+      & .roster-side--team .players {
+        gap: 8px clamp(8px, 1.6cqi, 14px);
+      }
       & .roster-side--team .players > .player:not(:has(> .player--invited)) {
         --size: clamp(52px, 9cqi, 60px);
+        --cap: calc(14px + var(--size) / 2);
         &:not([data-tv-vacant]) {
           grid-template-columns: minmax(0, 1fr);
           grid-template-rows: auto 1fr auto;
@@ -923,7 +936,7 @@ html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] {
           padding: 14px 7px;
           align-content: start;
           &::before {
-            inset: calc(14px + var(--size) / 2) 0 0;
+            inset: var(--cap) 0 0;
             border-radius: 9px;
           }
           & .player__avatar {
@@ -950,9 +963,60 @@ html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] {
           }
         }
         &[data-tv-vacant] {
+          /* Start every plate on the portrait centerline while leaving the
+             whole seat, including the invite icon, clickable. */
           flex-direction: column;
-          gap: 5px;
+          justify-content: flex-start;
+          gap: 11px;
           margin-block: 0;
+          padding: 14px 6px;
+          min-height: calc(var(--size) + 58px);
+          &,
+          &:has(.tv-slot-invite):is(:hover, :focus-within) {
+            background: none !important;
+          }
+          &::after {
+            content: '';
+            position: absolute;
+            inset: var(--cap) 0 0;
+            z-index: -1;
+            margin: 0;
+            border-radius: 9px;
+            background: light-dark(#e9eeea, #212422);
+            pointer-events: none;
+          }
+          &:has(.tv-slot-invite):is(:hover, :focus-within)::after {
+            background: var(--tv-selected);
+          }
+          &::before,
+          & > button.tv-slot-invite svg {
+            box-sizing: border-box;
+            width: var(--size);
+            height: var(--size);
+            border: 1px dashed light-dark(#96a69b, #58665e);
+            border-radius: 50%;
+            background: var(--tv-canvas);
+            color: var(--tv-muted);
+          }
+          &:not(:has(.tv-slot-invite))::before {
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+          }
+          &:has(.tv-slot-invite) > button.tv-slot-invite {
+            box-sizing: border-box;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 11px;
+            padding: 14px 4px;
+            & svg {
+              padding: calc(var(--size) / 2 - 12px);
+            }
+            &:is(:hover, :focus-visible) svg {
+              color: var(--tv-accent);
+              border-color: currentColor;
+            }
+          }
         }
       }
     }
@@ -961,12 +1025,11 @@ html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
-    @container (max-width:599px) {
-      & .roster-side--team .players:has(.player__remove) {
-        gap: 6px;
-        & > .player {
-          border-radius: 8px !important;
-          border-left: 0 !important;
+    @container (width < 600px) {
+      & .roster-side--team .players {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        &:has(> .player:nth-child(4):last-child):not(:has(.player--invited)) {
+          grid-template-rows: repeat(2, 1fr);
         }
       }
     }
@@ -979,9 +1042,6 @@ html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] {
         }
       }
       & .roster-side--team .players > .player:not(:has(> .player--invited)) {
-        &[data-tv-vacant] {
-          padding: 8px 3px;
-        }
         &[data-tv-vacant] .tv-slot-invite span span {
           display: none;
         }
@@ -1273,6 +1333,14 @@ html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] {
     & .queue-panel__title {
       min-width: 0;
       overflow-wrap: anywhere;
+      gap: 10px;
+      padding-left: 18px;
+      &::before {
+        width: 22px;
+        height: 22px;
+        border-radius: 0;
+        mask: url('tv-icon:cross') center/contain no-repeat;
+      }
     }
     & [data-ready='auto'] {
       grid-row: 3;
@@ -1282,6 +1350,25 @@ html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] {
     & #skill-play-join-queue {
       grid-column: -2/-1;
       min-height: 44px;
+      &.button--green {
+        font: 660 15px/1.3 var(--tv-font);
+        padding-inline: clamp(18px, 3cqi, 30px);
+      }
+    }
+    /* In the ready state the action and the saved alerts share one edge.
+       Keep CMG's extra search and restriction notices outside this join. */
+    &.paused:has(#skill-play-join-queue.button--green:not(:disabled, [aria-disabled='true'])):not(
+        :has(.tv-queue-reason, .meta-item--restricted, .progress-ring__time)
+      ) {
+      &::after {
+        border-radius: 12px 12px 0 0;
+        border-bottom-color: light-dark(var(--tv-line), #404941);
+      }
+      & + .tv-ready-settings {
+        margin-top: 0;
+        border-top: 0;
+        border-radius: 0 0 12px 12px;
+      }
     }
     & #skill-play-join-queue.button--outline {
       padding-block: 9px;
@@ -1297,23 +1384,68 @@ html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] {
     }
   }
   & .tv-ready-settings {
-    display: flex;
-    gap: 4px 12px;
+    --alert-divider: light-dark(var(--tv-line), #38443d);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 12px;
     align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    padding: 6px 0 14px;
+    border: var(--tv-border);
+    border-radius: 12px;
+    background: light-dark(#f0f4f1, #131916);
+    border-color: var(--alert-divider);
+    padding: 5px 6px;
+    margin: 10px 0 16px;
+    box-sizing: border-box;
     min-width: 0;
+    & button.tv-ready-switch {
+      position: relative;
+      width: 100%;
+      padding-inline: 12px;
+      color: var(--tv-ink);
+      & > svg {
+        color: var(--tv-muted);
+      }
+      & + button::before {
+        content: '';
+        position: absolute;
+        inset: 10px auto 10px -6px;
+        border-left: 1px solid var(--alert-divider);
+      }
+    }
     & [role='status'] {
-      flex: 1 1 240px;
+      grid-column: 1 / -1;
       min-width: 0;
       color: var(--tv-muted);
       font: 500 14px/1.45 var(--tv-font);
       margin: 0;
+      padding: 6px 12px;
       overflow-wrap: anywhere;
       &:empty {
         display: none;
       }
+    }
+  }
+  & .tv-ready-hint[popover] {
+    position: fixed;
+    inset: auto;
+    position-area: bottom;
+    position-try-fallbacks: flip-block;
+    width: min(268px, calc(100vw - 32px));
+    margin: 7px 0;
+    padding: 10px 13px;
+    box-sizing: border-box;
+    border: 1px solid #ffffff30;
+    border-radius: 9px;
+    background: light-dark(#1b2721, #343d38);
+    box-shadow:
+      0 5px 18px #0003,
+      0 2px 5px #0002;
+    font: 500 14px/1.45 var(--tv-font);
+    color: white;
+    text-align: left;
+    text-wrap: pretty;
+    &#tv-ready-hint-auto {
+      position-area: top;
     }
   }
   & button.tv-ready-switch[role='switch'] {
@@ -1343,6 +1475,18 @@ html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] {
       font: inherit;
       letter-spacing: 0;
     }
+    & .tv-ready-hint {
+      display: block;
+      margin-top: 3px;
+      max-width: 34ch;
+      font: 450 13px/1.4 var(--tv-font);
+      color: var(--tv-muted);
+      text-wrap: pretty;
+    }
+    &:has(.tv-ready-hint) b {
+      color: var(--tv-ink);
+      font-weight: 640;
+    }
     & > svg {
       flex: none;
       width: 19px;
@@ -1361,34 +1505,30 @@ html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] {
       cursor: not-allowed;
     }
     & i {
-      --diameter: 16px;
-      --travel: 15px;
+      --diameter: 17px;
+      --travel: 17px;
       position: relative;
       display: grid;
       place-items: center start;
       flex: none;
       box-sizing: content-box;
       padding: 3px;
-      margin: 0 0 0 4px;
+      margin: 0 0 0 auto;
       width: calc(var(--diameter) + var(--travel));
       height: var(--diameter);
       border-radius: 99px;
-      background: light-dark(#d6dcd8, #404743);
-      box-shadow: inset 0 0 0 1px light-dark(#9ba7a0, #656e68);
+      background: light-dark(#818e86, #606962);
+      box-shadow: inset 0 0 0 1px light-dark(#32403938, #ffffff20);
       & svg {
         width: var(--diameter);
         height: var(--diameter);
         box-sizing: border-box;
         padding: 1px;
         border-radius: 50%;
-        color: light-dark(white, #38403c);
-        background: light-dark(#435149, #e4eae6);
-        box-shadow: 0 1px 2px #0003;
+        color: transparent;
+        background: #fff;
+        box-shadow: 0 1px 3px #0003;
       }
-    }
-    &[aria-checked='false'] .on,
-    &[aria-checked='true'] .off {
-      display: none;
     }
     &[aria-checked='true'] {
       color: var(--tv-ink);
@@ -1410,12 +1550,12 @@ html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] {
       padding: 7px 10px;
       color: var(--tv-ink);
       & > svg {
-        width: 24px;
-        height: 24px;
+        width: 21px;
+        height: 21px;
         color: var(--tv-muted);
       }
       & span {
-        min-width: 116px;
+        min-width: 108px;
       }
       & b {
         display: block;
@@ -1429,9 +1569,12 @@ html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] {
         font-variant-numeric: tabular-nums;
         color: var(--tv-muted);
       }
+      &[aria-checked='false'] small:has(+ .tv-ready-hint) {
+        display: none;
+      }
       & i {
-        --diameter: 20px;
-        --travel: 20px;
+        --diameter: 18px;
+        --travel: 18px;
       }
       &[aria-checked='true'] > svg,
       &[aria-checked='true'] small {
@@ -1452,23 +1595,36 @@ html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] {
         background: Canvas;
         color: ButtonText;
       }
+      &[aria-checked='false'] i path {
+        visibility: hidden;
+      }
     }
   }
   @container queue-column (max-width:640px) {
     & .queue-panel:has([data-ready='auto']) {
       grid-template-columns: minmax(0, 1fr) auto;
-      row-gap: 10px;
+      row-gap: 8px;
       & [data-ready='auto'] {
         grid-column: 1/-1;
         grid-row: 3;
         justify-self: stretch;
-        padding-inline: 12px;
-      }
-      & [data-ready='auto'] i {
-        margin-left: auto;
+        padding-inline: 10px;
+        margin: 4px 6px 0;
       }
       --tv-queue-row: 4;
-      &::after,
+      &::after {
+        grid-row: 3 / 5;
+      }
+      & #skill-play-join-queue {
+        margin-bottom: 12px;
+      }
+      & .queue-panel__title {
+        padding: 0 0 12px 16px;
+        &::before {
+          width: 18px;
+          height: 18px;
+        }
+      }
       & .queue-panel__title,
       & #skill-play-join-queue {
         grid-row: var(--tv-queue-row);
@@ -1482,33 +1638,29 @@ html[data-tv-view='native'] #skill-play-game-vue [data-tv-surface='lobby'] {
         }
       }
     }
-    & .tv-ready-settings {
-      justify-content: space-between;
-      gap: 0 4px;
-    }
-    & .tv-ready-settings [role='status']:not(:empty) {
-      flex-basis: 100%;
-      padding-block: 6px;
-    }
   }
-  @container queue-column (max-width:390px) {
+  @container queue-column (max-width:480px) {
+    & .tv-ready-settings {
+      grid-template-columns: 1.25fr 1fr;
+    }
     & .tv-ready-settings button.tv-ready-switch {
-      padding-inline: 4px;
+      padding-inline: 6px;
       gap: 6px;
       font-size: 13px;
     }
-    & .tv-ready-settings button.tv-ready-switch i {
-      margin: 0;
-    }
   }
-  @container queue-column (max-width:332px) {
+  @container queue-column (max-width:390px) {
+    & .tv-ready-settings {
+      grid-template-columns: 1fr;
+    }
     & .tv-ready-settings button.tv-ready-switch {
-      width: 100%;
       padding-inline: 12px;
       gap: 10px;
     }
-    & .tv-ready-settings button.tv-ready-switch i {
-      margin-left: auto;
+    & .tv-ready-settings button.tv-ready-switch + button::before {
+      inset: 0 10px auto;
+      border: 0;
+      border-top: 1px solid var(--alert-divider);
     }
   }
   @media (min-width: 721px) {

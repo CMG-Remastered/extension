@@ -22,25 +22,71 @@ function tvArenaReady(root) {
     <span><b>${label}</b>${detail ? '<small id="tv-ready-auto" aria-live="off">' + detail + '</small>' : ''}</span>
     <i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"
       stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-      <path class="off" d="M4 7h6"/><path class="on" d="m3 7 2.7 2.7L11 4.5"/></svg></i>
+      <path d="m3 7 2.7 2.7L11 4.5"/></svg></i>
   </button>`
   group.innerHTML =
     control(
       'auto',
       'Auto-accept',
-      '<path d="M3 8h5M1 12h5M3 16h4M10 5h7a3 3 0 0 1 3 3v1m0 7a3 3 0 0 1-3 3h-7"/><path d="m11 11.5 3 3L22 6.5"/>',
+      '<path d="M4 10a8 8 0 0 1 13-4l2 2m0-5v5h-5M20 14a8 8 0 0 1-13 4l-2-2m0 5v-5h5"/><path d="m9 11.5 2 2 4-4"/>',
       'Next match only',
     ) +
     '<p id="tv-ready-note" role="status"></p>' +
     control('mute', 'Mute ready sound', '<path d="M3 9h4l5-4v14l-5-4H3zM16.5 9.5l5 5m0-5-5 5"/>') +
     control(
       'title',
-      'Tab alert',
+      'Tab title alert',
       '<path d="M21 11v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h8M3 10h10"/><circle cx="19" cy="6" r="2.5" fill="currentColor" stroke="none"/>',
     )
   const [auto, mute, title] = group.querySelectorAll('button')
-  auto.title = 'Accept the next match in this tab. Turns off after 10 minutes or when you cancel.'
-  title.title = 'Show “Match ready” in the browser tab'
+  let activeHint, hintTimer
+  function hideHint() {
+    clearTimeout(hintTimer)
+    if (activeHint?.matches(':popover-open')) activeHint.hidePopover()
+    activeHint = null
+  }
+  function explain(button, message) {
+    const hint = document.createElement('span')
+    hint.className = 'tv-ready-hint'
+    hint.id = 'tv-ready-hint-' + button.dataset.ready
+    hint.textContent = message
+    const description = button.getAttribute('aria-describedby')
+    button.setAttribute('aria-describedby', [description, hint.id].filter(Boolean).join(' '))
+    // Touch users should be able to read the explanation before switching anything on.
+    if (matchMedia('(hover: none)').matches || !CSS.supports('position-area: bottom')) {
+      button.querySelector('span').append(hint)
+      return
+    }
+    button.style.anchorName = '--' + hint.id
+    hint.style.positionAnchor = '--' + hint.id
+    hint.popover = 'manual'
+    hint.setAttribute('role', 'tooltip')
+    group.append(hint)
+    function show(delay) {
+      hideHint()
+      activeHint = hint
+      hintTimer = setTimeout(() => {
+        if (button.isConnected && hint.isConnected && current()) hint.showPopover()
+      }, delay)
+    }
+    button.onpointerenter = event => {
+      if (event.pointerType !== 'touch') show(350)
+    }
+    button.onfocus = () => {
+      if (button.matches(':focus-visible')) show(0)
+    }
+    button.onblur = button.onpointerdown = hideHint
+    // Allow the pointer to cross the small gap and rest on the explanation.
+    button.onpointerleave = hint.onpointerleave = () => {
+      if (activeHint !== hint || button.matches(':focus-visible')) return
+      clearTimeout(hintTimer)
+      hintTimer = setTimeout(hideHint, 150)
+    }
+    hint.onpointerenter = () => clearTimeout(hintTimer)
+  }
+  explain(auto, 'Accepts one match in this tab. Expires after 10 minutes or when you cancel.')
+  explain(mute, 'Silences only the match-ready chime.')
+  explain(title, 'Adds “Match ready” to the start of this browser tab’s title.')
   const detail = auto.querySelector('small').firstChild
   const status = group.querySelector('p')
   const checked = button => button.getAttribute('aria-checked') === 'true'
@@ -198,6 +244,7 @@ function tvArenaReady(root) {
       panel.querySelector('.skill-play-sign-in') ||
       !current()
     ) {
+      hideHint()
       if (held || request) disarm()
       group.remove()
       auto.remove()
@@ -233,6 +280,7 @@ function tvArenaReady(root) {
     }
   }
   function shortcut(event) {
+    if (event.key === 'Escape') hideHint()
     if (
       !event.isTrusted ||
       event.defaultPrevented ||
@@ -288,6 +336,7 @@ function tvArenaReady(root) {
     apply()
   }
   function leave() {
+    hideHint()
     disarm()
     announce(false)
   }

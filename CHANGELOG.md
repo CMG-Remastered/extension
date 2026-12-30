@@ -1,5 +1,13 @@
 # Changes
 
+## Unreleased
+
+- Arena groups Auto-accept with Join Queue and keeps the sound and tab switches together underneath. Hover or focus a switch to see what it does. Touchscreens show the explanation under the label.
+- On smaller screens, the party leader label is centered and the Arena guide and strike count are easier to read.
+- Wide team pages put each player’s name, record, winnings and trophies on one row, with matches below the roster. Calling cards show the full artwork at its original proportions. Removed the card info button. On phones, social links share the gamertag row and light mode has clearer ranks and platform icons.
+- Arena invite slots line up with player portraits and switch to two equal rows when the lineup is narrower than 600px.
+- The two-factor reminder uses a shorter message and gives the setup link and dismiss button more space.
+
 ## 0.43.9 — Chrome Web Store and GitHub
 
 - Open shared CMG links from the chat header. Automatic previews are optional and reset when the conversation closes.
