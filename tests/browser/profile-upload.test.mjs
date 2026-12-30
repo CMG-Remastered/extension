@@ -44,6 +44,16 @@ test('profile header picker and crop frame fit the dialog at every stage', async
   const file = dialog.locator('input[type=file]')
   const save = dialog.getByText('Update Image')
   const slider = dialog.locator('.cr-slider')
+  async function checkNotice() {
+    const notice = await dialog
+      .locator('.dialog-content')
+      .evaluate(el => getComputedStyle(el, '::after').content)
+    assert.match(
+      notice,
+      /crops your image on this device.*sends the crop to CMG.*developer never receives your image/,
+    )
+  }
+  await checkNotice()
   for (const width of [1440, 800, 390]) {
     await page.setViewportSize({ width, height: 800 })
     await save.evaluate(button => (button.disabled = true))
@@ -53,6 +63,7 @@ test('profile header picker and crop frame fit the dialog at every stage', async
     const before = await frame.boundingBox()
     await save.evaluate(button => (button.disabled = false))
     assert.equal(await slider.isVisible(), true)
+    await checkNotice()
     const crop = await frame.boundingBox()
     assert.equal(crop.width, before.width)
     assert.ok(Math.abs(crop.width / crop.height - 3.8) < 0.01)
@@ -118,15 +129,15 @@ test('profile header picker and crop frame fit the dialog at every stage', async
     return [result.width, result.height, new FormData(form).get(field.name) === field.value]
   })
   assert.deepEqual(dimensions, [1140, 300, true])
+  assert.equal(await page.evaluate(() => sessionStorage.getItem('cmgr.header.42')), null)
+  // Remount the entire dialog without firing another Croppie update.
+  await dialog.evaluate(el => el.replaceWith(el.cloneNode(true)))
+  await checkNotice()
   // CMG calls form.submit() directly. Inspect Chromium's serialized request
   // and the response page using the local fixture, with no live requests.
   const request = page.waitForRequest(req => req.method() === 'POST')
   await dialog.evaluate(async el => {
-    // A remounted widget has never fired an update in this document.
-    const widget = el.querySelector('.croppie-container')
-    widget.replaceWith(widget.cloneNode(true))
     await el.querySelector('.cr-image').decode()
-    sessionStorage.removeItem('cmgr.header.42')
     const form = el.querySelector('form')
     form.method = 'POST'
     form.enctype = 'multipart/form-data'
@@ -143,8 +154,7 @@ test('profile header picker and crop frame fit the dialog at every stage', async
   assert.ok(marker >= 0)
   assert.equal(bytes.readUInt16BE(marker + 7), 1140)
   assert.equal(bytes.readUInt16BE(marker + 5), 300)
-  await page.locator('[data-tv-header-receipt]').waitFor()
-  await page.reload()
+  await dialog.locator('.dialog-actions button:disabled').waitFor()
   await page.locator('html[data-tv-view="native"]').waitFor()
-  assert.equal(await page.locator('[data-tv-header-receipt]').count(), 0)
+  assert.equal(await page.evaluate(() => sessionStorage.getItem('cmgr.header.42')), null)
 })

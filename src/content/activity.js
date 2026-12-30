@@ -185,6 +185,9 @@ function tvActivity(root) {
   const feeds = tvMatchFeeds(root, sync)
   function sync() {
     observer.disconnect()
+    // Defer supplemental history reads, including the next batch of team
+    // results, until this tab is visible. Resume from CMG's current state.
+    if (document.hidden) return
     for (const el of root.querySelectorAll('[data-tv-show-results]'))
       delete el.dataset.tvShowResults
     resetNotices()
@@ -273,9 +276,11 @@ function tvActivity(root) {
     if (changes.some(change => !change.target.parentElement?.closest('.countdown'))) sync()
   })
   root.addEventListener('change', sync)
+  document.addEventListener('visibilitychange', sync)
   sync()
   return () => {
     root.removeEventListener('change', sync)
+    document.removeEventListener('visibilitychange', sync)
     observer.disconnect()
     panel.remove()
     drawer.disconnect()

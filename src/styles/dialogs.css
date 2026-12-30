@@ -74,6 +74,12 @@ html:is([data-tv-view='native'], :has(> body > dialog[data-team-view-home]))
       gap: 14px;
       padding-top: 18px;
       align-items: center;
+      &::after {
+        content: 'CMG Remastered crops your image on this device. Update Image sends the crop to CMG. The extension developer never receives your image.';
+        grid-column: 1 / -1;
+        color: var(--tv-ink);
+        font-size: 14px;
+      }
     }
     & .dialog-content > p {
       font-size: 14px;

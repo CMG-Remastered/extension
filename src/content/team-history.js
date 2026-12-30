@@ -62,6 +62,7 @@ function tvTeamHistory(root, update) {
         mode: 'same-origin',
         redirect: 'error',
         credentials: 'omit',
+        referrerPolicy: 'no-referrer',
         cache: 'no-store',
         signal: request.signal,
       })
