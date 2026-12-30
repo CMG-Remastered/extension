@@ -25,6 +25,7 @@ function tvProfile() {
   const actionObserver = new MutationObserver(syncActions)
   actionObserver.observe(header, { childList: true, subtree: true, characterData: true })
   syncActions()
+  const stopEditor = tvHeaderEditor(root)
   const annotate = () => {
     for (const el of root.querySelectorAll(
       '.recent-matches h3.profile-page-recent-matches > span',
@@ -180,6 +181,7 @@ function tvProfile() {
     root,
     destroy() {
       observer.disconnect()
+      stopEditor()
       actionObserver.disconnect()
       for (const el of header.querySelectorAll('[data-tv-profile-action]'))
         delete el.dataset.tvProfileAction
@@ -199,5 +201,205 @@ function tvProfile() {
       }
       for (const el of root.querySelectorAll('[data-tv-outcome]')) delete el.dataset.tvOutcome
     },
+  }
+}
+
+// CMG's Croppie widget keeps the source point at the frame center in
+// transform-origin. Drive its range input so its export uses the same zoom.
+function tvHeaderEditor(root) {
+  const selector =
+    '.upload-image-form .upload-image-croppie-block.zoom .croppie-container:has(.cr-viewport[style*="1140px"])'
+  const events = new AbortController()
+  const listen = { capture: true, signal: events.signal }
+  // Keep only a short-lived receipt for this tab and profile. CMG navigates
+  // away on submission, so a successful crop cannot be confirmed in-dialog.
+  const receipt = 'cmgr.header.' + root.dataset.memberId
+  let notice
+  try {
+    const timestamp = Number(sessionStorage.getItem(receipt))
+    sessionStorage.removeItem(receipt)
+    if (timestamp > Date.now() - 120000) {
+      notice = document.createElement('p')
+      notice.dataset.tvHeaderReceipt = ''
+      notice.setAttribute('role', 'status')
+      notice.textContent = 'CMG Remastered prepared a 1140 × 300 JPEG for upload.'
+      root.prepend(notice)
+    }
+  } catch {
+    // Storage can be disabled independently of image uploads.
+  }
+  let active
+  let drag
+
+  function position(editor, x, y, zoom) {
+    const { image, slider, frame } = editor
+    slider.value = zoom
+    const halfWidth = frame.clientWidth / 2
+    const halfHeight = frame.clientHeight / 2
+    image.style.transformOrigin = x + 'px ' + y + 'px'
+    image.style.transform = `translate3d(${halfWidth - x}px, ${halfHeight - y}px, 0px) scale(${slider.value})`
+    slider.dispatchEvent(new Event('input'))
+  }
+
+  const resize = new ResizeObserver(() => {
+    if (!active) return
+    const { frame, slider, image, width } = active
+    if (!frame.offsetWidth || frame.offsetWidth === width || !image.isConnected) return
+    const ratio = frame.offsetWidth / width
+    const zoom = slider.valueAsNumber * ratio
+    const [x, y] = image.style.transformOrigin.split(' ').map(parseFloat)
+    active.width = frame.offsetWidth
+    slider.min = Number(slider.min) * ratio
+    slider.max = Number(slider.max) * ratio
+    position(active, x, y, zoom)
+  })
+
+  document.addEventListener(
+    'update',
+    event => {
+      const widget = event.target
+      if (!widget.matches?.(selector)) return
+      const image = widget.querySelector('.cr-image')
+      const slider = widget.querySelector('.cr-slider')
+      const frame = widget.querySelector('.cr-boundary')
+      if (!image?.style.transformOrigin || !slider?.min || !frame?.offsetWidth) return
+      if (active?.image === image) return
+      resize.disconnect()
+      active = { image, slider, frame, width: frame.offsetWidth }
+      resize.observe(frame)
+    },
+    listen,
+  )
+
+  // Native drag discards a whole movement when it crosses an edge. Clamp
+  // instead, and make room on the first intentional drag of an exact fit.
+  document.addEventListener(
+    'pointerdown',
+    event => {
+      if (
+        !active ||
+        event.button ||
+        event.pointerType === 'touch' ||
+        !active.frame.contains(event.target)
+      )
+        return
+      const { image, frame, slider } = active
+      const [x, y] = image.style.transformOrigin.split(' ').map(parseFloat)
+      if (!Number.isFinite(x + y)) return
+      event.preventDefault()
+      frame.setPointerCapture(event.pointerId)
+      drag = {
+        id: event.pointerId,
+        left: event.clientX,
+        top: event.clientY,
+        x,
+        y,
+        zoom: slider.valueAsNumber,
+        image,
+      }
+    },
+    listen,
+  )
+  document.addEventListener(
+    'pointermove',
+    event => {
+      if (drag?.id !== event.pointerId || drag.image !== active.image) return
+      const dx = event.clientX - drag.left
+      const dy = event.clientY - drag.top
+      if (!drag.moved && Math.hypot(dx, dy) < 4) return
+      const { image, frame } = active
+      if (!drag.moved) {
+        const horizontal = image.offsetWidth * drag.zoom - frame.clientWidth
+        const vertical = image.offsetHeight * drag.zoom - frame.clientHeight
+        if ((Math.abs(dx) > Math.abs(dy) ? horizontal : vertical) < 1) drag.zoom *= 1.15
+        drag.moved = true
+      }
+      position(active, drag.x - dx / drag.zoom, drag.y - dy / drag.zoom, drag.zoom)
+    },
+    listen,
+  )
+  document.addEventListener(
+    'lostpointercapture',
+    event => {
+      if (drag?.id === event.pointerId) drag = null
+    },
+    listen,
+  )
+
+  // Some CMG builds encode the header with the avatar's 250px square
+  // preset. Only replace that specific JPEG in the submitting header form.
+  document.addEventListener(
+    'formdata',
+    event => {
+      const form = event.target
+      if (!form.matches?.('form.upload-image-form')) return
+      // Submission can outlive the update event or dialog open state. Read
+      // the actual submitting widget, independent of pointer interaction.
+      const widget = form.querySelector(selector)
+      const frame = widget?.querySelector('.cr-boundary')
+      const image = frame?.querySelector('.cr-image')
+      if (!frame?.offsetWidth || !image?.matches('img[src^="data:"], img[src^="blob:"], canvas'))
+        return
+      const field = [...event.target.querySelectorAll('input[type="hidden"][name]')].find(
+        input =>
+          input.value.startsWith('data:image/jpeg;base64,') &&
+          event.formData.get(input.name) === input.value,
+      )
+      if (!field) return
+      // Baseline JPEG frame marker, 8-bit precision, height and width 250.
+      const header = atob(field.value.slice(23, 23 + 4096))
+      if (!header.includes('\xff\xc0\x00\x11\x08\x00\xfa\x00\xfa')) return
+      const crop = frame.getBoundingClientRect()
+      const bounds = image.getBoundingClientRect()
+      if (!bounds.width || !bounds.height) return
+      const sx = (image.naturalWidth || image.width) / bounds.width
+      const sy = (image.naturalHeight || image.height) / bounds.height
+      const output = document.createElement('canvas')
+      output.width = 1140
+      output.height = 300
+      output
+        .getContext('2d')
+        .drawImage(
+          image,
+          (crop.left - bounds.left) * sx,
+          (crop.top - bounds.top) * sy,
+          crop.width * sx,
+          crop.height * sy,
+          0,
+          0,
+          1140,
+          300,
+        )
+      // CMG submits a base64 field, which is about a third larger than
+      // the JPEG. Budget for both representations and multipart overhead.
+      const maxFieldLength = 48000
+      let jpeg = output.toDataURL('image/jpeg', 0.9)
+      if (jpeg.length > maxFieldLength) {
+        let low = 0
+        let high = 90
+        jpeg = output.toDataURL('image/jpeg', 0)
+        while (high - low > 1) {
+          const quality = Math.floor((low + high) / 2)
+          const candidate = output.toDataURL('image/jpeg', quality / 100)
+          if (candidate.length <= maxFieldLength) {
+            jpeg = candidate
+            low = quality
+          } else high = quality
+        }
+      }
+      event.formData.set(field.name, jpeg)
+      try {
+        sessionStorage.setItem(receipt, String(Date.now()))
+      } catch {
+        // The receipt is optional.
+      }
+    },
+    listen,
+  )
+
+  return () => {
+    resize.disconnect()
+    notice?.remove()
+    events.abort()
   }
 }

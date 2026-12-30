@@ -55,6 +55,174 @@ html:is([data-tv-view='native'], :has(> body > dialog[data-team-view-home]))
   &:has(.dialog-content :is(table, textarea, .mdl-textfield, .form-row)) {
     --tv-dialog-width: 600px;
   }
+  /* Croppie measures the viewport when binding a file. Size the frame itself
+     and keep it measurable even while the empty picker covers it. */
+  &:has(.upload-image-croppie-block.zoom .cr-viewport[style*='1140px']) {
+    --tv-dialog-width: 810px;
+    & .dialog-title::after {
+      content: 'Wide JPEG · Auto-compress';
+      display: inline-block;
+      margin-inline-start: 12px;
+      vertical-align: middle;
+      color: var(--tv-accent);
+      font: 600 14px/1.4 var(--tv-dialog-font);
+      letter-spacing: normal;
+    }
+    & .dialog-content {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      padding-top: 18px;
+      align-items: center;
+    }
+    & .dialog-content > p {
+      font-size: 14px;
+    }
+    &:has(.dialog-actions > :first-child button:enabled) .dialog-content > p::after {
+      content: 'Drag to reposition. Zoom out to fit the full width.';
+      display: block;
+      color: var(--tv-ink);
+    }
+    & .dialog-content > .text-danger {
+      color: var(--tv-negative);
+      font-size: 14px;
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+    & .upload-image-form {
+      grid-column: 1 / -1;
+      position: relative;
+      min-width: 0;
+      margin: 0;
+    }
+    & .upload-image-croppie-block.zoom {
+      display: block;
+      zoom: 1;
+      overflow: visible;
+      margin: 0;
+    }
+    & .croppie-container {
+      height: auto;
+    }
+    & .cr-boundary {
+      width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 19 / 5;
+      border-radius: 8px;
+      background: var(--tv-soft);
+    }
+    & .cr-viewport {
+      width: 100% !important;
+      height: 100% !important;
+      border: none;
+      box-shadow: none;
+    }
+    & .cr-overlay {
+      cursor: grab;
+      &:active {
+        cursor: grabbing;
+      }
+    }
+    & .cr-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 14px 0 0;
+      width: calc(100% - 132px);
+      max-width: 340px;
+      height: 40px;
+      &::before {
+        content: 'Zoom';
+        color: var(--tv-ink);
+        font-weight: 600;
+      }
+    }
+    & input.cr-slider {
+      appearance: auto;
+      accent-color: var(--tv-accent);
+      min-width: 0;
+      flex: 1;
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+    & .upload-image-form::before,
+    & .upload-image-form input[type='file'] {
+      position: absolute;
+      box-sizing: border-box;
+      right: 0;
+      bottom: 0;
+      width: 120px;
+      height: 40px;
+      margin: 0;
+      cursor: pointer;
+    }
+    & .upload-image-form::before {
+      content: 'Replace image';
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--tv-ink);
+      background: var(--tv-soft);
+      border-radius: 8px;
+    }
+    & .upload-image-form input[type='file'] {
+      opacity: 0;
+      z-index: 2;
+    }
+    & .upload-image-form:has(input[type='file']:hover)::before {
+      background: var(--tv-menu-hover);
+    }
+    & .upload-image-form:has(input[type='file']:focus-visible)::before {
+      outline: 2px solid var(--tv-focus);
+      outline-offset: 2px;
+    }
+    &:has(.dialog-actions > :first-child button:disabled) {
+      & .upload-image-croppie-block.zoom {
+        visibility: hidden;
+        height: 0;
+        overflow: hidden;
+      }
+      & .upload-image-form {
+        min-height: 168px;
+      }
+      & .upload-image-form input[type='file'],
+      & .upload-image-form::before {
+        width: 100%;
+        height: 100%;
+      }
+      & .upload-image-form::before {
+        content: 'Drop an image here or click to browse';
+        padding: 48px 16px 0;
+        text-align: center;
+        border: 1px dashed color-mix(in srgb, var(--tv-ink) 36%, transparent);
+        font-size: 16px;
+      }
+      & .upload-image-form::after {
+        content: '';
+        position: absolute;
+        top: 38px;
+        left: calc(50% - 17px);
+        width: 34px;
+        height: 34px;
+        background: var(--tv-accent);
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4'/%3E%3C/svg%3E")
+          center / contain no-repeat;
+      }
+    }
+    & .dialog-actions > :first-child button:enabled {
+      color: var(--tv-on-accent);
+      background: var(--tv-accent);
+      &:hover {
+        filter: brightness(1.08);
+      }
+    }
+  }
   & > .popup-container {
     padding: 0;
     max-height: none;
@@ -110,7 +278,7 @@ html:is([data-tv-view='native'], :has(> body > dialog[data-team-view-home]))
         margin-top: 10px;
       }
     }
-    & img {
+    & img:not(.cr-image) {
       max-width: 100%;
     }
   }
