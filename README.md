@@ -13,10 +13,10 @@ You can [inspect the packaged files](https://cmg-remastered-privacy.pages.dev/so
 Run from the repository root with Python 3.12 or later. The build works offline and uses only the standard library.
 
 ```sh
-python tools/build.py --verify
+python tools/build.py
 ```
 
-Load `dist/extension` as an unpacked extension in Chrome or Brave. The same files go into the versioned ZIP under `dist/`. The verification step checks every file against the version's inventory in `releases/`. After editing a source file, run `python tools/build.py` without verification, reload the extension, and refresh the CMG tab.
+Load `dist/extension` as an unpacked extension in Chrome or Brave. The same files go into the versioned ZIP under `dist/`. After editing a source file, rebuild, reload the extension, and refresh the CMG tab. To [verify a published version](#verify-the-manual-release), use its tag and checksums.
 
 ## Test
 
@@ -25,10 +25,16 @@ Use Node.js 24 for the browser tests. They run in temporary Chromium profiles wi
 ```sh
 npm ci --ignore-scripts
 npx playwright install chromium
-npm test
+npm run check
 ```
 
-The tests check the packaged files, site access, late-loading ad placements, Arena results and alerts, tournament prices, chat requests, and keyboard navigation in Matchfinder. They can't detect new markup on the live site. Run `npm run format:check` for formatting.
+This runs the same formatting, build, unit and Chromium checks as GitHub. The tests cover packaged files, site access, ads, Arena, tournaments, chat and Matchfinder. They can't detect new markup on the live site.
+
+## Development
+
+Start a short-lived branch from the latest `main`. Add a regression test for the behavior you changed and record visible changes under [Unreleased](CHANGELOG.md). Run `npm run check` before opening a pull request. Include the steps to reproduce a fix and the widths and themes you checked for a layout change.
+
+Merging updates the source. Publishing a signed ZIP and submitting to the Chrome Web Store are separate steps.
 
 ## Where to start
 
