@@ -12,6 +12,11 @@ html[data-tv-view='native'] #profile-page-container[data-tv-surface='profile'] {
     width: 100% !important;
     padding-inline: max(20px, 3vw);
   }
+  & > [data-tv-header-receipt] {
+    color: var(--tv-ink);
+    font-size: 14px;
+    margin: 0 0 12px;
+  }
   & .user-status-mobile {
     display: none !important;
   }

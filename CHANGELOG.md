@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Profile headers keep the wide 1140 × 300 crop when uploaded. Drag to position the image and the editor compresses the JPEG to fit the upload limit.
 - Arena groups Auto-accept with Join Queue and keeps the sound and tab switches together underneath. Hover or focus a switch to see what it does. Touchscreens show the explanation under the label.
 - On smaller screens, the party leader label is centered and the Arena guide and strike count are easier to read.
 - Wide team pages put each player’s name, record, winnings and trophies on one row, with matches below the roster. Calling cards show the full artwork at its original proportions. Removed the card info button. On phones, social links share the gamertag row and light mode has clearer ranks and platform icons.
