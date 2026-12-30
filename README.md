@@ -2,11 +2,11 @@
 
 An independent desktop extension for Checkmate Gaming. It reorganizes match rooms, adds searchable rules, and opens team and player details inside chat.
 
-[Download on GitHub](https://github.com/CMG-Remastered/extension/releases/tag/v0.43.9) · [Install guide](https://cmg-remastered-privacy.pages.dev/help/) · [Preview](https://cmg-remastered-privacy.pages.dev/home/) · [Privacy](https://cmg-remastered-privacy.pages.dev/) · [Changes](CHANGELOG.md)
+[**Install from the Chrome Web Store**](https://chromewebstore.google.com/detail/cmg-remastered/gkgoifmpbdhlpflekdpnmmkaoafmfhge) · [Install guide](https://cmg-remastered-privacy.pages.dev/help/) · [Preview](https://cmg-remastered-privacy.pages.dev/home/) · [Privacy](https://cmg-remastered-privacy.pages.dev/) · [Changes](CHANGELOG.md)
 
-Use **CMG-Remastered-0.43.9.zip** under Assets for desktop Chrome or Brave. Updates are manual. You can [inspect the packaged files](https://cmg-remastered-privacy.pages.dev/source/) before installing.
+Chrome and Brave update the store version automatically. If you installed a ZIP, disable that copy before installing from the store.
 
-Google declined an earlier Chrome Web Store update under its [gambling policy](https://developer.chrome.com/docs/webstore/program-policies/regulated-goods-and-services). This independent release includes cash match listings, acceptance controls and Arena estimates.
+You can [inspect the packaged files](https://cmg-remastered-privacy.pages.dev/source/) before installing. The extension includes cash match listings, acceptance controls and Arena estimates.
 
 ## Build
 
@@ -45,6 +45,8 @@ The extension can read and change supported pages on `checkmategaming.com` and `
 [Chat previews](src/content/chat-links.js) request team, player, or tournament details from CMG. Automatic previews default to off and apply to the open conversation. [Arena auto-accept](src/content/arena-ready.js) is a separate opt-in for one match. Only the [Arena sound control](src/content/ready-audio.js) runs in the page’s JavaScript context.
 
 ## Verify the manual release
+
+Download **CMG-Remastered-0.43.9.zip** from the [GitHub release](https://github.com/CMG-Remastered/extension/releases/tag/v0.43.9) for a manual install. This copy requires manual updates.
 
 From the download folder, check the ZIP against GitHub’s signed release record with the [GitHub CLI](https://cli.github.com/manual/gh_release_verify-asset).
 

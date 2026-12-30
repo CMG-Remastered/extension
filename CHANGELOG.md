@@ -1,6 +1,6 @@
 # Changes
 
-## 0.43.9 — Manual release
+## 0.43.9 — Chrome Web Store and GitHub
 
 - Open shared CMG links from the chat header. Automatic previews are optional and reset when the conversation closes.
 - Filter Matchfinder offers by exact team size. Escape closes the picker and returns focus to the filter.
