@@ -94,7 +94,8 @@ function tvAccountSnapshot() {
     notifications: !!bell,
     unread: count(bell?.querySelector('.count-notifications')),
     chat: !!chat,
-    chats: count(chat?.querySelector('.unseen-chats-number')),
+    // The Sent and Received friend request sections reuse the badge class.
+    chats: count(chat?.querySelector('.chat-panel-open-button .unseen-chats-number')),
   }
 }
 

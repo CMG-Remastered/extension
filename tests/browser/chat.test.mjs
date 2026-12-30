@@ -2,6 +2,43 @@ import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
 import test from 'node:test'
 import { chromium } from 'playwright'
+import { openFixture } from './extension.mjs'
+
+test('the header mirrors the chat button and ignores friend request counters', async t => {
+  const page = await openFixture(
+    t,
+    '/',
+    `<!doctype html><a href="/challenges">Challenges</a><a href="/tournaments">Events</a>
+    <div id="chat-component">
+      <button class="chat-panel-open-button"></button>
+      <div class="chat-panel">
+        <div class="chat-accordion-menu second-level">Sent <div class="unseen-chats-number">1</div></div>
+      </div>
+    </div>`,
+  )
+  const header = page.frameLocator('dialog[data-team-view-home] iframe')
+  const chat = header.locator('[data-tv-tool="chat"]')
+  const badge = chat.locator(':scope > span')
+  await chat.waitFor()
+  assert.equal(await badge.count(), 0)
+  assert.equal(await chat.getAttribute('aria-label'), 'Chat')
+
+  const button = page.locator('.chat-panel-open-button')
+  await button.evaluate(el => {
+    const count = document.createElement('div')
+    count.className = 'unseen-chats-number'
+    count.textContent = '2'
+    el.append(count)
+  })
+  await badge.waitFor()
+  assert.equal(await badge.innerText(), '2')
+  assert.equal(await chat.getAttribute('aria-label'), 'Chat, 2 unread')
+
+  await button.locator('.unseen-chats-number').evaluate(el => el.remove())
+  await badge.waitFor({ state: 'detached' })
+  assert.equal(await chat.getAttribute('aria-label'), 'Chat')
+  assert.equal(await page.locator('.chat-panel .unseen-chats-number').textContent(), '1')
+})
 
 test('chat fetches team stats only on request and leaves unrelated links alone', async t => {
   const browser = await chromium.launch({ headless: true })
