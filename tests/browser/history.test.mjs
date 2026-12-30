@@ -1,8 +1,51 @@
 import assert from 'node:assert/strict'
+import { resolve } from 'node:path'
 import test from 'node:test'
+import { chromium } from 'playwright'
 import { openFixture } from './extension.mjs'
 
 const history = '/cmg-arena/call-of-duty-modern-warfare-4/matches'
+
+test('background My Matches tabs defer supplemental reads until visible', async t => {
+  const browser = await chromium.launch()
+  t.after(() => browser.close())
+  const page = await browser.newPage()
+  const member = '11111111-2222-3333-4444-555555555555'
+  await page.route('**/*', route =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<main data-member-uuid="${member}"></main>`,
+    }),
+  )
+  await page.goto('https://www.checkmategaming.com/my-matches')
+  for (const name of ['match-history', 'team-history', 'activity']) {
+    await page.addScriptTag({ path: resolve('dist/extension', name + '.js') })
+  }
+  // Headless Chromium treats every tab as visible. Drive visibility explicitly
+  // and record fetch calls synchronously before the loaders await a response.
+  const calls = await page.evaluate(() => {
+    const requests = []
+    window.fetch = async path => {
+      requests.push(path)
+      throw new Error('Offline')
+    }
+    Object.defineProperty(document, 'hidden', { value: true, writable: true })
+    const destroy = tvActivity(document.querySelector('main'))
+    const hidden = requests.slice()
+    document.hidden = false
+    document.dispatchEvent(new Event('visibilitychange'))
+    const visible = requests.slice()
+    destroy()
+    document.dispatchEvent(new Event('visibilitychange'))
+    return { hidden, visible, afterDestroy: requests }
+  })
+  assert.deepEqual(calls.hidden, [])
+  assert.deepEqual(
+    calls.visible.sort(),
+    [history, `/api/core/teamsForMember/${member}/null/null/null`].sort(),
+  )
+  assert.deepEqual(calls.afterDestroy.sort(), calls.visible)
+})
 
 test('My Matches omits the referring page from Arena and team requests', async t => {
   const page = await openFixture(

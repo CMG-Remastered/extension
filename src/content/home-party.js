@@ -140,7 +140,6 @@ function tvWatchHomeParty(publish) {
     timer = setTimeout(refresh, Math.max(0, lastRead + 5000 - Date.now()))
   }
   document.addEventListener('visibilitychange', resume, { signal: events.signal })
-  window.addEventListener('focus', resume, { signal: events.signal })
   return {
     sync,
     stop() {
