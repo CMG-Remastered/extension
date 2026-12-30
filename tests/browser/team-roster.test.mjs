@@ -75,22 +75,33 @@ test('mixed roster fits the whole card at each width and skips late card control
       await page.evaluate(value => {
         document.documentElement.dataset.tvTheme = value
       }, theme)
-      const boxes = await rows.evaluateAll(items =>
-        items.map(item => item.getBoundingClientRect().toJSON()),
-      )
+      // The header can reflow after a viewport change. Read both halves of
+      // the row in one layout so their coordinates share the same origin.
+      const { boxes, nameBox, statBox } = await rows.evaluateAll(items => {
+        function visibleBox(selector) {
+          const visible = [...items[0].querySelectorAll(selector)].filter(
+            el => el.getClientRects().length,
+          )
+          if (visible.length !== 1) throw new Error(`Expected one visible ${selector}`)
+          return visible[0].getBoundingClientRect().toJSON()
+        }
+        return {
+          boxes: items.map(item => item.getBoundingClientRect().toJSON()),
+          nameBox: visibleBox('.roster-member-header, .roster-member-header-mobile'),
+          statBox: visibleBox('.roster-member-stats'),
+        }
+      })
       assert.equal(boxes.length, 3)
       assert.ok(boxes[1].top > boxes[0].bottom && boxes[2].top > boxes[1].bottom)
       const stats = rows.locator('.roster-member-stats:visible')
-      const identity = first.locator(
-        '.roster-member-header:visible, .roster-member-header-mobile:visible',
-      )
-      const nameBox = await identity.boundingBox()
-      const statBox = await stats.first().boundingBox()
       if (width >= 1024) {
         assert.ok(Math.abs(nameBox.y - statBox.y) < 1)
         assert.ok(nameBox.x + nameBox.width <= statBox.x + 1)
       } else {
-        assert.ok(nameBox.y + nameBox.height <= statBox.y + 1)
+        assert.ok(
+          nameBox.bottom <= statBox.top + 1,
+          `${width}px ${theme} roster overlap: name ends at ${nameBox.bottom}, stats start at ${statBox.top}`,
+        )
       }
       const art = await stats.first().evaluate(el => {
         const style = getComputedStyle(el, '::before')
