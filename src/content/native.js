@@ -35,6 +35,7 @@
     unmount,
     arenaMenu
   const clear = () => {
+    syncSecurityReminder(true)
     finish?.dismiss()
     releaseFooter?.()
     footer = releaseFooter = null
@@ -75,7 +76,40 @@
     target.scrollIntoView({ block: 'center' })
     if (inviteFocused && !input.disabled) input.focus({ preventScroll: true })
   }
+  // Only shorten CMG's stock reminder. Keep its original link, icon, Vue
+  // handlers and any custom account warnings intact.
+  let reminder
+  function syncSecurityReminder(restore = false) {
+    const message = restore
+      ? null
+      : document.querySelector(
+          '.no-two-fa-ribbon:not([data-tv-panel]) .fa-ribbon-link .content-text',
+        )
+    const replacement = 'Two-factor authentication is off.'
+    if (reminder) {
+      const { text, original } = reminder
+      if (text.data === replacement) {
+        if (message?.contains(text)) return
+        text.data = original
+      }
+      reminder = null
+    }
+    if (!message) return
+    const stock =
+      'you have not setup the two-factor authentication yet. enable it to avoid unauthorized access to your cmg account.'
+    for (const text of message.childNodes) {
+      if (
+        text.nodeType !== Node.TEXT_NODE ||
+        text.data.trim().replace(/\s+/g, ' ').toLowerCase() !== stock
+      )
+        continue
+      reminder = { text, original: text.data }
+      text.data = replacement
+      break
+    }
+  }
   function syncNavigation() {
+    syncSecurityReminder()
     if (!unmount) {
       const view = navigationView()
       const result = openHome(null, {
