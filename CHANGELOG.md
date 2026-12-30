@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The chat badge now follows CMG’s chat button. A pending friend request you sent no longer appears as an unread message.
 - Profile headers keep the wide 1140 × 300 crop when uploaded. Drag to position the image and the editor compresses the JPEG to fit the upload limit.
 - Arena groups Auto-accept with Join Queue and keeps the sound and tab switches together underneath. Hover or focus a switch to see what it does. Touchscreens show the explanation under the label.
 - On smaller screens, the party leader label is centered and the Arena guide and strike count are easier to read.
