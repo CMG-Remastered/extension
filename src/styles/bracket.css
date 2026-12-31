@@ -3,12 +3,12 @@
 html[data-tv-view='native'] [data-tv-surface='event'] {
   & .col-xs-12:has(#brackets.is-active .cmg-tournament-bracket) {
     & #brackets.is-active {
-      grid-area: 4/1/5/-1;
+      grid-area: 6/1/7/-1;
       overflow: visible;
       padding-top: 18px;
     }
     & #tournament-details-info-block .tournament-details-info-footer {
-      grid-area: 5/1/6/-1;
+      grid-area: 7/1/8/-1;
       margin: 0;
       flex-flow: row wrap;
       align-items: center;
@@ -21,6 +21,9 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
         padding: 0;
         margin: 0;
       }
+    }
+    & #tournament-details-info-block .tournament-details-info > a:has(> img.header-image) {
+      grid-area: 8/1/9/-1;
     }
   }
 }

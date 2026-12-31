@@ -154,11 +154,11 @@ html[data-tv-app] .cmg-shell .experience-header .top-actions > [data-tv-appearan
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 34px;
-  height: 36px;
+  width: var(--action-size);
+  height: var(--action-size);
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--action-radius);
   color: light-dark(#39423e, #d7dbd8);
   background: transparent;
   cursor: pointer;
@@ -168,19 +168,10 @@ html[data-tv-app] .cmg-shell .experience-header .top-actions > [data-tv-appearan
     stroke: currentColor;
     fill: none;
   }
-  &:is(:hover, :focus-visible) {
-    background: light-dark(#141c1310, #ffffff10);
-    color: var(--tv-ink);
-  }
 }
 html[data-tv-app] .top-actions [data-tv-tool='account'] .icon {
   width: 19px;
   height: 19px;
-}
-@media (max-width: 1439px) {
-  html[data-tv-app] .cmg-shell .top-actions.tv-personal {
-    gap: 8px;
-  }
 }
 @media (max-width: 1379px) {
   html[data-tv-app] .cmg-shell .top-actions .tv-invite {

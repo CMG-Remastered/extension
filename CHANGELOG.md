@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Free Agents, Teams and Admins now use the selected theme, including empty lists, staff contact controls and expanded rosters. Broken staff page counts use the rows on screen. Tournament start times stay visible and skill help keeps each tier name intact.
+- Team and player links with a language prefix now show chat previews. Chat links, timestamps and header actions have clearer hover, focus and spacing in both themes.
+- Find Teammates opens the tournament lobby in chat. If another conversation is selected, you can pick a room without dismissing your draft first. Room names are readable in light mode and you can navigate the list by keyboard.
+- My team keeps its exact match when switching bracket layouts. Draw tools also work when a bracket loads late or is replaced.
+- Tournament, cash and XP listings keep their redesigned layout when CMG loads ad placements. Search games by name or platform and choose the platform directly on a game cover.
+- Game schedules show the active regions from a shared link, entry per player, prize and time. Filter the full schedule, search the loaded page, move between pages and open game-specific standings.
+- Tournament details separate featured events from registration, show $0 for unpaid places when the full cash pool is accounted for, and highlight claim deadlines. Read the legal disclaimer by topic or expand it all at once.
+- Free, Elite and Throwback schedules show game and region choices, entry requirements and countdowns. Switcharoo and Past Elite Winners now have dedicated layouts.
+
 ## 0.43.13 — Chrome Web Store and GitHub
 
 - Quick Search filters games, teams and pages on your device. To search CMG for a player, type @ and a name, then press Enter. You can also choose Players and click Search CMG players.

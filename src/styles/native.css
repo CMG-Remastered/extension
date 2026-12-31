@@ -728,6 +728,11 @@ html[data-tv-navigation] {
     visibility: hidden !important;
     box-shadow: none !important;
   }
+  /* MDL removes the header from layout on phones. The native chat and
+     notification panels still need a rendered ancestor in the top layer. */
+  & .mdl-layout__header:has([data-tv-panel]:popover-open, dialog[open]) {
+    display: flex !important;
+  }
   & .mdl-layout__header :is(dialog[open], [popover]:popover-open) {
     visibility: visible !important;
   }

@@ -2,6 +2,7 @@
 @media (min-width: 901px) {
   .cmg-shell .experience-header .global-navigation {
     justify-content: flex-start;
+    container: mast-navigation / inline-size;
   }
   .cmg-shell .experience-header #current-game strong {
     text-wrap: balance;
@@ -23,17 +24,47 @@
     height: 17px;
   }
 }
+/* Fit the actual space left by the wallet, notices and guest links. */
+@container mast-navigation (width < 514px) {
+  .cmg-shell .experience-header .global-navigation > .nav-item {
+    padding-inline: 10px;
+    font-size: 14px;
+    & > .icon {
+      display: none;
+    }
+    &::before {
+      inset-inline: 10px;
+    }
+  }
+}
+@container mast-navigation (width < 348px) {
+  .cmg-shell .experience-header .global-navigation > .nav-item {
+    padding-inline: 6px;
+    &::before {
+      inset-inline: 6px;
+    }
+  }
+}
 .cmg-shell .experience-header .game-context strong {
   overflow-wrap: anywhere;
 }
-/* Use the same header treatment while waiting for a photo and on accounts
-   without one. Preserve the original dimensions at narrow breakpoints. */
+/* Give quiet actions a shared pointer and keyboard treatment in both themes. */
 :root[data-theme] .cmg-shell .experience-header .top-actions {
-  & > :is([data-tv-search], [data-tv-tool='notifications'], [data-tv-tool='chat'], .tv-invite) {
+  &
+    > :is(
+      [data-tv-search],
+      [data-tv-appearance],
+      [data-tv-tool]:not(:where([data-tv-tool='account'], [data-tv-tool='register'])),
+      .tv-invite
+    ) {
+    border-radius: var(--action-radius);
     color: light-dark(#39423e, #d7dbd8);
     &:is(:hover, :focus-visible) {
-      color: light-dark(#171a18, #fff);
-      background: light-dark(#141c1310, #ffffff10);
+      color: light-dark(#124b29, #ebffe8);
+      background: light-dark(#14643216, #b7ffae18);
+    }
+    &:active {
+      background: light-dark(#14643226, #b7ffae26);
     }
   }
   & > :is([data-tv-search], [data-tv-tool], .tv-invite) .icon {
@@ -43,7 +74,6 @@
     flex: none;
   }
   & > .tv-invite {
-    border-radius: 8px;
     gap: 8px;
   }
   & > .tv-invite .icon {
@@ -54,13 +84,15 @@
     outline-color: light-dark(#fff, #202120);
   }
   & > [data-tv-tool='wallet'] {
-    border-color: light-dark(#161b1824, #ffffff1f);
+    color: var(--tv-ink);
     & small {
       color: light-dark(#555d58, #b8bbb7);
     }
   }
   & > [data-tv-tool='security'] {
     color: light-dark(#865106, #ffcc78);
+    width: var(--action-size);
+    height: var(--action-size);
   }
   & > [data-tv-tool='account'] {
     border-radius: 50%;
@@ -73,6 +105,7 @@
       font: 600 13px/1 var(--sans);
     }
     &:hover {
+      box-shadow: 0 0 0 3px light-dark(#14643238, #b7ffae45);
       background: light-dark(#d6dcd7, #494d4b);
     }
     &:has(img) {
@@ -81,7 +114,7 @@
   }
   & > button:focus-visible {
     outline: 2px solid light-dark(#26332b, #e4e7e3);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
 }
 .cmg-shell .tv-avatar,
@@ -170,6 +203,22 @@
   }
   .cmg-shell .tv-recent button {
     width: 100%;
+  }
+}
+@media (max-width: 370px) {
+  /* Reuse the game's cover and fallback initials when even a two-line
+     name would split a word. The button keeps its full accessible name. */
+  .cmg-shell .experience-header #current-game {
+    & strong {
+      display: none;
+    }
+    & .game-art-tile {
+      display: block;
+      width: 28px;
+      min-width: 28px;
+      height: 34px;
+      color: white;
+    }
   }
 }
 @media (max-width: 360px) {
