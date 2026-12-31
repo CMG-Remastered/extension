@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.43.13 — Chrome Web Store and GitHub
+
 - Quick Search filters games, teams and pages on your device. To search CMG for a player, type @ and a name, then press Enter. You can also choose Players and click Search CMG players.
 - Match history requests omit the referring page. Extra history lookups wait until the tab is visible, and returning focus to the window no longer triggers an extra party refresh.
 - The profile editor explains the crop before upload. It no longer saves a timestamp under your profile ID to show a confirmation after reload.
