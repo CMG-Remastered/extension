@@ -116,11 +116,11 @@ def assemble():
         "party.js": scripts("content", "arena-ready", "party"),
         "rankings.js": scripts("content", "schedule-query", "rankings"),
         "tournament-data.js": scripts("content", "schedule-query", "tournament-data"),
+        "event.js": scripts("content", "event-people", "event"),
     }
     for name in (
         *routes.MODULES,
         "ready-audio",
-        "event",
         "home-events",
         "home-party",
         "account",

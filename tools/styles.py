@@ -22,6 +22,8 @@ CONTROLS = (
 )
 SECTIONS = (
     "event",
+    "event-people",
+    "skill",
     "rankings",
     "party",
     "teams",

@@ -360,15 +360,6 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
     & .elo-level {
       display: block;
       min-width: 0;
-      & .skill-level-title {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        font: 550 11px/1.5 var(--tv-font);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--event-muted);
-      }
       & .elo-levels-container {
         max-width: 100%;
         width: auto;
@@ -411,13 +402,12 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
     & .time-info [data-tv-local-time]:not(:has(*))::after {
       content: attr(data-tv-local-time);
     }
-    & :is(.tournament-details-ruleset-text, .tournament-details-registration-open-now-text) {
-      font: inherit;
-    }
-    & .tournament-details-ruleset-text {
+    & .time-info-container .time-info > div :is(span, .pull-right) {
       color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
     }
-    & .tournament-details-registration-open-now-text {
+    & .time-info-container .time-info > div .tournament-details-registration-open-now-text {
       color: var(--tv-accent);
     }
     & .tournament-details-info-footer {
@@ -653,14 +643,16 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
   & #tournament-details-page-container > a.tournament-details-tabs {
     color: var(--tv-accent);
   }
-  & .tournament-details-page-switcher-list {
+  & #tournament-details-page-container .tournament-details-page-switcher-list {
     display: flex;
     justify-content: start;
     overflow-x: auto;
     height: auto;
-    gap: 8px;
+    gap: 4px;
+    align-items: end;
+    margin: 0;
     box-shadow: none;
-    padding-top: 22px;
+    padding: 12px 0 0;
     border-bottom: var(--tv-border);
     background: none;
     & .tournament-details-tabs {
@@ -668,14 +660,15 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
       width: auto;
       min-width: 0;
       height: auto;
-      padding: 12px clamp(6px, 0.65vw, 10px);
+      padding: 12px clamp(10px, 1.2vw, 18px);
       margin: 0;
       color: var(--event-muted);
       background: none;
       text-transform: none;
-      font: 500 15px/1.4 var(--tv-font);
+      font: 600 14px/1.45 var(--tv-font);
       text-decoration: none;
       border: 0;
+      border-radius: 6px 6px 0 0;
       border-bottom: 2px solid transparent;
       transition:
         color 0.15s,
@@ -685,14 +678,51 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
       &::after {
         display: none;
       }
-      &:hover {
+      &:is(:hover, :focus-visible) {
         color: var(--tv-ink);
+        background: var(--tv-menu-hover);
+      }
+      &:focus-visible {
+        outline: 2px solid var(--tv-focus);
+        outline-offset: -3px;
       }
       &.is-active {
         color: var(--tv-accent);
         border-color: var(--tv-accent);
+        background: color-mix(in srgb, var(--tv-accent) 7%, transparent);
       }
     }
+    @media (max-width: 600px) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      overflow: visible;
+      padding-block: 10px;
+      & .tournament-details-tabs {
+        display: grid;
+        place-items: center;
+        min-height: 42px;
+        box-sizing: border-box;
+        padding: 6px 2px;
+        white-space: normal;
+        text-align: center;
+        border: 0;
+        border-radius: 6px;
+        font-size: 13px;
+        &.is-active {
+          background: var(--tv-selected);
+        }
+      }
+    }
+  }
+  & #teams .tournament-details-hidden-teams {
+    margin: 0;
+    padding: 28px 16px;
+    border-radius: 10px;
+    background: var(--tv-soft);
+    color: var(--tv-muted);
+    font: 500 15px/1.55 var(--tv-font);
+    text-wrap: balance;
   }
   & .tournament-details-tab-prize-warning {
     font: 400 14px/1.6 var(--tv-font);

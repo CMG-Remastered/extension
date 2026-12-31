@@ -22,14 +22,93 @@ function tvEvent() {
   const reader = tvRulesReader(page, 'event')
   const bracket = tvEventBracket(page)
   const prizes = tvEventPrizes(page)
+  const people = tvEventPeople(page)
+  const skill = tvEventSkill(page)
   return {
     root: page.closest('.page-content') || page,
     destroy() {
       reader()
       bracket()
       prizes()
+      people()
+      skill()
       start?.removeAttribute('data-tv-local-time')
     },
+  }
+}
+
+// The site inserts the explainer next to the trigger. Keep the original
+// Vue controls, but show it above the artwork and sticky navigation.
+function tvEventSkill(page) {
+  const facts = page.querySelector('.tournament-details-entry-info')
+  if (!facts) return () => {}
+  let active
+  function update() {
+    const opener = facts.querySelector('.skill-level-explainer-button')
+    if (opener && !opener.hasAttribute('aria-label')) {
+      opener.setAttribute('aria-label', 'Explain skill levels')
+      opener.setAttribute('aria-haspopup', 'dialog')
+      opener.dataset.tvSkill = ''
+    }
+    const panel = facts.querySelector('.skill-level-explainer .explainer-container')
+    if (active && active.panel !== panel) {
+      if (document.activeElement === document.body) active.opener.focus({ preventScroll: true })
+      active = null
+    }
+    const close = panel?.querySelector('.close-icon')
+    if (!opener || !close || active) return
+    active = { panel, opener, close }
+    panel.setAttribute('role', 'dialog')
+    panel.setAttribute(
+      'aria-label',
+      panel.querySelector('.title')?.textContent.trim() || 'Skill level',
+    )
+    close.setAttribute('role', 'button')
+    close.setAttribute('aria-label', 'Close')
+    close.tabIndex = 0
+    panel.popover = 'auto'
+    panel.addEventListener('toggle', onToggle)
+    // Trap backdrop clicks before they reach the navigation iframe.
+    panel.addEventListener('click', e => {
+      if (e.target !== panel) return
+      const rect = panel.getBoundingClientRect()
+      if (
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom
+      )
+        close.click()
+    })
+    panel.showPopover()
+    close.focus({ preventScroll: true })
+  }
+  function onToggle(e) {
+    // Escape and outside clicks must also reset CMG's open state.
+    if (e.newState === 'closed' && active?.panel === e.target && e.target.isConnected)
+      active.close.click()
+  }
+  function onKey(e) {
+    if (active && e.target === active.close && ['Enter', ' '].includes(e.key)) {
+      e.preventDefault()
+      active.close.click()
+    }
+  }
+  const observer = new MutationObserver(update)
+  observer.observe(facts, { childList: true, subtree: true })
+  facts.addEventListener('keydown', onKey)
+  update()
+  return () => {
+    observer.disconnect()
+    facts.removeEventListener('keydown', onKey)
+    if (active) {
+      active.panel.removeEventListener('toggle', onToggle)
+      active.close.click()
+    }
+    for (const button of facts.querySelectorAll('[data-tv-skill]')) {
+      for (const attr of ['aria-label', 'aria-haspopup', 'data-tv-skill'])
+        button.removeAttribute(attr)
+    }
   }
 }
 
