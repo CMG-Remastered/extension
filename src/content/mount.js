@@ -139,7 +139,7 @@ function openHome(board, navigation) {
     }
     if (!arrival?.pending && !document.querySelector('dialog[open]')) abandon()
   }
-  let chatRoot, chatFrame
+  let chatRoot, chatFrame, teammates
   // CMG may still complete a native open after Escape. Consume that one
   // delayed response before the room observer can show the panel again.
   let cancelledChat, lateOpenTimer
@@ -177,9 +177,11 @@ function openHome(board, navigation) {
       () => post('openDisplay'),
     )
   }
-  function syncRoomChat() {
-    if (navigation?.view !== 'room' || typeof tvAccountControls !== 'function') return
+  function syncNativeChat() {
+    if ((!teammates && navigation?.view !== 'room') || typeof tvAccountControls !== 'function')
+      return
     const { chat } = tvAccountControls()
+    const opener = teammates?.sync(chat)
     const resume = document.querySelector('[data-tv-surface=room] [data-tv-room-chat]')
     // A match can arrive with a conversation selected but its list closed.
     // Keep the composer mounted and let the player bring it forward.
@@ -187,13 +189,14 @@ function openHome(board, navigation) {
       resume.hidden = !chat?.querySelector('.chat-window')
       resume.onclick = () => openPanel('chat', resume)
     }
-    // CMG’s own room button opens the native chat without using the masthead.
+    // Match and tournament actions can open chat without using the masthead.
+    // Lift the already open conversation without toggling CMG's button again.
     if (
       chat !== cancelledChat &&
       chat?.querySelector('.chat-panel.is-opened') &&
       !dialog.hasAttribute('data-tv-expanded')
     )
-      openPanel('chat')
+      openPanel('chat', opener)
   }
   function refreshLinks() {
     chatFrame = null
@@ -205,7 +208,7 @@ function openHome(board, navigation) {
     clearTimeout(teamTimer)
     teamTimer = null
     if (!dialog.open || !samePage()) return
-    syncRoomChat()
+    syncNativeChat()
     if (!chatFrame && chatRoot !== document.getElementById('chat-component')) refreshLinks()
     homeParty?.sync()
     if (typeof tvAccountSnapshot === 'function') {
@@ -635,6 +638,7 @@ function openHome(board, navigation) {
       post('measure')
       document.addEventListener('keydown', shortcut)
       document.addEventListener('click', findFromStandings)
+      if (navigation.view === 'event') teammates = tvEventTeammates(openPanel, clearCancellation)
     } else {
       if (needsNativeLayout()) {
         dialog.show()
@@ -752,6 +756,7 @@ function openHome(board, navigation) {
     teamObserver.disconnect()
     cancelAnimationFrame(chatFrame)
     clearCancellation()
+    teammates?.destroy()
     document.removeEventListener('load', avatarReady, true)
     clearTimeout(teamTimer)
     closePanel?.(false)

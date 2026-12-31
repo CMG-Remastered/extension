@@ -500,6 +500,29 @@
     & .chat-accordion-menu.is-opened + div.chat-accordion-content:not(:empty) {
       margin-bottom: 12px;
     }
+    & .chat-lobby-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 44px;
+      padding: 10px 14px;
+      color: var(--tv-ink);
+      font: 530 15px/1.45 var(--chat-text);
+      text-align: start;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+      &:not(:last-child) {
+        border-bottom: var(--chat-line);
+      }
+      &:is(:hover, :focus-visible, .active-chat-list-item) {
+        background: var(--tv-selected);
+        color: var(--chat-accent);
+      }
+      &:focus-visible {
+        outline-offset: -2px !important;
+      }
+    }
     & .chat-accordion-menu.live-support-accordion-menu {
       --chat-icon: url('tv-icon:support');
     }
@@ -727,10 +750,23 @@
       border-bottom: var(--chat-line);
       border-radius: 0;
       gap: 2px;
-      & > span {
+      & > span,
+      & > div:has(> .private-chat-name) {
         height: auto;
         min-width: 0;
         flex: 1;
+      }
+      & .private-chat-name {
+        min-width: 0;
+        max-width: 100%;
+        color: var(--tv-ink);
+        & .private-chat-name__name {
+          color: inherit;
+          font: 600 16px/1.4 var(--chat-text);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
       }
       &:not(:has(.chat-window-preview, .private-chat-name, .toggle-menu-chat-window))::before {
         content: 'Chat';
@@ -828,6 +864,7 @@
         color: var(--chat-accent);
       }
       & .close-chat-window {
+        flex: none;
         width: 40px;
         height: 40px;
         box-sizing: border-box;

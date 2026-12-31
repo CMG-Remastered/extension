@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Find Teammates opens the tournament lobby in chat. If another conversation is selected, you can pick a room without dismissing your draft first. Room names are readable in light mode and you can navigate the list by keyboard.
+- My team keeps its exact match when switching bracket layouts. Draw tools also work when a bracket loads late or is replaced.
 - Tournament, cash and XP listings keep their redesigned layout when CMG loads ad placements. Search games by name or platform and choose the platform directly on a game cover.
 - Game schedules show the active regions from a shared link, entry per player, prize and time. Filter the full schedule, search the loaded page, move between pages and open game-specific standings.
 - Tournament details separate featured events from registration, show $0 for unpaid places when the full cash pool is accounted for, and highlight claim deadlines. Read the legal disclaimer by topic or expand it all at once.

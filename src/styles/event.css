@@ -538,6 +538,47 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
       & .enroll-now-container > a {
         width: 100%;
       }
+      & .tv-event-rooms {
+        display: grid;
+        gap: 6px;
+        text-align: start;
+        color: var(--event-muted);
+        font: 500 14px/1.5 var(--tv-font);
+        & button {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+          width: 100%;
+          min-height: 44px;
+          margin: 0;
+          padding: 10px 12px;
+          border: var(--tv-border);
+          border-radius: 6px;
+          background: var(--tv-panel);
+          color: var(--tv-ink);
+          font: inherit;
+          text-align: start;
+          overflow-wrap: anywhere;
+          cursor: pointer;
+          &::after {
+            content: '';
+            flex: none;
+            width: 17px;
+            height: 17px;
+            background: var(--tv-accent);
+            mask: url('tv-icon:back') center/contain no-repeat;
+            rotate: 180deg;
+          }
+          &:hover {
+            background: var(--tv-soft);
+          }
+          &:focus-visible {
+            outline: 2px solid var(--tv-focus);
+            outline-offset: 2px;
+          }
+        }
+      }
       &
         :is(.tournament-details-enroll-now-button, .free-agent-assign-button-tournament):not(
           :has(i, svg)

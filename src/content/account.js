@@ -417,7 +417,7 @@ function tvOpenPanel(shell, kind, release, openDisplay) {
     // CMG renders its disclosure controls as plain divs. Give keyboard users
     // the same actions while the panel is open, without replacing Vue nodes.
     for (const item of chat.querySelectorAll(
-      '.chat-panel div.chat-accordion-menu,.chat-menu-button,.chat-menu-options > div',
+      '.chat-panel div.chat-accordion-menu,.chat-panel .chat-lobby-list-item,.chat-menu-button,.chat-menu-options > div',
     )) {
       if (item.matches('button,a,input') || item.querySelector('button,a[href],input')) continue
       temporary(item, 'role', 'button')
@@ -764,7 +764,7 @@ function tvOpenPanel(shell, kind, release, openDisplay) {
         (e.key === 'Enter' || e.key === ' ') &&
         panel.contains(e.target) &&
         (e.target.matches?.(
-          '.chat-window-header .close-chat-window[role=button],[data-tv-chat-link],.chat-notification-close[role=button],div.chat-accordion-menu[role=button],div.chat-menu-button[role=button],.chat-menu-options > div[role=button]',
+          '.chat-window-header .close-chat-window[role=button],[data-tv-chat-link],.chat-notification-close[role=button],div.chat-accordion-menu[role=button],div.chat-lobby-list-item[role=button],div.chat-menu-button[role=button],.chat-menu-options > div[role=button]',
         ) ||
           (e.target.matches?.('[role=button]:not(button,a,input)') &&
             composerActions.some(([selector]) => e.target.matches(selector))))
