@@ -26,6 +26,18 @@
   --chat-muted: light-dark(#56625c, #bdbdbd);
   --chat-line: 1px solid light-dark(#d8dfda, #ffffff18);
   --chat-accent: var(--tv-accent);
+  /* CMG applies its dark link colors independently to visited and hovered
+     anchors. Keep a theme-aware default for links without a dedicated style. */
+  & :where(.chat-panel, .chat-window) :where(a[href]) {
+    color: var(--chat-accent);
+  }
+  &
+    :is(.chat-message-details, .chat-preview-info, .invitation-content, .info-text, .event-text)
+    a[href]:is(:hover, :focus-visible) {
+    color: var(--tv-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   inset: 16px 16px auto auto !important;
   width: min(416px, 100vw - 32px) !important;
   height: auto !important;
@@ -506,6 +518,7 @@
       justify-content: flex-start;
       min-height: 44px;
       padding: 10px 14px;
+      background: transparent;
       color: var(--tv-ink);
       font: 530 15px/1.45 var(--chat-text);
       text-align: start;
@@ -541,6 +554,31 @@
     }
     & .chat-accordion-menu.friend-requests-menu {
       --chat-icon: url('tv-icon:invite');
+    }
+  }
+  & .chat-panel .chat-accordion {
+    & :is(.chat-preview-friend, .chat-preview-match) {
+      transition: none;
+    }
+    & .chat-preview-friend {
+      background: light-dark(#f4f7f5, #1d1f1e);
+      color: var(--tv-ink);
+      border-color: var(--tv-line);
+      &:is(:hover, :focus-within, .active-chat-list-item) {
+        background: light-dark(#e9f0ea, #2c2e2d);
+      }
+      & .chat-preview-name {
+        color: var(--tv-ink);
+      }
+    }
+    & :is(.chat-preview-details, .availability-description, .relative-last-message-time) {
+      color: var(--chat-muted);
+    }
+    & .availability-container-online {
+      color: var(--chat-accent);
+    }
+    & .availability-container-offline {
+      color: var(--chat-muted);
     }
   }
   & .chat-panel .chat-accordion .chat-preview-match {
@@ -750,6 +788,10 @@
       border-bottom: var(--chat-line);
       border-radius: 0;
       gap: 2px;
+      /* Nested timestamps and preview labels otherwise stay white. */
+      & :where(span) {
+        color: inherit;
+      }
       & > span,
       & > div:has(> .private-chat-name) {
         height: auto;
@@ -956,12 +998,12 @@
         text-align: inherit;
         font: inherit;
       }
-      & .event-text a[href] {
+      & :is(.event-text, .info-text) a[href] {
         color: var(--chat-accent);
         text-decoration: underline;
         text-underline-offset: 2px;
       }
-      & .event-date {
+      & :is(.event-date, .info-date) {
         display: block;
         margin-top: 3px;
         text-align: left;
@@ -1112,6 +1154,7 @@
       color: var(--tv-ink);
       margin: 16px 0 0 42px;
       flex-wrap: wrap;
+      column-gap: 8px;
       & > span {
         font: 480 12px/1.45 var(--chat-text);
         font-variant-numeric: tabular-nums;
@@ -1275,6 +1318,10 @@
       color: var(--chat-accent);
       text-decoration: underline;
       text-underline-offset: 2px;
+      &:not([data-tv-chat-link]):is(:hover, :focus-visible) {
+        color: var(--tv-ink);
+        text-decoration-thickness: 2px;
+      }
     }
     & .chat-message.my-message .chat-message-content {
       background: light-dark(#def3e2, #324632);
@@ -1921,7 +1968,7 @@
     background: light-dark(#f3f5f4, #323433);
     border: 1px solid light-dark(#13261926, #ffffff1c);
     border-radius: 12px;
-    &:has(> a:hover) {
+    &:has(> a:is(:hover, :focus-visible)) {
       background: light-dark(#ecf3ee, #343b37);
       border-color: light-dark(#255f3a4d, #a8efb238);
     }

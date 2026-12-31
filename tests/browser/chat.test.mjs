@@ -40,14 +40,32 @@ test('the header mirrors the chat button and ignores friend request counters', a
   assert.equal(await page.locator('.chat-panel .unseen-chats-number').textContent(), '1')
 })
 
-test('chat fetches team stats only on request and leaves unrelated links alone', async t => {
+test('chat loads team and player stats on demand while keeping localized links intact', async t => {
   const browser = await chromium.launch({ headless: true })
   t.after(() => browser.close())
   const page = await browser.newPage({ serviceWorkers: 'block' })
   page.setDefaultTimeout(5000)
   const origin = 'https://www.checkmategaming.com'
   const team = origin + '/team/1234567890123456/sample-comets'
-  const links = [team, 'https://example.test/team/123/mock', origin + '/account-manage']
+  const player = origin + '/profile/12345/sample-player'
+  const event = '/tournament/cross-platform/game/test-cup-42'
+  const recognized = [
+    team,
+    'https://checkmategaming.com/de/team/1234567890123456/sample-comets',
+    player,
+    origin + '/fr/profile/12345/sample-player',
+    origin + '/de' + event + '#brackets',
+  ]
+  const links = [
+    ...recognized,
+    'https://example.test/team/123/mock',
+    'https://example.test/de/team/123/mock',
+    origin + '/de/team/0/mock',
+    origin + '/de/team/123/mock?redirect=1',
+    origin + '/de/fr/profile/123/mock',
+    origin + event + '#unknown',
+    origin + '/account-manage',
+  ]
   const messages = links
     .map(url => `<div class="chat-message-content"><a href="${url}">${url}</a></div>`)
     .join('')
@@ -60,8 +78,8 @@ test('chat fetches team stats only on request and leaves unrelated links alone',
         </div>
       </div>
     </div>`
-  const profile = `<div id="team-profile-page" data-team-id="1234567890123456">
-    <div class="profile-header-name">Sample Comets</div>
+  const profile = (attributes, name) => `<div ${attributes}>
+    <div class="profile-header-name">${name}</div>
     <div class="stat-contents"><span class="stat-header">Career Record</span><h3>7W - 3L</h3></div>
   </div>`
   const requests = []
@@ -71,7 +89,30 @@ test('chat fetches team stats only on request and leaves unrelated links alone',
       return route.fulfill({ contentType: 'text/html', body: chat })
     }
     requests.push(request.url())
-    if (request.url() === team) return route.fulfill({ contentType: 'text/html', body: profile })
+    if (request.url() === origin + event)
+      return route.fulfill({
+        contentType: 'text/html',
+        body:
+          '<div id="tournament-details-info-block" data-name="Test Cup" data-share-url="' +
+          event +
+          '"><div class="tournament-details-entry-info"><p><span>Entry/Player</span>Free</p></div></div>',
+      })
+    if (request.url() === team)
+      return route.fulfill({
+        contentType: 'text/html',
+        body: profile(
+          'id="team-profile-page" data-team-id="1234567890123456"',
+          'Sample Comets',
+        ).replace(
+          '</div>',
+          '</div><div class="roster-item"><div class="roster-info"><a href="/de/profile/42/sample">Sample</a></div></div>',
+        ),
+      })
+    if (request.url() === player)
+      return route.fulfill({
+        contentType: 'text/html',
+        body: profile('id="profile-page-container" data-member-id="12345"', 'Sample Player'),
+      })
     return route.abort()
   })
   await page.goto(origin + '/home')
@@ -88,20 +129,34 @@ test('chat fetches team stats only on request and leaves unrelated links alone',
   const toggle = page.getByRole('switch', { name: 'Auto-preview CMG links' })
   assert.equal(await toggle.getAttribute('aria-checked'), 'false')
   await toggle.press('Escape')
-  const details = page.locator('.tv-chat-details')
-  assert.equal(await details.getAttribute('aria-expanded'), 'false')
+  const previews = page.locator('.tv-chat-preview')
+  assert.deepEqual(
+    await previews.locator('a').evaluateAll(nodes => nodes.map(a => a.href)),
+    recognized,
+  )
   assert.deepEqual(requests, [])
 
-  await details.click()
-  const record = page.locator('.tv-chat-record strong')
-  await record.waitFor()
-  assert.equal(await record.innerText(), '7W - 3L')
-  assert.equal(await details.getAttribute('aria-expanded'), 'true')
-  await details.click()
-  assert.equal(await record.isVisible(), false)
+  for (const preview of await previews.all()) {
+    const details = preview.locator('.tv-chat-details')
+    assert.equal(await details.getAttribute('aria-expanded'), 'false')
+    await details.click()
+    const isEvent = (await preview.locator('a').first().getAttribute('href')).includes(
+      '/tournament/',
+    )
+    const record = preview.locator(isEvent ? '.tv-chat-entry strong' : '.tv-chat-record strong')
+    await record.waitFor()
+    assert.equal(await record.innerText(), isEvent ? 'Free' : '7W - 3L')
+    assert.equal(await details.getAttribute('aria-expanded'), 'true')
+    await details.click()
+    assert.equal(await record.isVisible(), false)
+  }
 
+  assert.deepEqual(
+    await page.locator('.tv-chat-roster a').evaluateAll(links => links.map(a => a.pathname)),
+    ['/de/profile/42/sample', '/de/profile/42/sample'],
+  )
   await page.evaluate(() => window.preview.stop())
   assert.equal(await page.locator('.tv-chat-preview, .tv-chat-auto, .tv-chat-library').count(), 0)
   assert.deepEqual(await page.locator('a').evaluateAll(nodes => nodes.map(a => a.href)), links)
-  assert.deepEqual(requests, [team])
+  assert.deepEqual(requests, [team, team, player, player, origin + event])
 })
