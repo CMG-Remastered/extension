@@ -383,6 +383,16 @@ html:is([data-tv-view='native'], :has(> body > dialog[data-team-view-home]))
     --action-ink: light-dark(#fff, #2b0e12);
     --action-fill: light-dark(#a7253c, #ff9c9c);
     --action-icon: url('tv-icon:party-exit');
+    &.remove-friend-dialog {
+      --action-icon: url('tv-icon:unfriend');
+      & .dialog-actions button.dialog-confirm-button[aria-label] {
+        font-size: 0;
+        &::after {
+          content: attr(aria-label);
+          font-size: 15px;
+        }
+      }
+    }
     &[aria-labelledby='skill-play-invitation-title'] {
       --action-fill: var(--tv-accent);
       --action-ink: var(--tv-on-accent);

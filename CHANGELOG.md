@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Friends List shows availability below each name. Open a chat from the name or use the three-dot button for Message and Remove friend. Friend requests now have labeled Add, Accept, Decline and Cancel controls.
 - Free Agents, Teams and Admins now use the selected theme, including empty lists, staff contact controls and expanded rosters. Broken staff page counts use the rows on screen. Tournament start times stay visible and skill help keeps each tier name intact.
 - Team and player links with a language prefix now show chat previews. Chat links, timestamps and header actions have clearer hover, focus and spacing in both themes.
 - Find Teammates opens the tournament lobby in chat. If another conversation is selected, you can pick a room without dismissing your draft first. Room names are readable in light mode and you can navigate the list by keyboard.
