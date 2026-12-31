@@ -140,6 +140,23 @@ function describeTournament(row) {
       .trim() || row.title
   return info
 }
+function directoryGame(row) {
+  const [, , system, slug] = row.url.split('/')
+  const entry = games.find(g => g.slug === slug)
+  const name = entry?.name || row.title
+  const label =
+    entry?.sourceLinks[catalogKind].find(
+      link => new URL(link.url).pathname.split('/')[2] === system,
+    )?.platform ||
+    row.platform ||
+    system
+  const alias = entry?.familyId === 'call-of-duty' ? 'cod' : ''
+  const terms = [name, row.title, slug, label, entry?.id, alias]
+    .join(' ')
+    .toLowerCase()
+    .replaceAll('-', ' ')
+  return { slug, name, label, entry, terms, url: row.url }
+}
 function showTournaments() {
   const title =
     { free: 'FREE TOURNAMENTS', elite: 'ELITE TOURNAMENTS', throwbacks: 'THROWBACKS' }[
@@ -159,13 +176,22 @@ function showTournaments() {
   const cats = main.querySelector('.tournament-category-strip')
   const scope = collection || directory || 'events:' + game.id + ':' + platform
   const preference = (key, value) => tabChoice(scope + ':' + key, value)
+  let systems
   if (directory) {
     main.classList.add('tv-directory')
     list.className = 'tv-games'
+    systems = document.createElement('select')
+    systems.setAttribute('aria-label', 'Platform')
+    systems.onchange = () => {
+      preference('platform', systems.value)
+      render()
+    }
+    search.insertAdjacentHTML('beforebegin', icon('search'))
     const count = document.createElement('span')
     count.className = 'tv-count'
     count.setAttribute('role', 'status')
-    main.querySelector('.tournament-filter-label').replaceWith(count)
+    main.querySelector('.tournament-filter-label').remove()
+    search.parentElement.after(systems, count)
   }
   search.maxLength = 80
   search.value = preference('query')
@@ -188,6 +214,10 @@ function showTournaments() {
     category = 'All events'
     search.value = ''
     preference('query', '')
+    if (directory) {
+      systems.value = ''
+      preference('platform', '')
+    }
     if (!directory) {
       preference('category', '')
       for (const select of main.querySelectorAll('select')) {
@@ -200,7 +230,7 @@ function showTournaments() {
   }
   const toolbar = main.querySelector('.tournament-filter-toolbar')
   const resultCount = document.createElement('span')
-  if (directory) toolbar.after(reset)
+  if (directory) toolbar.append(reset)
   else {
     resultCount.setAttribute('role', 'status')
     toolbar.querySelector('.tournament-filter-label').replaceChildren(resultCount, reset)
@@ -209,6 +239,7 @@ function showTournaments() {
     ['directory', 'All games', 'tournaments'],
     ['free', 'Free entry', 'free-tournaments'],
     ['elite', 'Elite', 'elite'],
+    ['switcharoo', 'Switcharoo', 'switcharoo'],
     ['throwbacks', 'Throwbacks', 'throwbacks'],
   ]
   if (collection || directory === 'directory')
@@ -246,29 +277,28 @@ function showTournaments() {
     list.replaceChildren()
     if (directory) {
       const groups = new Map()
-      for (const row of rows) {
-        const slug = row.url.split('/')[3]
-        const entry = games.find(g => g.slug === slug)
-        const name = entry?.name || row.title
-        const label =
-          entry?.sourceLinks[catalogKind].find(
-            link => new URL(link.url).pathname.split('/')[2] === row.url.split('/')[2],
-          )?.platform ||
-          row.platform ||
-          row.url.split('/')[2]
-        if (![name, slug, label].join(' ').toLowerCase().includes(query)) continue
+      const words = query.split(/[\s-]+/)
+      for (const { slug, name, label, entry, terms, url } of rows) {
+        if (systems.value && label !== systems.value) continue
+        if (!words.every(word => terms.includes(word))) continue
         let card = groups.get(slug)
         if (!card) {
           card = document.createElement('article')
           card.className = 'tournament-row tv-game'
-          card.innerHTML = '<div class="tv-cover"></div><h2></h2><div class="tv-options"></div>'
+          card.innerHTML =
+            '<div class="tv-cover" aria-hidden="true"></div><h2></h2><div class="tv-options"></div>'
+          const cover = card.firstChild
+          const fallback = () => {
+            cover.innerHTML = icon('monitor')
+          }
           if (entry) {
             const img = new Image()
             img.alt = ''
             img.loading = 'lazy'
+            img.onerror = fallback
             img.src = artFor(entry)
-            card.firstChild.append(img)
-          }
+            cover.append(img)
+          } else fallback()
           card.querySelector('h2').textContent = name
           groups.set(slug, card)
           list.append(card)
@@ -277,7 +307,7 @@ function showTournaments() {
         button.innerHTML = '<span></span>' + icon('arrow')
         button.querySelector('span').textContent = label
         button.setAttribute('aria-label', name + ' – ' + label)
-        button.onclick = () => go(row.url)
+        button.onclick = () => go(url)
         card.lastChild.append(button)
       }
       main.querySelector('.tv-count').textContent =
@@ -394,6 +424,17 @@ function showTournaments() {
         }[catalogKind]
       : /^\/tournament\/[\w-]+\/[\w-]+\/[\w-]+-\d+\/?$/
     rows = event.data.rows.filter(r => typeof r.title === 'string' && path.test(r.url))
+    if (directory) {
+      rows = rows.map(directoryGame)
+      const options = [...new Set(rows.map(row => row.label))].sort()
+      const saved = preference('platform')
+      systems.replaceChildren(
+        new Option('All platforms', ''),
+        ...options.map(v => new Option(v, v)),
+      )
+      if (options.includes(saved)) systems.value = saved
+      else if (rows.length) preference('platform', '')
+    }
     // CMG mixes 2V2 and 2v2 within a single schedule. Both need to match
     // the same option, including when restoring a previously saved filter.
     if (!directory) rows = rows.map(describeTournament)
