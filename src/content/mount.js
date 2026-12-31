@@ -300,8 +300,10 @@ function openHome(board, navigation) {
   // Inline units scroll with the document. If CMG docks a player or rail
   // across a navigation strip, move our frame clear of its entire box.
   let bars
+  const docked = new Map()
   function fitNavigation() {
     if ((navigation && !bars) || !dialog.isConnected) return
+    docked.clear()
     const { top, bottom } = bars || { top: 0, bottom: 0 }
     let above = 0,
       below = 0
@@ -326,6 +328,7 @@ function openHome(board, navigation) {
         // Home covers the entire page, including any inset between the
         // player and the edge. Native pages expose only the navigation bars.
         if (navigation && box.top >= top && box.bottom <= innerHeight - bottom) break
+        docked.set(el, box)
         if (box.top <= innerHeight - box.bottom) above = Math.max(above, Math.ceil(box.bottom))
         else below = Math.max(below, Math.ceil(innerHeight - box.top))
         break
@@ -333,11 +336,16 @@ function openHome(board, navigation) {
     }
     if (above + below + top + bottom >= innerHeight && (above || below))
       return navigation ? navigation.exit() : cleanup()
-    dialog.style.setProperty('top', above + 'px', 'important')
-    dialog.style.setProperty('height', 'calc(100dvh - ' + (above + below) + 'px)', 'important')
     if (navigation) {
+      dialog.style.setProperty('top', above + 'px', 'important')
+      dialog.style.setProperty('height', 'calc(100dvh - ' + (above + below) + 'px)', 'important')
       root.style.setProperty('--tv-top', top + above + 'px')
       root.style.setProperty('--tv-bottom', bottom + below + 'px')
+    } else {
+      // Keep the surrounding panel full screen. Only the player's actual
+      // rectangle should expose CMG, never the controls beside it.
+      frame.style.setProperty('margin-top', above + 'px', 'important')
+      frame.style.setProperty('height', 'calc(100% - ' + (above + below) + 'px)', 'important')
     }
   }
   function layout({ top, bottom, expanded }) {
@@ -507,11 +515,12 @@ function openHome(board, navigation) {
     fitNavigation()
     if (!dialog.isConnected) return
     const heights = rows.map(el => Math.ceil(el.getBoundingClientRect().height))
-    const key = heights.join(',') + ';' + innerWidth + ';' + dialog.style.top
+    const key = JSON.stringify([heights, innerWidth, innerHeight, [...docked.values()]])
     if (lastSizes === key) return
     lastSizes = key
-    if (!heights.length) dialog.style.removeProperty('clip-path')
-    post({ homeSlots: { heights, sequence: ++sequence } })
+    const revision = ++sequence
+    if (!heights.length) positionSlots({ positions: [], revision, top: 0, bottom: 0 })
+    post({ homeSlots: { heights, sequence: revision } })
   }
   function positionSlots({ positions, revision, top, bottom }) {
     if (
@@ -525,8 +534,18 @@ function openHome(board, navigation) {
       !Number.isFinite(bottom)
     )
       return
-    const box = dialog.getBoundingClientRect()
+    const box = frame.getBoundingClientRect()
     const mask = ['0 0', '100% 0', '100% 100%', '0 100%', '0 0']
+    for (const { left, top, right, bottom } of docked.values()) {
+      mask.push(
+        left + 'px ' + top + 'px',
+        right + 'px ' + top + 'px',
+        right + 'px ' + bottom + 'px',
+        left + 'px ' + bottom + 'px',
+        left + 'px ' + top + 'px',
+        '0 0',
+      )
+    }
     let i = 0
     for (const slot of inline) {
       const y = positions[i++]
@@ -535,8 +554,8 @@ function openHome(board, navigation) {
         slot.style.setProperty('--tv-slot-y', value)
         positionedStyles.set(slot, slot.getAttribute('style'))
       }
-      const start = Math.max(top, y),
-        end = Math.min(bottom, y + slot.offsetHeight)
+      const start = box.top + Math.max(top, y),
+        end = box.top + Math.min(bottom, y + slot.offsetHeight)
       if (end > start)
         mask.push(
           '0 ' + start + 'px',

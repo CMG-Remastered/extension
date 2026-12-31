@@ -88,3 +88,38 @@ test('reviewing a match leaves the original placement and the board interactive'
   await open.click()
   await review.waitFor()
 })
+
+test('the inline view shields covered links and leaves the docked player reachable', async t => {
+  const page = await openFixture(
+    t,
+    '/tournaments',
+    `<!doctype html>
+    <main><a id="covered" href="/challenges">Covered listing link</a>
+      <div class="game-card-cover"><a href="${game}">Cross-Platform</a></div>
+    </main>
+    <div style="position:fixed;bottom:6px;left:12px;width:280px;height:120px">
+      <button class="pw-tag" onclick="this.parentElement.remove()">Close player</button>
+    </div>`,
+  )
+  const dashboard = page.locator('dialog[data-tv-inline][open]')
+  const frame = dashboard.locator('iframe')
+  await frame.waitFor()
+  assert.ok(
+    await page.locator('#covered').evaluate(link => {
+      link.focus()
+      return !link.matches(':focus')
+    }),
+  )
+  assert.ok(
+    await dashboard.evaluate(
+      shell => document.elementFromPoint(innerWidth - 20, innerHeight - 20) === shell,
+    ),
+  )
+  const close = page.getByRole('button', { name: 'Close player' })
+  await close.focus()
+  assert.ok(await close.evaluate(e => e.matches(':focus')))
+  await close.click()
+  await page.waitForFunction(
+    () => document.querySelector('dialog[data-tv-inline] iframe').clientHeight === innerHeight,
+  )
+})
