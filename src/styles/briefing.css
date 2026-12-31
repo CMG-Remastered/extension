@@ -28,8 +28,8 @@
   isolation: isolate;
   display: grid;
   align-content: center;
-  gap: 16px;
-  padding: 36px var(--pad);
+  gap: 14px;
+  padding: 32px var(--pad);
   background: #101011;
   color: #fafbf9;
 }
@@ -37,19 +37,17 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 0 0 0 42%;
+  inset: 0 0 0 43%;
   background: var(--tv-match-art, none) 53% 45% / cover no-repeat;
-  mask-image: linear-gradient(90deg, transparent 8%, black 34%);
+  mask-image: linear-gradient(90deg, transparent 12%, black 36%);
 }
 .identity > * {
-  max-width: 57%;
+  max-width: 61%;
 }
 .competition,
 .format,
 .format span,
-.entry span,
-.rules header,
-.support {
+.entry span {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -61,6 +59,7 @@
 }
 .competition {
   font-size: 14px;
+  color: #d5d8d6;
 }
 .competition::before {
   content: '';
@@ -74,20 +73,28 @@
   font-weight: 600;
 }
 h2 {
-  font: 600 min(6.6vw, 64px)/1 var(--display);
-  letter-spacing: -0.015em;
+  font-size: min(5.2vw, 48px);
+  line-height: 1.08;
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  word-spacing: 0.04em;
   text-wrap: balance;
 }
+h2 span {
+  color: var(--tv-green);
+}
 h2.long {
-  font-size: min(5vw, 44px);
+  font-size: min(3.8vw, 34px);
 }
 .format {
-  gap: 8px 20px;
-  font-weight: 600;
+  gap: 8px clamp(12px, 2vw, 20px);
+  font-size: 14px;
+}
+.format span {
+  gap: 6px;
 }
 .format span::before,
 .entry span::before,
-.support::before,
 dl > div::before {
   content: '';
   flex: none;
@@ -134,15 +141,10 @@ dl > div::before {
   grid-area: rules;
   padding: var(--pad);
 }
-.rules header {
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
 h3 {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
 }
-.support,
 dt,
 .entry span {
   color: var(--tv-muted);
@@ -151,8 +153,8 @@ dt,
 dl {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
-  gap: 20px 16px;
-  margin-top: 20px;
+  gap: 16px;
+  margin-top: 16px;
 }
 dl > div {
   --glyph: url('tv-icon:adjust');
@@ -160,12 +162,12 @@ dl > div {
   grid-template-columns: auto 1fr;
   align-items: center;
   align-content: start;
-  gap: 2px 12px;
+  gap: 2px 10px;
 }
 dl > div::before {
   grid-row: 1 / 3;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   color: var(--tv-muted);
 }
 dd {
@@ -203,7 +205,7 @@ dd {
   }
 }
 
-/* The entry panel includes the original Accept and Back controls. */
+/* Extend the entry panel behind CMG's original Accept control. */
 :host::before {
   content: '';
   grid-area: 2 / 2 / -1 / -1;
@@ -216,7 +218,7 @@ dd {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: start;
-  padding: var(--pad) var(--pad) 20px;
+  padding: var(--pad) var(--pad) 24px;
 }
 .entry > div {
   container-type: inline-size;
@@ -243,38 +245,9 @@ dd {
     sans-serif;
 }
 
-@media (max-width: 700px) {
-  .identity {
-    padding-block: 20px;
-    gap: 12px;
-  }
-  .identity::before {
-    inset: 0 0 12% 40%;
-    mask-image:
-      linear-gradient(90deg, transparent 18%, black 50%), linear-gradient(black 62%, transparent);
-    mask-composite: intersect;
-  }
-  .competition {
-    gap: 6px 8px;
-    max-width: 62%;
-    font-size: 12px;
-  }
-  .competition::before {
-    width: 44px;
-    background-size: 36px auto;
-  }
-  .ladder {
-    flex-basis: 100%;
-  }
-  h2 {
-    font-size: clamp(32px, 9.5vw, 48px);
-  }
-  h2.long {
-    font-size: clamp(26px, 7vw, 36px);
-  }
+@media (max-width: 830px) {
   .format {
-    max-width: 100%;
-    gap: 6px 12px;
+    gap: 8px 12px;
     font-size: 13px;
   }
   .format span {
@@ -283,6 +256,39 @@ dd {
   .format span::before {
     width: 16px;
     height: 16px;
+  }
+}
+@media (max-width: 700px) {
+  .identity {
+    padding-block: 20px;
+    gap: 12px;
+  }
+  .identity::before {
+    inset: 0 0 0 45%;
+    background-position: 43% 46%;
+    mask-image: linear-gradient(90deg, transparent 28%, black 62%);
+  }
+  .competition {
+    gap: 6px 8px;
+    font-size: 12px;
+  }
+  .competition::before {
+    width: 44px;
+    background-size: 36px auto;
+  }
+  h2 {
+    font-size: 6.5vw;
+  }
+  h2.long {
+    font-size: clamp(20px, 5.5vw, 30px);
+  }
+  .format {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-auto-flow: column;
+    grid-template-rows: auto auto;
+    justify-content: start;
+    gap: 8px 16px;
   }
   :host::before {
     content: none;
@@ -301,7 +307,6 @@ dd {
   h3 {
     font-size: 17px;
   }
-  .support,
   dt,
   .entry span {
     font-size: 13px;
@@ -321,7 +326,26 @@ dd {
     font-size: 14px;
   }
 }
+@media (max-width: 560px) {
+  .identity > * {
+    max-width: 70%;
+  }
+  .competition {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1px 12px;
+  }
+  .competition::before {
+    grid-row: span 2;
+    width: 52px;
+    height: 28px;
+    background-size: 40px auto;
+  }
+}
 @media (max-width: 360px) {
+  .identity::before {
+    mask-image: linear-gradient(90deg, transparent 34%, black 68%);
+  }
   .format {
     gap: 6px 8px;
     font-size: 12px;

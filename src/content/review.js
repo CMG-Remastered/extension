@@ -64,13 +64,9 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
   exit.type = 'button'
   exit.dataset.tvClose = ''
   exit.setAttribute('aria-label', 'Close match details')
-  exit.textContent = '×'
+  exit.title = 'Back to matches'
   const events = new AbortController()
   const destination = accept.closest('a[href]')?.href
-  const back = document.createElement('button')
-  back.type = 'button'
-  back.dataset.tvBack = ''
-  back.textContent = '←   Back to matches'
   const valid = matches =>
     matches.get(fields.id)?.row === row &&
     row.contains(accept) &&
@@ -159,7 +155,6 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
     if (row.matches(':popover-open')) row.hidePopover()
     sheet.remove()
     exit.remove()
-    back.remove()
     row.removeAttribute('popover')
     row.removeAttribute('data-tv-review')
     for (const el of marked) el.removeAttribute('data-tv-slot')
@@ -177,10 +172,10 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
   // A modal makes every native control outside it inert. Retain the frame,
   // including its filters and scroll position, while reviewing the real row.
   shell.close()
-  shell.dataset.tvBehind = ''
+  shell.dataset.tvBehind = 'review'
   shell.show()
-  // The backdrop already catches pointer events. Changing inert on a
-  // cross-process frame can swallow the first click after Escape in Brave.
+  // Changing inert on a cross-process frame can swallow the first click
+  // after Escape in Brave. Block pointer events on the iframe with CSS.
   // Keep the frame mounted, outside the tab order and accessibility tree.
   frame.tabIndex = -1
   row.dataset.tvReview = ''
@@ -206,7 +201,7 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
   }
   row.setAttribute('popover', 'manual')
   accept.dataset.tvAccept = ''
-  row.append(sheet, exit, back)
+  row.append(sheet, exit)
   try {
     row.showPopover()
   } catch {
@@ -230,12 +225,17 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
         event.stopImmediatePropagation()
         dismiss()
       } else if (event.key === 'Tab') {
-        const items = [...row.querySelectorAll(controls)].filter(
-          el => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length,
-        )
+        // The rules link is inside the open shadow root. Keep its place
+        // in the tab order even when CMG disables the Accept button.
+        const items = [...row.querySelectorAll(controls + ',[data-tv-brief]')]
+          .map(el => (el === sheet ? overview.querySelector('a[href]') : el))
+          .filter(
+            el => el && el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length,
+          )
+        const focused = sheet.shadowRoot.activeElement || event.target
         if (
-          (event.shiftKey && event.target === items[0]) ||
-          (!event.shiftKey && event.target === items.at(-1))
+          (event.shiftKey && focused === items[0]) ||
+          (!event.shiftKey && focused === items.at(-1))
         ) {
           event.preventDefault()
           items[event.shiftKey ? items.length - 1 : 0]?.focus()
@@ -247,12 +247,7 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
   document.addEventListener(
     'click',
     event => {
-      if (
-        !row.contains(event.target) ||
-        event.target === back ||
-        event.target === exit ||
-        !valid(snapshot())
-      ) {
+      if (!row.contains(event.target) || event.target === exit || !valid(snapshot())) {
         event.preventDefault()
         event.stopImmediatePropagation()
         dismiss()
@@ -310,14 +305,17 @@ function matchBriefing(fields) {
     <header class="identity" aria-label="Match details">
       <div class="competition"><span class="game"></span><span class="ladder"></span></div>
       <h2></h2>
-      <div class="format"><span class="size"></span><span class="series"></span><span class="region"></span></div>
+      <div class="format">
+        <span class="size"></span><span class="series"></span>
+        <span class="region"></span><span class="support"></span>
+      </div>
     </header>
     <div class="entry">
       <div class="cost"><span></span> <strong></strong></div>
       <div class="start"><span></span> <strong></strong></div>
     </div>
     <section class="rules">
-      <header><h3>Match rules</h3><span class="support"></span></header>
+      <h3>Match rules</h3>
       <dl>
         <div class="platform"><dt>Platform</dt><dd></dd></div>
         <div class="skill"><dt>Skill level</dt><dd></dd></div>
@@ -329,8 +327,14 @@ function matchBriefing(fields) {
   const xp = currentListing.kind === 'xp'
   set('.game', currentListing.name)
   set('.ladder', xp ? 'XP Matches' : 'Cash Matches')
-  set('h2', fields.mode)
-  if (fields.mode.length > 28) root.querySelector('h2').classList.add('long')
+  const title = root.querySelector('h2')
+  if (/^search (and|&) destroy$/i.test(fields.mode)) {
+    title.setAttribute('aria-label', fields.mode)
+    title.innerHTML = 'Search <span>&amp;</span> Destroy'
+  } else {
+    title.textContent = fields.mode
+    if (fields.mode.length > 28) title.classList.add('long')
+  }
   set('.size', fields.size)
   const count = Number(fields.size.split(/v/i)[0])
   root.querySelector('.size').title = count === 1 ? 'Singles match' : count + ' players per team'

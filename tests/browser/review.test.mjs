@@ -27,6 +27,10 @@ test('match details fit both themes and keep the live rules, countdown and nativ
   // The original row also contains a clipped copy of the countdown.
   const brief = review.locator('[data-tv-brief]')
   await brief.getByText('Starts in 0:36', { exact: true }).waitFor()
+  const title = brief.getByRole('heading', { name: 'Search and Destroy', exact: true })
+  assert.equal(await title.textContent(), 'Search & Destroy')
+  assert.ok(await brief.locator('.format').getByText('Live Support').isVisible())
+  assert.equal(await review.getByRole('button', { name: /Back to matches/ }).count(), 0)
   assert.equal(await brief.getByText('Best of 3', { exact: true }).count(), 1)
   assert.ok(await brief.getByText('$5.00', { exact: true }).isVisible())
   assert.ok(
@@ -39,12 +43,18 @@ test('match details fit both themes and keep the live rules, countdown and nativ
 
   const accept = review.getByRole('button', { name: /^Accept/ })
   assert.ok(await accept.evaluate((el, original) => el === original, original))
-  for (const width of [1440, 390, 320]) {
+  for (const width of [1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: width === 320 ? 640 : 844 })
     for (const theme of ['light', 'dark']) {
       await page.evaluate(value => (document.documentElement.dataset.tvTheme = value), theme)
       await page.evaluate(() => document.fonts.ready)
-      for (const text of ['Search and Destroy', 'Snipers', 'Allowed', 'Map veto', 'Enabled']) {
+      assert.ok(
+        await title.evaluate(
+          el => el.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(el).lineHeight)),
+        ),
+        `The mode title should fit on one line at ${width}px`,
+      )
+      for (const text of ['Snipers', 'Allowed', 'Map veto', 'Enabled']) {
         assert.ok(await brief.getByText(text, { exact: true }).isVisible(), text)
       }
       assert.ok(
@@ -64,7 +74,11 @@ test('match details fit both themes and keep the live rules, countdown and nativ
       await accept.click({ trial: true })
     }
   }
-  await review.locator('[data-tv-close]').click()
+  await review.getByRole('button', { name: 'Close match details' }).click()
+  await review.waitFor({ state: 'hidden' })
+  await open.click()
+  await review.waitFor()
+  await page.mouse.click(2, 2)
   await review.waitFor({ state: 'hidden' })
   await open.click({ trial: true })
 })
@@ -77,6 +91,7 @@ test('an XP offer keeps long terms readable and disabled acceptance intact', asy
       .replace('$5.00', 'XP')
       .replace('Search and Destroy', 'Demolition Championship Series with Overtime')
       .replace('Starts in 0:36', 'Available now')
+      .replace('Live Support', 'Tickets')
       .replace('Snipers: Allowed', 'Restrictions: OnlyPlayersRankedGoldOrPlatinumThisSeason')
       .replace(
         'Map veto: Enabled</span>',
@@ -92,10 +107,21 @@ test('an XP offer keeps long terms readable and disabled acceptance intact', asy
   await brief.getByText('Available now', { exact: true }).waitFor()
   assert.ok(await brief.getByText('OnlyPlayersRankedGoldOrPlatinumThisSeason').isVisible())
   assert.ok(await brief.getByText('No cash entry').isVisible())
+  assert.ok(await brief.locator('.format').getByText('Tickets').isVisible())
   assert.ok(await brief.getByRole('link', { name: 'Full rules' }).isVisible())
   assert.equal(await review.getByRole('link', { name: 'Full rules' }).count(), 1)
   assert.ok(await review.getByRole('button', { name: /^Accept/ }).isDisabled())
   assert.ok(await review.evaluate(el => el.scrollWidth <= el.clientWidth))
+  const close = review.getByRole('button', { name: 'Close match details' })
+  const rules = brief.getByRole('link', { name: 'Full rules' })
+  await close.focus()
+  await page.keyboard.press('Tab')
+  assert.ok(
+    await rules.evaluate(el => el.matches(':focus')),
+    'Tab reaches rules when Accept is disabled',
+  )
+  await page.keyboard.press('Shift+Tab')
+  assert.ok(await close.evaluate(el => el.matches(':focus')))
   // Extra native actions must remain usable even when a rule is very long.
   await review.locator('.wager-tooltip').evaluate(el => {
     el.insertAdjacentHTML('beforeend', '<button type="button">Details</button>')

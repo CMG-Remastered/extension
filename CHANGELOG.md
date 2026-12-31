@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Match details show the entry fee and start time together, with illustrated headers and a shorter rules list. On narrow screens, long rules wrap and the match format appears only once.
+- Match details pair the entry fee with the start time and show support alongside the match format. The illustrated header keeps Search & Destroy on one line, and long rules wrap on small screens. Close the dialog with the ×, Escape or a click outside it.
 
 ## 0.43.13 — Chrome Web Store and GitHub
 
