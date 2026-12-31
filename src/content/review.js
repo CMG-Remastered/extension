@@ -1,7 +1,9 @@
 // Show the existing row in the browser top layer. Its parent, form, event
 // listeners and any disabled state continue to belong to CMG.
 function reviewNativeOffer({ row, fields }, release, closeBoard) {
-  const shell = document.querySelector('dialog[data-team-view-home]:modal')
+  const shell = document.querySelector(
+    'dialog[data-team-view-home]:is(:modal,[open][data-tv-inline])',
+  )
   const frame = shell?.querySelector('iframe')
   const controls = 'button,a[href],[role=button],.match-accept-link'
   const responsive = row.matches('.live-wager-block > .live-wager-row') && !!liveOffer(row)
@@ -164,16 +166,18 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
     frame.removeAttribute('tabindex')
     release()
     if (restore && shell.isConnected && shell.open) {
-      shell.close()
-      shell.showModal()
+      if (!shell.hasAttribute('data-tv-inline')) {
+        shell.close()
+        shell.showModal()
+      }
       frame.focus({ preventScroll: true })
     }
   }
   // A modal makes every native control outside it inert. Retain the frame,
   // including its filters and scroll position, while reviewing the real row.
-  shell.close()
+  if (shell.matches(':modal')) shell.close()
   shell.dataset.tvBehind = 'review'
-  shell.show()
+  if (!shell.open) shell.show()
   // Changing inert on a cross-process frame can swallow the first click
   // after Escape in Brave. Block pointer events on the iframe with CSS.
   // Keep the frame mounted, outside the tab order and accessibility tree.
@@ -269,7 +273,7 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
         modal.addEventListener(
           'close',
           () => {
-            if (shell.isConnected && shell.open) {
+            if (shell.isConnected && shell.open && !shell.hasAttribute('data-tv-inline')) {
               shell.close()
               shell.showModal()
             }

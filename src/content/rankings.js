@@ -1,3 +1,57 @@
+function tvTournamentReturn(path) {
+  if (!document.referrer) return path
+  const from = new URL(document.referrer)
+  if (from.origin !== location.origin || from.pathname.replace(/\/$/, '') !== path) return path
+  return path + tvScheduleQuery(from.searchParams)
+}
+
+// Each tournament format has its own scroll position and CMG loads more
+// teams inside that list. Keep the original scrolling nodes and team links.
+function tvGameRankings() {
+  const root = document.querySelector('#tournament-leaderboards-vue:not([v-cloak])')
+  const back = root?.querySelector('a.leaderboards-back-button[href]')
+  const listing = location.pathname.replace(/\/leaderboards\/?$/, '')
+  if (back?.origin !== location.origin || back.pathname.replace(/\/$/, '') !== listing) return null
+  const grid = root.querySelector('.tournament-leaderboards-items-container')
+  const boxes = [...(grid?.querySelectorAll('.leaderboards-box') || [])]
+  const name = grid?.querySelector('.game-name')?.textContent.trim()
+  if (!name || !boxes.length || grid.querySelector('[v-for]')) return null
+  const formats = boxes.map(box => ({
+    title: box.querySelector('.leaderboards-type')?.textContent.trim(),
+    list: box.querySelector('.tournaments-leaderboards-wrapper'),
+  }))
+  if (formats.some(({ title, list }) => !title || !list)) return null
+  const original = back.getAttribute('href')
+  const target = tvTournamentReturn(listing)
+  if (target !== listing && !back.search && !back.hash) back.href = target
+  const heading = document.createElement('h1')
+  heading.className = 'tv-game-rankings'
+  heading.textContent = name
+  grid.before(heading)
+  const added = []
+  for (const { title, list } of formats) {
+    for (const [attr, value] of [
+      ['role', 'region'],
+      ['aria-label', title],
+      ['tabindex', '0'],
+    ]) {
+      if (list.hasAttribute(attr)) continue
+      list.setAttribute(attr, value)
+      added.push([list, attr])
+    }
+  }
+  const updated = back.getAttribute('href')
+  return {
+    root,
+    destroy() {
+      heading.remove()
+      if (updated !== original && back.getAttribute('href') === updated)
+        back.setAttribute('href', original)
+      for (const [list, attr] of added) list.removeAttribute(attr)
+    },
+  }
+}
+
 // CMG owns the filters, period tabs, player links and order of the results.
 function tvRankings() {
   const root = document.querySelector('#leaderboards-vue')

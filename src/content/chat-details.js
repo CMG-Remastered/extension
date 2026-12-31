@@ -29,7 +29,7 @@ function tvChatDetails(root, type) {
     const path = anchor
       .getAttribute('href')
       .match(
-        /^(?:https:\/\/(?:www\.)?checkmategaming\.com)?(\/profile\/([1-9]\d{0,15})\/[\w.-]{1,80}\/?)$/,
+        /^(?:https:\/\/(?:www\.)?checkmategaming\.com)?(\/(?:[a-z]{2}\/)?profile\/([1-9]\d{0,15})\/[\w.-]{1,80}\/?)$/,
       )
     const name = anchor.textContent.trim()
     if (!path || seen.has(path[2]) || !name || name.length > 64 || /\/\.{1,2}\/?$/.test(path[1]))

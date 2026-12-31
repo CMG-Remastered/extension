@@ -1,0 +1,218 @@
+html[data-tv-view='native'] [data-tv-surface='event'] #tournament-details-info-block {
+  & .tournament-details-entry-info :is(p, .elo-level) > .skill-level-title {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: 4px;
+    margin: 0 0 5px;
+    color: var(--tv-muted);
+    font: 550 11px/1.5 var(--tv-font);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  & .skill-level-title .skill-level-explainer {
+    display: flex;
+    margin: -6px 0;
+  }
+  & .skill-level-title .skill-level-explainer-button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: var(--tv-muted);
+    cursor: pointer;
+    & i {
+      display: none;
+    }
+    &::before {
+      content: '?';
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1.5px solid;
+      font: 700 11px/15px var(--tv-font);
+    }
+    &:is(:hover, :focus-visible) {
+      color: var(--tv-accent);
+      background: var(--tv-selected);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--tv-focus);
+    }
+  }
+  & .elo-level .elo-levels-container {
+    display: flex;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: start;
+    gap: 6px;
+    margin: 0;
+    & .elo-skill-level-block {
+      display: flex;
+      flex: none;
+      flex-direction: column;
+      margin: 0;
+    }
+    & .elo-skill-level {
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: #141915;
+      font: 650 12px/1.45 var(--tv-font);
+      text-transform: none;
+      text-align: center;
+      white-space: nowrap;
+    }
+    & .elo-skill-sub-level {
+      & .level-dash {
+        background-color: var(--tv-control-line);
+      }
+      &.one .level-dash:first-child,
+      &.two .level-dash:nth-child(2),
+      &.three .level-dash:last-child {
+        background-color: var(--tv-ink);
+      }
+    }
+  }
+}
+
+/* CMG reuses this explainer on player profiles and in match forms. The
+   dialog must not inherit a fact label's caps, tracking, or small print. */
+html[data-tv-view='native'] [data-tv-surface] .skill-level-explainer .explainer-container {
+  position: fixed;
+  inset: 0;
+  transform: none;
+  margin: auto;
+  padding: clamp(18px, 4vw, 28px);
+  box-sizing: border-box;
+  width: min(548px, 100% - 28px);
+  height: fit-content;
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--tv-panel);
+  border: var(--tv-border);
+  border-radius: 14px;
+  box-shadow: 0 18px 72px #0003;
+  text-align: start;
+  font: 400 14px/1.55 var(--tv-font);
+  color: var(--tv-ink);
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: break-word;
+  &:not([popover]),
+  &:popover-open {
+    display: flex;
+    flex-direction: column;
+  }
+  &::backdrop {
+    background: light-dark(#0a20164d, #0009);
+  }
+  /* A popover's backdrop ignores pointer events in Chrome. Receive
+     outside clicks here, including over the fixed navigation frame. */
+  &:popover-open::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+  }
+  & .title {
+    margin: 0 36px 12px 0;
+    font: 650 22px/1.3 var(--tv-heading);
+    letter-spacing: -0.02em;
+    color: var(--tv-ink);
+  }
+  & .close-icon {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 0;
+    color: var(--tv-muted);
+    cursor: pointer;
+    &::before {
+      content: '';
+      width: 20px;
+      height: 20px;
+      background: currentColor;
+      mask: url('tv-icon:close') center/contain no-repeat;
+    }
+    &:is(:hover, :focus-visible) {
+      color: var(--tv-ink);
+      background: var(--tv-soft);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--tv-focus);
+    }
+  }
+  & :is(.content, .note) {
+    color: var(--tv-muted);
+    margin: 0;
+    font: inherit;
+  }
+  & .note {
+    order: 1;
+    font-size: 13px;
+    padding-top: 16px;
+    border-top: var(--tv-border);
+  }
+  & .level-container {
+    margin-top: 18px;
+    & .level-row {
+      display: grid;
+      align-items: center;
+      grid-template-columns: 100px minmax(0, 1fr);
+      gap: 6px 15px;
+      padding: 15px 0;
+      margin: 0;
+      border-top: var(--tv-border);
+      @media (max-width: 430px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      & .level-description,
+      & .level-icon {
+        display: block;
+        width: auto;
+        padding: 0;
+        margin: 0;
+        color: inherit;
+        font: inherit;
+      }
+      & .elo-skill-level-block {
+        display: flex;
+        flex-direction: row;
+        margin: 0;
+      }
+      & .elo-skill-level {
+        position: relative;
+        isolation: isolate;
+        color: var(--tv-ink);
+        padding: 0 0 0 17px;
+        text-transform: none;
+        font: 650 14px/1.55 var(--tv-font);
+        white-space: nowrap;
+        box-shadow: inset 0 0 0 2em var(--tv-panel);
+        &::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: inherit;
+          clip-path: polygon(0 50%, 5px 25%, 10px 50%, 5px 75%);
+        }
+      }
+      & .elo-skill-sub-level-block {
+        display: none;
+      }
+    }
+  }
+}

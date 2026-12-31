@@ -15,6 +15,58 @@ dialog[data-tv-behind='review'] > iframe {
 dialog[data-team-view-home][data-tv-inline] {
   z-index: 2147483646 !important;
 }
+/* Unlike a modal, an inline dashboard needs the real placement controls.
+   Exclude covered CMG branches from focus and the accessibility tree.
+   Keep host dialogs, review popovers and their ancestors operable. */
+body:has(> dialog[open][data-tv-inline])
+  :is(
+    main,
+    header,
+    nav,
+    footer,
+    aside,
+    section,
+    article,
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    iframe,
+    [tabindex],
+    [contenteditable]
+  ):not(
+    :is(
+      dialog[open],
+      :popover-open,
+      [data-tv-home-slot],
+      .pw-tag,
+      #pw-mobile-video,
+      #pw-desktop-video,
+      .pw-pos-top.is-docked
+    ),
+    :is(
+        dialog[open],
+        :popover-open,
+        [data-tv-home-slot],
+        .pw-tag,
+        #pw-mobile-video,
+        #pw-desktop-video,
+        .pw-pos-top.is-docked
+      )
+      *,
+    :has(
+      dialog[open],
+      :popover-open,
+      [data-tv-home-slot],
+      .pw-tag,
+      #pw-mobile-video,
+      #pw-desktop-video,
+      .pw-pos-top.is-docked
+    )
+  ) {
+  interactivity: inert;
+}
 /* The host keeps its responsive display rules, real dimensions, iframe,
    focus and close controls. Only its position follows the dashboard. */
 [data-tv-home-slot] {
