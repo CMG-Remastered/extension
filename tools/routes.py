@@ -92,7 +92,7 @@ def registration(urls, *, css=(), scripts=(), start=False, exclude=(), main=Fals
     return entry
 
 
-def content_scripts(listings):
+def content_scripts(listings, games):
     indexes = [path[1:] for path in listings]
     home = on_cmg(
         [
@@ -176,10 +176,22 @@ def content_scripts(listings):
             or path.removesuffix("?*").rstrip("/") in pages
         ]
 
+    operators = {game["id"] for game in games if game["familyId"] == "call-of-duty"}
+    match_art = {"match-operator": [], "match-controller": []}
+    for path, item in listings.items():
+        if item["kind"] in ("cash", "xp"):
+            name = "match-operator" if item["id"] in operators else "match-controller"
+            match_art[name].append(path[1:])
+
     return [
         registration(home + native, css=["arrival"], scripts=["arrival"], start=True),
         registration(on_cmg(exact(LOBBY)), scripts=["ready-audio"], main=True, start=True),
         registration(home, css=["review"], scripts=DASHBOARD),
+        *[
+            registration(on_cmg(exact(*paths)), css=[name])
+            for name, paths in match_art.items()
+            if paths
+        ],
         registration(native, css=["native"], scripts=NATIVE, exclude=home),
         registration(art(ROOM), css=["arena-maps", "flags"]),
         registration(art("profile/", "team/", "team-manage"), css=["roster-art"]),

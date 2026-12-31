@@ -33,26 +33,26 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
   pointer-events: auto;
 }
 [data-tv-review]:popover-open {
-  --pad: 32px;
-  --side: 300px;
-  --indent: 29px;
+  --pad: clamp(24px, 3.2vw, 32px);
   position: fixed !important;
   inset: 0 !important;
   margin: auto !important;
   transform: none !important;
   box-sizing: border-box !important;
-  width: min(1040px, 95vw) !important;
+  width: min(936px, 95vw) !important;
   min-width: 0 !important;
   height: fit-content !important;
   max-height: 92dvh !important;
   overflow: auto !important;
+  overscroll-behavior: contain;
   display: grid !important;
-  grid-template-columns: minmax(0, 1fr) calc(var(--side) + var(--pad)) !important;
-  grid-template-areas: 'heading heading' 'hero hero' 'rules team' 'rules accept' 'info back' !important;
+  grid-template-columns: minmax(0, 1.52fr) minmax(280px, 1fr) !important;
+  grid-template-rows: max-content max-content max-content auto max-content !important;
+  grid-template-areas: 'hero hero' 'rules entry' 'rules accept' 'rules back' 'info .' !important;
   align-items: stretch !important;
   gap: 0 !important;
-  padding: 0 0 24px !important;
-  background: light-dark(#fff, #272827) !important;
+  padding: 0 !important;
+  background: var(--tv-panel) !important;
   border: 1px solid var(--tv-line) !important;
   border-radius: 16px !important;
   box-shadow: 0 24px 90px #0008 !important;
@@ -126,18 +126,23 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
     white-space: normal !important;
     text-transform: none !important;
     cursor: pointer;
+    transition: var(--tv-feedback);
   }
   & [data-tv-slot='accept'] {
     grid-area: accept;
     align-self: end !important;
     min-height: 48px !important;
-    margin: 24px var(--pad) 0 var(--indent) !important;
+    margin: 0 var(--pad) !important;
     padding: 12px 16px !important;
-    border-radius: 6px !important;
+    border-radius: 8px !important;
+    font-size: 16px !important;
     font-weight: 600 !important;
     justify-content: space-between !important;
     background: var(--tv-accent) !important;
     color: var(--tv-on-accent) !important;
+    &:not(:disabled, [aria-disabled='true']):hover {
+      background: light-dark(#095825, var(--tv-green-hover)) !important;
+    }
     &::after {
       content: '\2192' / '';
       font-size: 20px;
@@ -150,7 +155,7 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
   }
   & [data-tv-slot='info'] {
     grid-area: info;
-    margin: 8px var(--pad) 0 !important;
+    margin: 0 var(--pad) 12px !important;
     max-width: calc(100% - 2 * var(--pad)) !important;
     gap: 10px;
     min-height: 44px !important;
@@ -182,22 +187,30 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
   }
   & [data-tv-back] {
     grid-area: back;
-    margin: 8px var(--pad) 0 var(--indent) !important;
+    margin: 0 var(--pad) 8px !important;
+    align-self: start !important;
+    justify-content: center !important;
     min-height: 44px !important;
-    font-size: 13px !important;
   }
   & [data-tv-close] {
-    grid-area: heading;
+    grid-area: hero;
     z-index: 1;
     justify-self: end;
-    align-self: center !important;
+    align-self: start !important;
     justify-content: center !important;
-    margin-right: 14px !important;
+    margin: 12px 12px 0 0 !important;
     width: 44px !important;
     height: 44px !important;
+    border: 1px solid #ffffff52 !important;
+    border-radius: 50% !important;
+    background: #101011da !important;
+    color: white !important;
     font: 400 25px/1 sans-serif !important;
+    &:hover {
+      background: #343634 !important;
+    }
   }
-  & :is([data-tv-back], [data-tv-close], [data-tv-slot='info']):hover {
+  & :is([data-tv-back], [data-tv-slot='info']):hover {
     color: var(--tv-ink) !important;
   }
   & :focus-visible {
@@ -205,27 +218,23 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
     outline-offset: -3px;
     border-radius: 8px !important;
   }
-}
-@media (max-width: 900px) {
-  [data-tv-review]:popover-open {
-    --pad: 24px;
-    --side: 260px;
-    --indent: 25px;
+  & [data-tv-close]:focus-visible {
+    outline-color: white !important;
+    border-radius: 50% !important;
+    outline-offset: 2px;
+  }
+  & [data-tv-slot='accept']:focus-visible {
+    outline-color: var(--tv-on-accent) !important;
   }
 }
 @media (max-width: 700px) {
   [data-tv-review]:popover-open {
-    --pad: 20px;
-    --indent: 20px;
+    --pad: clamp(16px, 5vw, 24px);
     grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-areas: 'heading' 'hero' 'rules' 'info' 'team' 'accept' 'back' !important;
-    padding-bottom: 10px !important;
-    & [data-tv-slot='accept'] {
-      margin-top: 14px !important;
-    }
-    & [data-tv-back],
-    & [data-tv-slot='info'] {
-      margin-top: 0 !important;
+    grid-template-rows: repeat(6, max-content) !important;
+    grid-template-areas: 'hero' 'entry' 'rules' 'info' 'accept' 'back' !important;
+    & [data-tv-close] {
+      margin: 8px 8px 0 0 !important;
     }
   }
 }

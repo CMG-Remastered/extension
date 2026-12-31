@@ -27,13 +27,20 @@ test('match details fit both themes and keep the live rules, countdown and nativ
   // The original row also contains a clipped copy of the countdown.
   const brief = review.locator('[data-tv-brief]')
   await brief.getByText('Starts in 0:36', { exact: true }).waitFor()
+  assert.equal(await brief.getByText('Best of 3', { exact: true }).count(), 1)
+  assert.ok(await brief.getByText('$5.00', { exact: true }).isVisible())
+  assert.ok(
+    await review.evaluate(el =>
+      getComputedStyle(el).getPropertyValue('--tv-match-art').includes('data:image/webp'),
+    ),
+  )
   await page.locator('.start-time').evaluate(el => (el.textContent = 'Starts in 0:35'))
   await brief.getByText('Starts in 0:35', { exact: true }).waitFor()
 
   const accept = review.getByRole('button', { name: /^Accept/ })
   assert.ok(await accept.evaluate((el, original) => el === original, original))
-  for (const width of [1440, 390]) {
-    await page.setViewportSize({ width, height: 844 })
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: width === 320 ? 640 : 844 })
     for (const theme of ['light', 'dark']) {
       await page.evaluate(value => (document.documentElement.dataset.tvTheme = value), theme)
       await page.evaluate(() => document.fonts.ready)
@@ -48,7 +55,8 @@ test('match details fit both themes and keep the live rules, countdown and nativ
             rect.right <= innerWidth &&
             rect.top >= 0 &&
             rect.bottom <= innerHeight &&
-            el.scrollWidth <= el.clientWidth
+            el.scrollWidth <= el.clientWidth &&
+            el.scrollHeight <= el.clientHeight
           )
         }),
         `${width}px ${theme}`,
@@ -85,7 +93,14 @@ test('an XP offer keeps long terms readable and disabled acceptance intact', asy
   assert.ok(await brief.getByText('OnlyPlayersRankedGoldOrPlatinumThisSeason').isVisible())
   assert.ok(await brief.getByText('No cash entry').isVisible())
   assert.ok(await brief.getByRole('link', { name: 'Full rules' }).isVisible())
+  assert.equal(await review.getByRole('link', { name: 'Full rules' }).count(), 1)
   assert.ok(await review.getByRole('button', { name: /^Accept/ }).isDisabled())
+  assert.ok(await review.evaluate(el => el.scrollWidth <= el.clientWidth))
+  // Extra native actions must remain usable even when a rule is very long.
+  await review.locator('.wager-tooltip').evaluate(el => {
+    el.insertAdjacentHTML('beforeend', '<button type="button">Details</button>')
+  })
+  await review.getByRole('button', { name: 'Details' }).waitFor()
   assert.ok(await review.evaluate(el => el.scrollWidth <= el.clientWidth))
   await page.keyboard.press('Escape')
   await review.waitFor({ state: 'hidden' })

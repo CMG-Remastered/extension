@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Match details show the entry fee and start time together, with illustrated headers and a shorter rules list. On narrow screens, long rules wrap and the match format appears only once.
+
 ## 0.43.13 — Chrome Web Store and GitHub
 
 - Quick Search filters games, teams and pages on your device. To search CMG for a player, type @ and a name, then press Enter. You can also choose Players and click Search CMG players.

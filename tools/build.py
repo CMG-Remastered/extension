@@ -96,7 +96,7 @@ def assemble():
     games = json.loads(read("games.json"))
     glyphs = json.loads(read("glyphs.json"))
     listings = routes.listings_for(games)
-    manifest["content_scripts"] = routes.content_scripts(listings)
+    manifest["content_scripts"] = routes.content_scripts(listings, games)
     html = read("frame/home.html")
     files = {
         "manifest.json": json.dumps(manifest, indent=2),
@@ -105,7 +105,7 @@ def assemble():
         + r"[location.pathname.replace(/\/$/,'').split('/').slice(0,4).join('/')] || null",
         "worker.js": read("content/worker.js"),
         "review.js": "const briefingCSS = "
-        + json.dumps(styles.briefing())
+        + json.dumps(styles.briefing(glyphs))
         + ";\n"
         + read("content/review.js"),
         **styles.bundles(glyphs),
