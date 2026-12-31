@@ -360,12 +360,8 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
     & .elo-level {
       display: block;
       min-width: 0;
-      & .elo-levels-container {
-        max-width: 100%;
-        width: auto;
-        flex-wrap: wrap;
-        row-gap: 6px;
-      }
+      width: auto;
+      text-align: start;
     }
     & :is(.time-info, .tournament-details-entry-info > p) {
       display: block;

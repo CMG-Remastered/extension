@@ -155,6 +155,8 @@ export const peopleHtml =
     ) +
   `<style>
     .time-info-container .time-info > div:nth-of-type(2) span, .time-info .pull-right span {color:white}
+    .tournament-details-entry-info .elo-level { width:calc(50% - 2px);text-align:center }
+    .elo-skill-sub-level.one .level-dash:first-child {background-color:white}
     .tournament-details-support-paragraph, .default-main-block, .mdl-table-custom tbody tr, .mdl-table-custom th { background:#333;color:white }
     .tournament-teams-block { overflow-x: scroll }
     @media (max-width:767px) {

@@ -47,11 +47,35 @@ html[data-tv-view='native'] [data-tv-surface='event'] #tournament-details-info-b
   }
   & .elo-level .elo-levels-container {
     display: flex;
+    flex-wrap: wrap;
+    width: auto;
     justify-content: start;
     gap: 6px;
     margin: 0;
     & .elo-skill-level-block {
+      display: flex;
+      flex: none;
+      flex-direction: column;
       margin: 0;
+    }
+    & .elo-skill-level {
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: #141915;
+      font: 650 12px/1.45 var(--tv-font);
+      text-transform: none;
+      text-align: center;
+      white-space: nowrap;
+    }
+    & .elo-skill-sub-level {
+      & .level-dash {
+        background-color: var(--tv-control-line);
+      }
+      &.one .level-dash:first-child,
+      &.two .level-dash:nth-child(2),
+      &.three .level-dash:last-child {
+        background-color: var(--tv-ink);
+      }
     }
   }
 }

@@ -73,6 +73,28 @@ test('event schedule and skill help stay readable and keyboard accessible at bot
   await panel.waitFor()
   await page.mouse.click(3, 3)
   await page.locator('.explainer-container').waitFor({ state: 'detached' })
+
+  // Tier-restricted events use a different element from "All Skills".
+  await fact.evaluate(label => {
+    const tier = document.createElement('div')
+    tier.className = 'elo-level'
+    label.parentElement.replaceWith(tier)
+    tier.append(label)
+    tier.insertAdjacentHTML(
+      'beforeend',
+      `<div class="elo-levels-container">
+      <div class="elo-skill-level-block"><span class="elo-skill-level" style="background:#fe9d67">Novice</span>
+        <div class="elo-skill-sub-level one"><span class="level-dash"></span></div></div>
+      <div class="elo-skill-level-block"><span class="elo-skill-level" style="background:silver">Amateur</span></div></div>`,
+    )
+  })
+  await display(page, 'light', 320)
+  await fits(page.locator('.elo-levels-container'))
+  assert.ok((await fact.boundingBox()).height < 24)
+  assert.notEqual(
+    await page.locator('.level-dash').evaluate(el => getComputedStyle(el).backgroundColor),
+    'rgb(255, 255, 255)',
+  )
 })
 
 test('staff pagination follows rendered rows, prevents overruns, and keeps both selectors usable', async t => {
