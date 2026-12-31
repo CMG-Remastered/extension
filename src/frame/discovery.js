@@ -82,6 +82,7 @@ function openSearch(more = false, initialQuery = '') {
     ['challenges', 'Cash matches'],
     ['ladders', 'XP matches'],
     ['free-tournaments', 'Free tournaments'],
+    ['switcharoo', 'Switcharoo'],
     ['elite', 'Elite'],
     ['throwbacks', 'Throwbacks'],
     ['tickets', 'Support tickets'],
