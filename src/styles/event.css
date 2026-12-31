@@ -24,6 +24,7 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
          panels under their original parents, even when the list updates. */
       display: grid;
       grid-template-columns: minmax(0, 1fr) 292px;
+      grid-template-rows: repeat(6, auto) 1fr;
       column-gap: clamp(24px, 3.6vw, 52px);
       align-items: start;
       float: none;
@@ -45,7 +46,7 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
       /* Keep the rail outside the content tracks. The two inline placements
          get their own auto-height rows before the tabs, in source order. */
       & > .tournament-page-desktop-ad {
-        grid-area: 1/3/7/4;
+        grid-area: 1/3/8/4;
         float: none;
         left: auto;
         min-height: 0;
@@ -71,8 +72,14 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
         grid-area: 6/2;
         margin-top: 28px;
       }
+      /* The linked poster promotes another event. Keep it below signup,
+         outside the active tournament's facts and tab navigation. */
+      & .tournament-details-info > a:has(> img.header-image) {
+        grid-area: 7/2;
+        margin-top: 20px;
+      }
       & .mdl-tabs__panel {
-        grid-area: 6/1;
+        grid-area: 6/1/8/2;
         min-width: 0;
         width: 100%;
         overflow-x: auto;
@@ -96,6 +103,10 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
         & .mdl-tabs__panel {
           grid-area: 7/1;
         }
+        & .tournament-details-info > a:has(> img.header-image) {
+          grid-area: 8/1;
+          margin-top: 0;
+        }
       }
     }
   }
@@ -113,6 +124,53 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
     isolation: isolate;
     & > * {
       min-width: 0;
+    }
+    & .tournament-details-info > a:has(> img.header-image) {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 10px;
+      max-width: 400px;
+      width: 100%;
+      min-width: 0;
+      height: auto;
+      padding-top: 18px;
+      border-top: var(--tv-border);
+      color: var(--event-muted);
+      text-decoration: none;
+      font: 550 14px/1.4 var(--tv-font);
+      &::before {
+        content: 'Featured tournament';
+      }
+      &::after {
+        content: '';
+        grid-area: 1/2;
+        width: 16px;
+        height: 16px;
+        background: currentColor;
+        mask: url('tv-icon:external') center/contain no-repeat;
+      }
+      & img.header-image {
+        display: block;
+        grid-column: 1/-1;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        margin: 0;
+        border-radius: 6px;
+        outline: var(--tv-border);
+        outline-offset: -1px;
+      }
+      &:is(:hover, :focus-visible) {
+        color: var(--tv-accent);
+        & img {
+          outline-color: currentColor;
+        }
+      }
+      &:focus-visible {
+        outline: 2px solid var(--tv-focus);
+        outline-offset: 4px;
+      }
     }
     &
       :is(
@@ -295,6 +353,28 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
     }
     & .time-info-break {
       display: none;
+    }
+    & .tournament-details-entry-info > p:empty {
+      display: none;
+    }
+    & .elo-level {
+      display: block;
+      min-width: 0;
+      & .skill-level-title {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font: 550 11px/1.5 var(--tv-font);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--event-muted);
+      }
+      & .elo-levels-container {
+        max-width: 100%;
+        width: auto;
+        flex-wrap: wrap;
+        row-gap: 6px;
+      }
     }
     & :is(.time-info, .tournament-details-entry-info > p) {
       display: block;
@@ -553,6 +633,7 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
       background: none;
       text-transform: none;
       font: 500 15px/1.4 var(--tv-font);
+      text-decoration: none;
       border: 0;
       border-bottom: 2px solid transparent;
       transition:
@@ -576,10 +657,13 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
     font: 400 14px/1.6 var(--tv-font);
     color: var(--tv-muted);
     text-align: left;
-    margin: 0 0 18px;
+    margin: 0 0 6px;
+    text-wrap: pretty;
   }
   & .tournament-details-tab-prize-warning > span {
     color: var(--tv-ink);
+    font-weight: 600;
+    text-transform: none;
   }
   & #tournament-details-prizes-vue {
     display: grid;
@@ -603,34 +687,39 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
     }
   }
   & .tournament-details-tab-single-prize {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: auto auto;
+    align-content: start;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     margin: 0;
-    padding: 16px 0;
-    gap: 8px;
+    padding: 18px 0;
+    gap: 9px 6px;
     background: none;
-    border-block: var(--tv-border);
+    border-bottom: var(--tv-border);
     height: 100%;
     box-sizing: border-box;
+    text-align: center;
     & p {
       margin: 0;
     }
     & .tournament-details-tab-single-prize-place {
-      color: var(--tv-muted);
-      font: 500 14px var(--tv-font);
+      justify-self: start;
+      color: var(--tv-ink);
+      font: 550 15px/1.4 var(--tv-font);
     }
     & .tournament-details-tab-single-prize-img {
+      grid-area: 1/1;
+      justify-self: end;
       background: none !important;
-      height: auto;
-      width: 32px;
+      height: 23px;
+      width: 23px;
       margin: 0;
       padding: 0;
     }
     & .tournament-details-tab-single-prize-img img {
-      width: 32px;
-      height: 32px;
+      width: 100%;
+      height: 100%;
     }
     /* Use the project trophy glyph for the three standard CMG medals. */
     & .tournament-details-tab-single-prize-img:has(img[src$='-trophy.svg']) {
@@ -663,9 +752,164 @@ html[data-tv-view='native'] [data-tv-surface='event'] {
       margin: 24px 0 12px;
     }
   }
-  & .tournament-details-tab-single-prize-price {
-    font: 650 32px/1 var(--tv-font);
+  &
+    .tournament-details-tab-single-prize
+    :is(.tournament-details-tab-single-prize-price, .tv-prize-zero) {
+    grid-column: 1/-1;
+    overflow-wrap: anywhere;
+    font: 650 clamp(24px, 2.6vw, 36px)/1.1 var(--tv-font);
+    font-variant-numeric: tabular-nums;
     color: var(--tv-accent);
+    &.tv-prize-zero {
+      color: var(--tv-muted);
+    }
+  }
+  & #tournament-details-prizes-vue .tournament-details-tab-prizes-content {
+    container: claim / inline-size;
+    & > h2:first-child {
+      margin-top: 16px;
+    }
+    & > p,
+    & .tv-prize-section :is(p, ul, ol) {
+      max-width: 74ch;
+      margin: 0 0 12px;
+      text-wrap: pretty;
+    }
+    & > p.tv-claim-times {
+      display: grid;
+      gap: 8px 28px;
+      max-width: none;
+      margin-bottom: 18px;
+      @container claim (min-width: 640px) {
+        grid-template-columns: 3fr 2fr;
+      }
+      & > span {
+        position: relative;
+        padding-left: 26px;
+        font: inherit;
+        color: inherit;
+        &::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 3px;
+          width: 17px;
+          height: 17px;
+          background: var(--tv-muted);
+          mask: url('tv-icon:clock') center/contain no-repeat;
+        }
+        &:last-child::before {
+          mask-image: url('tv-icon:reset');
+        }
+      }
+      & strong {
+        color: var(--tv-ink);
+        font-weight: 650;
+        white-space: nowrap;
+      }
+    }
+    & > p:has(+ ul) {
+      margin-bottom: 4px;
+      max-width: none;
+    }
+    & > ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      & > li {
+        margin: 0;
+        color: var(--tv-ink);
+        font-weight: 550;
+        &:not(:last-child)::after {
+          content: ',';
+        }
+      }
+    }
+    & .tv-prize-legal {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 28px 0 8px;
+      & h2 {
+        margin: 0;
+      }
+      & button {
+        flex-shrink: 0;
+        min-height: 44px;
+        border: none;
+        background: none;
+        color: var(--tv-accent);
+        font: 550 14px/1.4 var(--tv-font);
+        cursor: pointer;
+        padding: 0 6px;
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+    & :is(.tv-prize-legal button, .tv-prize-section summary):focus-visible {
+      outline: 2px solid var(--tv-focus);
+      outline-offset: -2px;
+    }
+    & .tv-prize-section {
+      border-top: var(--tv-border);
+      &:last-child {
+        border-bottom: var(--tv-border);
+      }
+      & summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 6px 14px 0;
+        cursor: pointer;
+        list-style: none;
+        color: var(--tv-ink);
+        & :is(h3, h4) {
+          color: inherit;
+          margin: 0;
+          font: 550 15px/1.5 var(--tv-font);
+          text-transform: none;
+        }
+        &::after {
+          content: '';
+          flex: none;
+          width: 18px;
+          height: 18px;
+          background: currentColor;
+          mask: url('tv-icon:disclose') center/contain no-repeat;
+          @media (prefers-reduced-motion: no-preference) {
+            transition: rotate 150ms ease-out;
+          }
+        }
+        &:hover {
+          color: var(--tv-accent);
+        }
+      }
+      &[open] {
+        padding-bottom: 6px;
+        & summary::after {
+          rotate: 180deg;
+        }
+      }
+      & a {
+        color: var(--tv-accent);
+        text-decoration: underline;
+      }
+    }
+    @media print {
+      & .tv-prize-section::details-content {
+        content-visibility: visible;
+      }
+      & .tv-prize-legal button,
+      & .tv-prize-section summary::after {
+        display: none;
+      }
+    }
   }
   & :is(.tournament-details-tabs, .tournament-details-enroll-now-button):focus-visible {
     outline: 2px solid var(--tv-ink);

@@ -21,12 +21,186 @@ function tvEvent() {
   }
   const reader = tvRulesReader(page, 'event')
   const bracket = tvEventBracket(page)
+  const prizes = tvEventPrizes(page)
   return {
     root: page.closest('.page-content') || page,
     destroy() {
       reader()
       bracket()
+      prizes()
       start?.removeAttribute('data-tv-local-time')
+    },
+  }
+}
+
+// CMG omits the amount node for unpaid places. Only fill those gaps when
+// the displayed cash amounts already account for the entire advertised pool.
+function tvEventPayouts(page, root) {
+  function cents(node) {
+    const match = node?.textContent.trim().match(/^\$\s*(\d+|\d{1,3}(?:,\d{3})+)(?:\.(\d\d?))?$/)
+    if (!match) return NaN
+    const value = Number(match[1].replaceAll(',', '') + (match[2] || '').padEnd(2, '0'))
+    return Number.isSafeInteger(value) ? value : NaN
+  }
+  const pool = cents(page.querySelector('.tournament-details-cover-prize > span:first-child'))
+  const prizes = [...root.querySelectorAll('.tournament-details-tab-single-prize')]
+  if (!(pool > 0) || prizes.length !== 3) return []
+  const missing = []
+  let paid = 0
+  for (const [index, prize] of prizes.entries()) {
+    const place = prize.querySelector('.tournament-details-tab-single-prize-place')
+    if (place?.textContent.trim() !== ['1st', '2nd', '3rd'][index]) return []
+    const amount = prize.querySelector('.tournament-details-tab-single-prize-price')
+    if (amount) {
+      paid += cents(amount)
+      continue
+    }
+    const trophy = prize.querySelector('.tournament-details-tab-single-prize-img')
+    if (!index || !trophy) return []
+    // A placeholder, status, or non-cash award isn't an omitted payout.
+    for (const node of prize.childNodes) {
+      if (node === place || node === trophy || node.matches?.('.tv-prize-zero')) continue
+      if (node.nodeType === 1 || node.textContent.trim()) return []
+    }
+    missing.push(prize)
+  }
+  return paid === pool ? missing : []
+}
+
+function tvEventPrizes(page) {
+  const selector = '#tournament-details-prizes-vue, .tournament-details-cover-prize'
+  let guide
+  const zeros = new Map()
+  function sync() {
+    const root = page.querySelector('#tournament-details-prizes-vue')
+    const ready =
+      root &&
+      !root.closest('[v-cloak],[aria-busy="true"]') &&
+      !root.querySelector('[v-if],[v-for],[aria-busy="true"]')
+    const missing = ready ? tvEventPayouts(page, root) : []
+    for (const [prize, label] of zeros) {
+      if (missing.includes(prize) && label.parentNode === prize) continue
+      label.remove()
+      zeros.delete(prize)
+    }
+    for (const prize of missing) {
+      if (zeros.has(prize)) continue
+      const label = document.createElement('p')
+      label.className = 'tv-prize-zero'
+      label.textContent = '$0'
+      prize.append(label)
+      zeros.set(prize, label)
+    }
+    const content = root?.querySelector('.tournament-details-tab-prizes-content')
+    if (guide && content?.contains(guide.bar)) return
+    guide?.destroy()
+    guide = ready && content ? tvPrizeGuide(content) : null
+  }
+  // The cover and Info tab mount separately. Ignore countdown ticks,
+  // chat and bracket updates, and keep open disclosures across price edits.
+  const observer = new MutationObserver(records => {
+    if (
+      records.some(
+        ({ target, addedNodes, removedNodes, type }) =>
+          (target.nodeType === 1 ? target : target.parentElement)?.closest(selector) ||
+          (type === 'attributes' && target.querySelector(selector)) ||
+          [...addedNodes, ...removedNodes].some(
+            node => node.matches?.(selector) || node.querySelector?.(selector),
+          ),
+      )
+    )
+      sync()
+  })
+  sync()
+  observer.observe(page, {
+    subtree: true,
+    childList: true,
+    characterData: true,
+    attributeFilter: ['v-cloak', 'v-if', 'v-for', 'aria-busy'],
+  })
+  return () => {
+    observer.disconnect()
+    zeros.forEach(label => label.remove())
+    guide?.destroy()
+  }
+}
+
+function tvPrizeGuide(content) {
+  const title = [...content.querySelectorAll(':scope > h2')].find(el =>
+    /^legal disclaimer$/i.test(el.textContent.trim()),
+  )
+  if (!title?.nextElementSibling?.matches('h3,h4')) return
+  const sections = []
+  let heading = title.nextElementSibling
+  // Move the original nodes, including links and emphasis, so CMG's text
+  // stays searchable. Stop at any unrelated section or control.
+  while (heading?.matches('h3,h4') && heading.nextElementSibling?.matches('p,ul,ol')) {
+    const section = document.createElement('details')
+    section.className = 'tv-prize-section'
+    const summary = document.createElement('summary')
+    heading.before(section)
+    section.append(summary)
+    summary.append(heading)
+    while (section.nextElementSibling?.matches('p,ul,ol')) {
+      section.append(section.nextSibling)
+    }
+    sections.push(section)
+    heading = section.nextElementSibling
+  }
+  if (!sections.length) return
+  const bar = document.createElement('div')
+  bar.className = 'tv-prize-legal'
+  const toggle = document.createElement('button')
+  toggle.type = 'button'
+  const expanded = () => sections.every(section => section.open)
+  function update() {
+    const label = expanded() ? 'Collapse all' : 'Expand all'
+    if (toggle.textContent !== label) toggle.textContent = label
+  }
+  toggle.onclick = () => {
+    const open = !expanded()
+    for (const section of sections) section.open = open
+    update()
+  }
+  for (const section of sections) section.ontoggle = update
+  update()
+  title.before(bar)
+  bar.append(title, toggle)
+
+  // Separate the two deadlines only for the known plain-text paragraph.
+  // Leave unfamiliar wording, rich content and links exactly as delivered.
+  const claim = content.querySelector(':scope > h2:first-child + p')
+  const original = claim?.firstChild
+  const parts =
+    claim?.childNodes.length === 1 &&
+    original.data?.match(
+      /^([^.!?]*?\b)(within\s+\d+\s+hours?\b)([^.!?]*\.\s+)([^.!?]*?\b)(up to\s+\d+\s+hours?\b)([^.!?]*\.\s*)$/i,
+    )
+  if (parts) {
+    function sentence(index) {
+      const span = document.createElement('span')
+      const strong = document.createElement('strong')
+      strong.textContent = parts[index + 1]
+      span.append(parts[index], strong, parts[index + 2])
+      return span
+    }
+    claim.classList.add('tv-claim-times')
+    claim.replaceChildren(sentence(1), sentence(4))
+  }
+  return {
+    bar,
+    destroy() {
+      if (parts) {
+        claim.classList.remove('tv-claim-times')
+        if (claim.textContent === parts[0]) claim.replaceChildren(original)
+      }
+      bar.replaceWith(title)
+      for (const section of sections) {
+        section.ontoggle = null
+        const summary = section.firstElementChild
+        summary.replaceWith(...summary.childNodes)
+        section.replaceWith(...section.childNodes)
+      }
     },
   }
 }

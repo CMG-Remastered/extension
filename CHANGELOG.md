@@ -4,6 +4,7 @@
 
 - Tournament, cash and XP listings keep their redesigned layout when CMG loads ad placements. Search games by name or platform and choose the platform directly on a game cover.
 - Game schedules show the active regions from a shared link, entry per player, prize and time. Filter the full schedule, search the loaded page, move between pages and open game-specific standings.
+- Tournament details separate featured events from registration, show $0 for unpaid places when the full cash pool is accounted for, and highlight claim deadlines. Read the legal disclaimer by topic or expand it all at once.
 - Free, Elite and Throwback schedules show game and region choices, entry requirements and countdowns. Switcharoo and Past Elite Winners now have dedicated layouts.
 
 ## 0.43.13 — Chrome Web Store and GitHub
