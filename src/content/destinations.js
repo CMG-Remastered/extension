@@ -13,6 +13,8 @@ function tvDestination(path) {
     return { view: 'ladderMatch', open: tvLadderMatch }
   if (/^\/ladder\/[\w-]+\/[\w-]+\/rules$/.test(path))
     return { view: 'ladderRules', open: tvLadderRules }
+  if (/^\/tournament\/[\w-]+\/[\w-]+\/leaderboards$/.test(path))
+    return { view: 'gameRankings', open: tvGameRankings }
   if (/^\/profile\/\d+\/[^/]+$/.test(path)) return { view: 'profile', open: tvProfile }
   if (/^\/matchfinder-(?:ladder-\d+,create-match|\d+-ladder-\d+,accept-match)$/.test(path))
     return { view: 'entry', open: tvEntry }
