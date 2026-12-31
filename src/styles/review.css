@@ -81,7 +81,9 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
     display: contents !important;
   }
   & [data-tv-slot='info'] .wager-tooltip {
-    max-width: 90vw;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     white-space: normal;
   }
   /* Keep the original fields readable by the live offer observer. */
@@ -137,7 +139,7 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
     background: var(--tv-accent) !important;
     color: var(--tv-on-accent) !important;
     &::after {
-      content: 'â†’';
+      content: '\2192' / '';
       font-size: 20px;
       line-height: 1;
     }
@@ -149,6 +151,7 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
   & [data-tv-slot='info'] {
     grid-area: info;
     margin: 8px var(--pad) 0 !important;
+    max-width: calc(100% - 2 * var(--pad)) !important;
     gap: 10px;
     min-height: 44px !important;
     justify-self: start;

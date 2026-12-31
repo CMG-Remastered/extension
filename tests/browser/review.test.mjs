@@ -60,3 +60,33 @@ test('match details fit both themes and keep the live rules, countdown and nativ
   await review.waitFor({ state: 'hidden' })
   await open.click({ trial: true })
 })
+
+test('an XP offer keeps long terms readable and disabled acceptance intact', async t => {
+  const page = await openFixture(
+    t,
+    '/ladder/cross-platform/rogue-company',
+    offer
+      .replace('$5.00', 'XP')
+      .replace('Search and Destroy', 'Demolition Championship Series with Overtime')
+      .replace('Starts in 0:36', 'Available now')
+      .replace('Snipers: Allowed', 'Restrictions: OnlyPlayersRankedGoldOrPlatinumThisSeason')
+      .replace(
+        'Map veto: Enabled</span>',
+        'Map veto: Enabled</span><a href="/ladder/cross-platform/rogue-company/rules">Full rules</a>',
+      )
+      .replace('<button ', '<button disabled '),
+  )
+  await page.setViewportSize({ width: 360, height: 740 })
+  const board = page.frameLocator('dialog[data-team-view-home] iframe')
+  await board.locator('.match-offer-actions button').click()
+  const review = page.locator('[data-tv-review]:popover-open')
+  const brief = review.locator('[data-tv-brief]')
+  await brief.getByText('Available now', { exact: true }).waitFor()
+  assert.ok(await brief.getByText('OnlyPlayersRankedGoldOrPlatinumThisSeason').isVisible())
+  assert.ok(await brief.getByText('No cash entry').isVisible())
+  assert.ok(await brief.getByRole('link', { name: 'Full rules' }).isVisible())
+  assert.ok(await review.getByRole('button', { name: /^Accept/ }).isDisabled())
+  assert.ok(await review.evaluate(el => el.scrollWidth <= el.clientWidth))
+  await page.keyboard.press('Escape')
+  await review.waitFor({ state: 'hidden' })
+})
