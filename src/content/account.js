@@ -50,6 +50,84 @@ function tvSecurityNotice() {
   const notice = document.querySelector('.no-two-fa-ribbon')
   return !!notice?.getClientRects().length && /secure your account/i.test(notice.innerText)
 }
+
+// CMG only exposes the equipped artwork on the picker and roster rows.
+// Remember one verified asset in this tab, never another player's row.
+function tvMemberCard(drawer) {
+  const memberId = link =>
+    link?.origin === location.origin
+      ? /^\/(?:[a-z]{2}\/)?profile\/(\d+)(?:\/|$)/.exec(link.pathname)?.[1]
+      : null
+  const id = memberId(
+    drawer?.querySelector('.user-block-username .username a[href], .sidebar-profile-link[href]'),
+  )
+  if (!id) return ''
+  const key = 'team-view:member-card'
+  const valid = /^\/resource\/calling-cards\/[\w-]+\.(?:png|webp|gif|jpe?g)$/i
+  const art = value => {
+    const url = /url\(\s*["']?([^"')]+)["']?\s*\)/i.exec(value)?.[1]
+    const path = url?.startsWith(location.origin + '/') ? url.slice(location.origin.length) : url
+    return valid.test(path) ? path : ''
+  }
+  let cached = ''
+  try {
+    const saved = sessionStorage.getItem(key)
+    if (saved?.startsWith(id + ':')) cached = saved.slice(id.length + 1)
+  } catch {}
+  let path = valid.test(cached) ? cached : ''
+  const picker = document.getElementById('calling-cards-vue')
+  if (picker) {
+    // A filtered tab might not include the current selection.
+    for (const input of picker.querySelectorAll(
+      '.calling-card-block-unlocked .calling-card-selected-checkbox input:enabled',
+    )) {
+      const cover = input
+        .closest('.calling-card-block-unlocked')
+        .querySelector('.calling-card-cover')
+      const src = art(cover?.style.backgroundImage)
+      if (input.checked) {
+        path = src
+        break
+      }
+      if (src === path) path = ''
+    }
+  } else {
+    for (const link of document.querySelectorAll(
+      '.roster-item .roster-member-header a[href], tr.roster-row .username-row a[href], .skill-play-match-user a.skill-play-match-username[href]',
+    )) {
+      if (memberId(link) !== id) continue
+      const row = link.closest('.roster-item, tr')
+      if (!row) continue
+      const stats = row.matches('.roster-item')
+        ? row.querySelector('.roster-member-stats.hidden-xs')
+        : row
+      if (!stats) continue
+      path = art(
+        stats.style.getPropertyValue('--skill-play-calling-card-desktop') ||
+          stats.style.backgroundImage,
+      )
+      break
+    }
+  }
+  if (path !== cached) {
+    try {
+      if (path) sessionStorage.setItem(key, id + ':' + path)
+      else sessionStorage.removeItem(key)
+    } catch {}
+  }
+  return path
+}
+
+function tvRememberMemberCard() {
+  if (
+    !document.querySelector(
+      '#calling-cards-vue, .roster-item, tr.roster-row, .skill-play-match-user',
+    )
+  )
+    return
+  tvMemberCard(tvAccountControls().drawer)
+}
+
 function tvAccountSnapshot() {
   const { drawer, bell, chat } = tvAccountControls()
   const text = node => node?.textContent.trim() || ''
@@ -211,7 +289,7 @@ function tvOpenPanel(shell, kind, release, openDisplay) {
     observed = false,
     requestedChat = false,
     timer
-  let portrait
+  let portrait, card, cardHeader, cardOwner
   const announcements = panel === chat ? tvChatOffers(chat) : null
   const annotations = []
   const ready = () =>
@@ -234,6 +312,7 @@ function tvOpenPanel(shell, kind, release, openDisplay) {
     announcements?.dispose()
     close.remove()
     portrait?.remove()
+    card?.remove()
     for (const label of annotations) label.remove()
     for (const [el, attrs] of saved)
       for (const [key, value] of attrs) {
@@ -552,6 +631,42 @@ function tvOpenPanel(shell, kind, release, openDisplay) {
         'M20 7a8 3.5 0 1 1-16 0 8 3.5 0 0 1 16 0ZM4 7v10a8 3.5 0 0 0 16 0V7m0 5a8 3.5 0 0 1-16 0',
       )
     const name = drawer.querySelector('.user-block-username')
+    const profile = name?.querySelector('.username a[href]')
+    const header = name?.closest('.user-block')
+    if (header !== cardHeader || profile?.href !== cardOwner) {
+      cardHeader = header
+      cardOwner = profile?.href
+      card?.remove()
+      const path = header && tvMemberCard(drawer)
+      if (path) {
+        const image = document.createElement('img')
+        image.className = 'tv-member-card'
+        image.alt = ''
+        image.referrerPolicy = 'no-referrer'
+        image.onload = () => {
+          if (!finished && card === image) header.prepend(image)
+        }
+        card = image
+        image.src = location.origin + path
+      }
+    }
+    const duplicate = menu?.querySelector('a.sidebar-profile-link, a[href^="/profile/"]')
+    if (profile && profile.textContent.trim()) {
+      const label = duplicate?.querySelector('span')?.textContent.trim()
+      temporary(profile, 'data-tv-profile', label && label !== 'Profile' ? label : 'View profile')
+    }
+    if (profile && duplicate?.href === profile.href && profile.textContent.trim())
+      temporary(duplicate, 'data-tv-duplicate-profile', '')
+    else duplicate?.removeAttribute('data-tv-duplicate-profile')
+    const toggle = header?.querySelector('.wager-mode-switcher input')
+    const caption = header?.querySelector('.wager-mode-switcher > span')?.textContent.trim()
+    if (
+      toggle &&
+      caption &&
+      !toggle.hasAttribute('aria-label') &&
+      !toggle.hasAttribute('aria-labelledby')
+    )
+      temporary(toggle, 'aria-label', caption)
     const src = tvMemberAvatar()
     if (name && src && (portrait?.parentNode !== name || portrait.src !== src)) {
       portrait?.remove()
@@ -652,6 +767,13 @@ function tvOpenPanel(shell, kind, release, openDisplay) {
     attributes: true,
     attributeFilter: ['class', 'popover'],
   })
+  if (panel === drawer)
+    observer.observe(drawer, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ['class', 'popover', 'href'],
+    })
   if (panel === chat) {
     observer.observe(chat, {
       subtree: true,

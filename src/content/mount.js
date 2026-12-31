@@ -648,6 +648,7 @@ function openHome(board, navigation) {
       frame.focus()
     }
     document.addEventListener('load', avatarReady, true)
+    window.addEventListener('pagehide', tvRememberMemberCard)
     teamObserver.observe(document.body, {
       subtree: true,
       childList: true,
@@ -758,6 +759,7 @@ function openHome(board, navigation) {
     clearCancellation()
     teammates?.destroy()
     document.removeEventListener('load', avatarReady, true)
+    window.removeEventListener('pagehide', tvRememberMemberCard)
     clearTimeout(teamTimer)
     closePanel?.(false)
     stop?.()
