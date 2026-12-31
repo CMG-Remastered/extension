@@ -165,7 +165,7 @@ function directoryGame(row) {
     .join(' ')
     .toLowerCase()
     .replaceAll('-', ' ')
-  return { slug, name, label, entry, terms, url: row.url }
+  return { slug, name, label, entry, terms, url: row.url + (row.query || '') }
 }
 function showTournaments() {
   const title =
@@ -232,7 +232,7 @@ function showTournaments() {
     }
     if (!directory) {
       preference('category', '')
-      for (const select of main.querySelectorAll('select')) {
+      for (const select of toolbar.querySelectorAll('select')) {
         select.value = ''
         preference(select.id, '')
       }

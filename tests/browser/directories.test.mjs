@@ -8,6 +8,19 @@ function game(name, path, platform) {
   </article>`
 }
 
+test('tournament platform links keep validated schedule options only', async t => {
+  const path = '/tournament/cross-platform/call-of-duty-modern-warfare-4'
+  const query = '?region=global%2Cna_eu%2Cna'
+  const page = await openFixture(
+    t,
+    '/tournaments',
+    '<!doctype html>' + game('MW4', path + query + '&ignored=1', 'Cross-Platform'),
+  )
+  const target = page.waitForRequest(req => req.isNavigationRequest() && req.url().includes(path))
+  await page.frameLocator('dialog[data-team-view-home] iframe').locator('.tv-game button').click()
+  assert.equal(new URL((await target).url()).search, query)
+})
+
 test('tournament discovery groups platforms and keeps the selected game reachable', async t => {
   const ps5 = '/tournament/ps5/call-of-duty-black-ops'
   const unknown = 'LongUnbrokenTitleWithNoArtworkInThePackagedGameCatalog'

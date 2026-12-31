@@ -19,12 +19,33 @@ function tournamentSource(path) {
     if (pages?.length !== 1) return
     const root = pages[0]
     const label = root.querySelector('.pagination-count')?.textContent.trim()
-    const arrow = side => root.querySelector('.pagination-arrows i[mi-name="chevron_' + side + '"]')
+    const arrow = side => {
+      const matches = root.querySelectorAll(
+        '.pagination-arrows > i[mi-name="chevron_' + side + '"]',
+      )
+      return matches.length === 1 ? matches[0] : null
+    }
     const prev = arrow('left'),
       next = arrow('right')
     if (!prev || !next || !label || label.length > 80) return
-    const disabled = el => el.matches('.disabled,[disabled],[aria-disabled=true]')
-    return { prev, next, state: { label, prev: !disabled(prev), next: !disabled(next) } }
+    const disabled = el =>
+      !!el.closest('a,button,form,label,[role=button],.disabled,[disabled],[aria-disabled=true]')
+    const size = root.querySelector('select.pagination-select')
+    const sizes =
+      size && !size.form && !disabled(size)
+        ? [...size.options]
+            .filter(
+              option =>
+                !option.matches(':disabled') && ['10', '25', '50', '100'].includes(option.value),
+            )
+            .map(option => option.value)
+        : []
+    return {
+      prev,
+      next,
+      size,
+      state: { label, prev: !disabled(prev), next: !disabled(next), sizes, selected: size?.value },
+    }
   }
   function schedule() {
     if (!gamePage) return
@@ -64,6 +85,10 @@ function tournamentSource(path) {
           ?.textContent.trim()
         result.set(url, {
           url,
+          query:
+            directory === 'directory' && link.search
+              ? tvScheduleQuery(new URLSearchParams(link.search))
+              : '',
           title: title || url.split('/')[3].replaceAll('-', ' '),
           platform: link.textContent.trim(),
         })
@@ -235,9 +260,15 @@ function tournamentSource(path) {
   return {
     type: series ? 'collection=' + series : directory || 'events',
     page(direction) {
-      if (!gamePage || !['prev', 'next'].includes(direction)) return
+      if (!gamePage) return
       const current = pager()
-      if (current?.state[direction]) current[direction].click()
+      if (!current) return
+      if (['prev', 'next'].includes(direction) && current.state[direction])
+        current[direction].click()
+      if (current.state.sizes.includes(direction) && current.size.value !== direction) {
+        current.size.value = direction
+        current.size.dispatchEvent(new Event('change', { bubbles: true }))
+      }
     },
     visit(url) {
       if (!gamePage) return

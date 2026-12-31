@@ -2,6 +2,8 @@
 // inspect the events CMG has loaded on the current page.
 function scheduleControls(main, search, preference) {
   const toolbar = main.querySelector('.tournament-filter-toolbar')
+  const categories = main.querySelector('.tournament-category-strip')
+  const local = [...toolbar.querySelectorAll('select')].map(select => select.parentElement)
   const expand = document.createElement('button')
   expand.className = 'quiet-button tv-adjust'
   expand.setAttribute('aria-controls', 'schedule-filters')
@@ -23,6 +25,11 @@ function scheduleControls(main, search, preference) {
   pages.innerHTML =
     '<button class="quiet-button">Previous</button><span role="status"></span><button class="quiet-button">Next</button>'
   pages.hidden = true
+  const perPage = document.createElement('label')
+  perPage.append('Rows per page')
+  const size = perPage.appendChild(document.createElement('select'))
+  size.onchange = () => send({ page: size.value })
+  pages.prepend(perPage)
   main.querySelector('.tournament-list').after(pages)
   const [prev, next] = pages.querySelectorAll('button')
   let current, key, requested
@@ -49,10 +56,11 @@ function scheduleControls(main, search, preference) {
     go(current.base + (query.size ? '?' + query : ''))
   }
   apply.onclick = () => {
+    const fields = [...filters.querySelectorAll('input:checked')]
     const groups = current.filters.map(({ key }) => ({
       key,
-      selected: [...filters.querySelectorAll('input:checked')]
-        .filter(input => input.name === key)
+      selected: fields
+        .filter(input => input.name === key && (!input.disabled || input.defaultChecked))
         .map(input => input.value),
     }))
     navigate(groups)
@@ -64,10 +72,11 @@ function scheduleControls(main, search, preference) {
     for (const { key, title, options, selected } of groups) {
       const group = document.createElement('fieldset')
       group.appendChild(document.createElement('legend')).textContent = title
-      for (const { code, label } of options) {
+      for (const { code, label, disabled } of options) {
         const choice = group.appendChild(document.createElement('label'))
         const box = choice.appendChild(document.createElement('input'))
         box.type = 'checkbox'
+        box.disabled = disabled
         box.name = key
         box.value = code
         box.defaultChecked = selected.includes(code)
@@ -76,6 +85,7 @@ function scheduleControls(main, search, preference) {
         count++
         const remove = active.appendChild(document.createElement('button'))
         remove.type = 'button'
+        remove.disabled = disabled
         remove.setAttribute('aria-label', 'Remove ' + label + ' from ' + title.toLowerCase())
         remove.textContent = label
         remove.onclick = () =>
@@ -106,11 +116,12 @@ function scheduleControls(main, search, preference) {
         main.querySelector('.page-heading').append(standings)
         standings.onclick = () => send({ tournament: current.base + '/leaderboards' })
       }
+      if (!data.rankings) standings.remove()
       if (data.filters.length) {
         if (!expand.isConnected) {
           main.classList.add('tv-schedule')
-          main.querySelector('.tournament-category-strip').remove()
-          for (const select of toolbar.querySelectorAll('select')) select.parentElement.remove()
+          categories.remove()
+          for (const label of local) label.remove()
           toolbar.append(expand)
           toolbar.after(active, filters)
           search.placeholder = 'Search this page'
@@ -118,9 +129,25 @@ function scheduleControls(main, search, preference) {
         const nextKey = JSON.stringify(data.filters)
         if (nextKey !== key) buildFilters(data.filters)
         key = nextKey
+      } else if (expand.isConnected) {
+        show(false)
+        key = null
+        expand.remove()
+        active.replaceChildren()
+        active.remove()
+        filters.remove()
+        main.classList.remove('tv-schedule')
+        toolbar.before(categories)
+        toolbar.append(...local)
+        search.placeholder = 'Search events'
       }
       pages.hidden = !data.pager
       if (data.pager) {
+        const { sizes, selected } = data.pager
+        perPage.hidden = sizes.length < 2 || !sizes.includes(selected)
+        if (sizes.join() !== [...size.options].map(option => option.value).join())
+          size.replaceChildren(...sizes.map(value => new Option(value, value)))
+        size.value = selected || ''
         prev.disabled = !data.pager.prev
         next.disabled = !data.pager.next
         pages.querySelector('span').textContent = data.pager.label

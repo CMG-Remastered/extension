@@ -39,11 +39,22 @@ function tvScheduleFilters(params, controls) {
       const id = 'tournament-' + prefix + '-' + code.replace('_', '-')
       const input = controls?.querySelector('input[type=checkbox]#' + id)
       if (input || selected.includes(code) || (!controls && selected.length)) {
-        options.push({ code, label })
+        options.push({
+          code,
+          label,
+          disabled: !!input?.closest(':disabled,[aria-disabled=true],.disabled'),
+        })
         if (!values.length && input?.checked) selected.push(code)
       }
     }
     if (options.length) filters.push({ key, title, options, selected })
   }
   return filters
+}
+
+function tvScheduleQuery(params) {
+  const query = new URLSearchParams()
+  for (const { key, selected } of tvScheduleFilters(params))
+    if (selected.length) query.set(key, selected.join(','))
+  return query.size ? '?' + query : ''
 }

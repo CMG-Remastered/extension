@@ -211,6 +211,10 @@
       margin: 0;
       accent-color: var(--tv-accent);
     }
+    & label:has(input:disabled) {
+      color: var(--tv-muted);
+      cursor: not-allowed;
+    }
     & button {
       justify-self: start;
       background: var(--tv-selected);
@@ -256,6 +260,24 @@
   font: 520 15px/1.4 var(--sans);
   font-variant-numeric: tabular-nums;
   padding-bottom: 56px;
+  & label:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    @media (max-width: 640px) {
+      flex-basis: 100%;
+      justify-content: center;
+    }
+  }
+  & select {
+    width: 90px;
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid var(--tv-line);
+    background: var(--tv-panel);
+    color: var(--tv-ink);
+    border-radius: 6px;
+  }
   & button:disabled {
     opacity: 0.5;
     cursor: default;

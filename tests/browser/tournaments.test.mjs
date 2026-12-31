@@ -80,6 +80,7 @@ const lobby = `<!doctype html><div id="top-leaderboard" style="height:90px"></di
     </div>
     <div id="events">${card(101, 'NA + EU<br>Entry/player<br>10 Credits<br><span class="starting-soon-timer">Starts in 18M 14S</span>')}</div>
     <div class="pagination-component">
+      <select class="pagination-select" onchange="this.dataset.chosen=this.value"><option>10</option><option>25</option><option disabled>50</option></select>
       <span class="pagination-count">1 - 1 of 2</span>
       <span class="pagination-arrows"><i mi-name="chevron_left" class="disabled"></i><i mi-name="chevron_right"></i></span>
     </div>
@@ -95,6 +96,10 @@ test('the filtered schedule excludes off-page promotions and keeps CMG paginatio
   assert.equal(await rows.locator('.tournament-entry strong').innerText(), '10 Credits')
   const pages = ui.getByRole('navigation', { name: 'Tournament pages' })
   assert.equal(await pages.getByRole('button', { name: 'Previous' }).isDisabled(), true)
+  const size = pages.getByLabel('Rows per page')
+  assert.equal(await size.locator('option').count(), 2)
+  await size.selectOption('25')
+  await page.locator('.pagination-select[data-chosen="25"]').waitFor()
   await page.locator('[mi-name=chevron_right]').evaluate((arrow, html) => {
     arrow.onclick = () => {
       document.querySelector('#events').innerHTML = html
@@ -114,6 +119,39 @@ test('the filtered schedule excludes off-page promotions and keeps CMG paginatio
   )
   await standings.first().click()
   assert.equal(new URL((await next).url()).pathname, directory + '/leaderboards')
+})
+
+test('disabled filters, unsafe pagination and removed native controls stay unavailable', async t => {
+  const page = await openFixture(
+    t,
+    directory,
+    lobby
+      .replace('id="tournament-region-eu"', 'id="tournament-region-eu" disabled')
+      .replace(
+        '<i mi-name="chevron_right"></i>',
+        '<form onsubmit="window.submitted=true;return false"><button><i mi-name="chevron_right"></i></button></form>',
+      ),
+  )
+  const ui = page.frameLocator('dialog[data-team-view-home] iframe')
+  const filters = ui.locator('.tv-adjust')
+  await filters.click()
+  assert.ok(await ui.getByRole('checkbox', { name: 'EU', exact: true }).isDisabled())
+  assert.ok(await ui.locator('.tv-schedule-pages').isHidden())
+  assert.equal(await page.evaluate(() => window.submitted), undefined)
+  await page.evaluate(() => {
+    const controls = document.querySelector('.tournament-list-filters')
+    const standings = document.querySelector('a[href$="/leaderboards"]')
+    controls.remove()
+    standings.remove()
+    window.restore = () => document.querySelector('main').append(controls, standings)
+  })
+  await ui.locator('#tournament-region').waitFor()
+  assert.equal(await filters.count(), 0)
+  assert.equal(await ui.locator('.tv-standings').count(), 0)
+  await page.evaluate(() => window.restore())
+  await filters.waitFor()
+  await ui.locator('.tv-standings').waitFor()
+  assert.equal(await ui.locator('#tournament-region').count(), 0)
 })
 
 test('a shared schedule restores all three regions and applies one combined filter URL', async t => {

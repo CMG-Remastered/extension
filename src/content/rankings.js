@@ -2,10 +2,7 @@ function tvTournamentReturn(path) {
   if (!document.referrer) return path
   const from = new URL(document.referrer)
   if (from.origin !== location.origin || from.pathname.replace(/\/$/, '') !== path) return path
-  const query = new URLSearchParams()
-  for (const { key, selected } of tvScheduleFilters(from.searchParams))
-    if (selected.length) query.set(key, selected.join(','))
-  return query.size ? path + '?' + query : path
+  return path + tvScheduleQuery(from.searchParams)
 }
 
 // Each tournament format has its own scroll position and CMG loads more
