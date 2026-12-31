@@ -20,13 +20,14 @@ test('match details fit both themes and keep the live rules, countdown and nativ
   const page = await openFixture(t, path, offer)
   const board = page.frameLocator('dialog[data-team-view-home] iframe')
   const open = board.locator('.match-offer-actions button')
+  await board.getByText('Starts in 36 sec', { exact: true }).waitFor()
   const original = await page.locator('.match-accept-link').elementHandle()
   await open.click()
   const review = page.locator('[data-tv-review]:popover-open')
   await review.waitFor()
   // The original row also contains a clipped copy of the countdown.
   const brief = review.locator('[data-tv-brief]')
-  await brief.getByText('Starts in 0:36', { exact: true }).waitFor()
+  await brief.getByText('Starts in 36 sec', { exact: true }).waitFor()
   const title = brief.getByRole('heading', { name: 'Search and Destroy', exact: true })
   assert.equal(await title.textContent(), 'Search & Destroy')
   assert.ok(await brief.locator('.format').getByText('Live Support').isVisible())
@@ -39,7 +40,8 @@ test('match details fit both themes and keep the live rules, countdown and nativ
     ),
   )
   await page.locator('.start-time').evaluate(el => (el.textContent = 'Starts in 0:35'))
-  await brief.getByText('Starts in 0:35', { exact: true }).waitFor()
+  await brief.getByText('Starts in 35 sec', { exact: true }).waitFor()
+  await board.getByText('Starts in 35 sec', { exact: true }).waitFor()
 
   const accept = review.getByRole('button', { name: /^Accept/ })
   assert.ok(await accept.evaluate((el, original) => el === original, original))
@@ -83,6 +85,50 @@ test('match details fit both themes and keep the live rules, countdown and nativ
   await open.click({ trial: true })
 })
 
+test('timed XP offers show free entry and use only the precision CMG supplies', async t => {
+  const page = await openFixture(
+    t,
+    path.replace('/cash-matches/', '/ladder/'),
+    offer.replace('$5.00', 'XP').replace('0:36', '5 min'),
+  )
+  await page.setViewportSize({ width: 320, height: 640 })
+  const board = page.frameLocator('dialog[data-team-view-home] iframe')
+  await board.getByText('Starts in 5 min', { exact: true }).waitFor()
+  assert.equal(await board.locator('.match-offer-reward strong').textContent(), 'Free')
+  await board.getByRole('button', { name: /View match.*Free XP match/ }).click()
+  const brief = page.locator('[data-tv-review]:popover-open [data-tv-brief]')
+  await brief.getByText('XP Matches', { exact: true }).waitFor()
+  assert.equal(await brief.locator('.cost strong').textContent(), 'Free')
+  assert.equal(await brief.locator('.start strong').textContent(), '5 min')
+  for (const [native, shown] of [
+    ['12:59:59', '12h 59m 59s'],
+    ['12:59', '12m 59s'],
+    ['2:05', '2m 5s'],
+    ['1:00', '1 min'],
+    ['0:00', '0 sec'],
+  ]) {
+    await page
+      .locator('.start-time')
+      .evaluate((el, time) => (el.textContent = 'Starts in ' + time), native)
+    await brief.getByText('Starts in ' + shown, { exact: true }).waitFor()
+    await board.getByText('Starts in ' + shown, { exact: true }).waitFor()
+    assert.ok(
+      await brief
+        .locator('.start strong')
+        .evaluate(el => el.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(el).lineHeight))),
+    )
+  }
+})
+
+test('a scheduled time of day remains a clock on the card and in match details', async t => {
+  const page = await openFixture(t, path, offer.replace('Starts in 0:36', '7:30 PM'))
+  const board = page.frameLocator('dialog[data-team-view-home] iframe')
+  await board.getByText('7:30 PM', { exact: true }).waitFor()
+  await board.locator('.match-offer-actions button').click()
+  const brief = page.locator('[data-tv-review]:popover-open [data-tv-brief]')
+  await brief.getByText('Start time 7:30 PM', { exact: true }).waitFor()
+})
+
 test('an XP offer keeps long terms readable and disabled acceptance intact', async t => {
   const page = await openFixture(
     t,
@@ -106,7 +152,8 @@ test('an XP offer keeps long terms readable and disabled acceptance intact', asy
   const brief = review.locator('[data-tv-brief]')
   await brief.getByText('Available now', { exact: true }).waitFor()
   assert.ok(await brief.getByText('OnlyPlayersRankedGoldOrPlatinumThisSeason').isVisible())
-  assert.ok(await brief.getByText('No cash entry').isVisible())
+  assert.equal(await brief.locator('.start span').textContent(), 'Status')
+  assert.equal(await brief.locator('.cost strong').textContent(), 'Free')
   assert.ok(await brief.locator('.format').getByText('Tickets').isVisible())
   assert.ok(await brief.getByRole('link', { name: 'Full rules' }).isVisible())
   assert.equal(await review.getByRole('link', { name: 'Full rules' }).count(), 1)

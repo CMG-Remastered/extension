@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Match cards and details show countdown units, distinguish “Available now” from a scheduled start and mark XP entry as free.
 - Match details pair the entry fee with the start time and show support alongside the match format. The illustrated header keeps Search & Destroy on one line, and long rules wrap on small screens. Close the dialog with the ×, Escape or a click outside it.
 - Free Agents, Teams and Admins now use the selected theme, including empty lists, staff contact controls and expanded rosters. Broken staff page counts use the rows on screen. Tournament start times stay visible and skill help keeps each tier name intact.
 - Team and player links with a language prefix now show chat previews. Chat links, timestamps and header actions have clearer hover, focus and spacing in both themes.

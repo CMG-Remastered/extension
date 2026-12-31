@@ -252,7 +252,7 @@ function showBoard() {
       <div class="match-offer-heading-meta"><span class="match-offer-format"></span><span class="available"><i class="status-dot"></i></span></div>
       <h2></h2></header><p class="match-offer-context"></p>
       <ul class="match-offer-rules" aria-label="Match rules"><li>${icon('shield')}<span></span></li><li>${icon(/^live/i.test(row.support) ? 'chat' : 'help')}<span></span></li></ul></div>
-      <footer><div class="match-offer-reward"><span class="match-offer-price-label"></span><strong></strong>${xp ? '<span>No cash entry</span>' : ''}</div>
+      <footer><div class="match-offer-reward"><span class="match-offer-price-label"></span><strong></strong></div>
       <div class="match-offer-actions"><button class="quiet-button">View match ${icon('arrow')}</button></div></footer>`
     const set = (selector, text) => node.querySelector(selector).append(text)
     set('.match-offer-format', row.size + ' · ' + row.series)
@@ -266,12 +266,12 @@ function showBoard() {
     set('.match-offer-context', row.skill)
     set('.match-offer-rules li:first-child span', platform)
     set('.match-offer-rules li:last-child span', row.support)
-    set('.match-offer-price-label', xp ? 'Ladder' : 'Entry')
-    set('strong', row.entry)
+    set('.match-offer-price-label', xp ? 'XP ladder' : 'Entry')
+    set('strong', xp ? 'Free' : row.entry)
     const review = node.querySelector('button')
     review.setAttribute(
       'aria-label',
-      ['View match', row.size, row.mode, row.entry, row.region].join(', '),
+      ['View match', row.size, row.mode, xp ? 'Free XP match' : row.entry, row.region].join(', '),
     )
     review.onclick = () => send({ review: row.id })
     return node

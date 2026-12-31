@@ -287,14 +287,19 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
   return { valid, dismiss, refresh }
 }
 
-// Only split a clock supplied by CMG. Scheduled starts and other statuses
-// stay verbatim, and the offer observer is still the sole time source.
 function setBriefingStart(element, start) {
-  const clock = /^(starts? in) (\d+(?::\d{2}){1,2})$/i.exec(start)
+  const duration = offerCountdown(start)
+  const available = /^available now$/i.test(start)
   element.dataset.start = start
-  element.classList.toggle('countdown', !!clock)
-  element.querySelector('span').textContent = clock ? clock[1] : 'Start time'
-  element.querySelector('strong').textContent = clock ? clock[2] : start
+  element.classList.toggle('countdown', !!duration)
+  element.classList.toggle('compact', duration?.length > 7)
+  element.classList.toggle('available', available)
+  element.querySelector('span').textContent = duration
+    ? 'Starts in'
+    : available
+      ? 'Status'
+      : 'Start time'
+  element.querySelector('strong').textContent = duration || start
 }
 
 // Shadow content shares the row's grid with the original CMG actions.
@@ -347,9 +352,10 @@ function matchBriefing(fields) {
     '.region',
     { NA: 'North America', EU: 'Europe', WORLDWIDE: 'Worldwide' }[fields.region] || fields.region,
   )
-  set('.cost span', xp ? 'No cash entry' : 'Entry fee')
-  set('.cost strong', fields.entry)
-  if (!xp) root.querySelector('.cost').title = 'CMG handles payment.'
+  set('.cost span', xp ? 'Entry' : 'Entry fee')
+  set('.cost strong', xp ? 'Free' : fields.entry)
+  if (xp) root.querySelector('.cost').classList.add('free')
+  else root.querySelector('.cost').title = 'CMG handles payment.'
   setBriefingStart(root.querySelector('.start'), fields.start)
   set('.support', fields.support)
   set('.platform dd', currentListing.platform)

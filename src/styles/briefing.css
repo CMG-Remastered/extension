@@ -133,6 +133,9 @@ dl > div::before {
 .cost {
   --glyph: url('tv-icon:wallet');
 }
+.cost.free {
+  --glyph: url('tv-icon:ticket');
+}
 .start {
   --glyph: url('tv-icon:clock');
 }
@@ -217,13 +220,15 @@ dd {
   grid-area: entry;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  align-items: start;
   padding: var(--pad) var(--pad) 24px;
 }
 .entry > div {
   container-type: inline-size;
 }
 .start {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: center;
   border-left: 1px solid var(--tv-line);
   padding-left: 20px;
 }
@@ -236,9 +241,17 @@ dd {
   font: 600 min(40px, 36cqi)/1.05 var(--display);
 }
 .countdown strong {
+  font-size: min(40px, 31cqi);
   color: var(--tv-accent);
 }
-.start:not(.countdown) strong {
+.start.compact strong {
+  font-size: min(30px, 21cqi);
+}
+.start.available strong {
+  font-size: min(28px, 19cqi);
+  color: var(--tv-accent);
+}
+.start:not(.countdown, .available) strong {
   font:
     600 18px/1.25 'TV Instrument',
     system-ui,
@@ -301,7 +314,7 @@ dd {
   .entry strong {
     font-size: 32px;
   }
-  .start:not(.countdown) strong {
+  .start:not(.countdown, .available) strong {
     font-size: 16px;
   }
   h3 {

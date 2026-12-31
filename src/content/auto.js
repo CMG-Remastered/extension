@@ -3,6 +3,23 @@ const originalPath = location.pathname
 const read = element => element.innerText.trim().replace(/\s+/g, ' ')
 const ids = new WeakMap()
 let sequence = 0
+
+// Only interpret clocks explicitly marked as a duration. Keep native offer
+// text intact for matching the row and let CMG supply every time update.
+function offerCountdown(start) {
+  const duration = /^starts? in (.+)$/i.exec(start)?.[1]
+  if (!duration) return
+  if (/^\d+ (?:min|sec|hr)$/i.test(duration)) return duration
+  if (!/^\d+(:[0-5]\d){1,2}$/.test(duration)) return
+  const [seconds, minutes, hours] = duration.split(':').reverse().map(Number)
+  if (hours)
+    return [hours + 'h', minutes && minutes + 'm', seconds && seconds + 's']
+      .filter(Boolean)
+      .join(' ')
+  if (minutes && seconds) return minutes + 'm ' + seconds + 's'
+  return minutes ? minutes + ' min' : seconds + ' sec'
+}
+
 // CMG's phone rows collapse the desktop columns, leaving only the mode and
 // price visible. Read the labelled cells of this specific component so the
 // expanded phone view, tooltip, countdown and duplicate actions cannot be
@@ -132,7 +149,10 @@ function board() {
         const matches = snapshot()
         if (review && !review.valid(matches)) review.dismiss()
         if (review) review.refresh(matches)
-        const rows = [...matches.values()].map(item => item.fields)
+        const rows = [...matches.values()].map(({ fields }) => {
+          const duration = offerCountdown(fields.start)
+          return duration ? { ...fields, start: 'Starts in ' + duration } : fields
+        })
         const canCreate = !!tvCreateControl()
         const pager = listingPager()?.state
         // A board-level Settings & Rules link may be outside the live feed.
