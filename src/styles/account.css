@@ -158,13 +158,13 @@
 .cmg-drawer:is([data-tv-panel='account'], [data-tv-panel='wallet']):popover-open {
   --drawer-line: 1px solid var(--tv-line);
   --drawer-font: 'TV Instrument', system-ui, sans-serif;
-  --drawer-pad: clamp(16px, 3vw, 26px);
+  --drawer-pad: clamp(16px, 4vw, 24px);
   inset: 0 !important;
   margin: auto !important;
   width: min(660px, calc(100vw - 28px)) !important;
   height: fit-content !important;
   max-height: calc(100dvh - 36px) !important;
-  padding: 18px var(--drawer-pad) 12px !important;
+  padding: 0 var(--drawer-pad) 10px !important;
   background: var(--tv-panel) !important;
   scrollbar-width: thin;
   scrollbar-color: var(--tv-control-line) transparent;
@@ -172,144 +172,262 @@
     content: none;
   }
   & button[data-tv-panel-close] {
-    top: 22px;
-    right: 16px;
-    width: 36px;
-    height: 36px;
-    background: none;
-    border: 0;
-    border-radius: 7px;
-    color: var(--tv-muted);
+    top: 14px;
+    right: 14px;
+    width: 38px;
+    height: 38px;
+    background: light-dark(#ffffffed, #15241ce8);
+    border: 1px solid var(--tv-line);
+    color: var(--tv-ink);
     &:hover {
-      background: var(--tv-soft);
-      color: var(--tv-ink);
+      background: var(--tv-panel);
+    }
+  }
+  &:has(.tv-member-card) button[data-tv-panel-close] {
+    background: #111513d9;
+    border-color: #ffffff42;
+    color: white;
+    &:hover {
+      background: #111513;
+    }
+    &:focus-visible {
+      outline-color: white !important;
+      box-shadow: 0 0 0 5px #111513;
     }
   }
   & .sidebar-loaded,
   & .cmg-navigation,
   & .sidebar-header {
     background: transparent !important;
+    reading-flow: grid-rows;
   }
   & .sidebar-header {
+    margin: 0 calc(-1 * var(--drawer-pad)) 8px;
+    max-width: none !important;
     padding: 0 !important;
     border: 0 !important;
+    border-bottom: var(--drawer-line) !important;
   }
   & :is(.sidebar-header.user-block, .sidebar-header .user-block) {
-    padding: 0 44px 0 0 !important;
-    margin: 0;
-    width: 100%;
-    max-width: none;
+    padding: 0 !important;
     box-sizing: border-box;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
     & > .clearfix {
       display: none;
     }
   }
   & .user-block-username {
+    grid-column: 1/-1;
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
     min-width: 0;
     height: auto;
-    max-width: 100%;
+    padding: 22px 64px 22px var(--drawer-pad);
+    background: light-dark(#e8f2e9, #1c2923);
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(95deg, transparent 22%, light-dark(#47875a57, #85cd9163));
+      mask: url('account-contours.svg') right center / cover no-repeat;
+    }
   }
-  & .user-block-username:has(.tv-member-avatar)::before {
-    display: none;
-  }
-  & .tv-member-avatar {
+  & .tv-member-avatar,
+  & .user-block-username:not(:has(.tv-member-avatar))::before {
     display: block;
     flex: none;
-    width: 46px;
-    height: 46px;
-    object-fit: cover;
-    max-width: 100%;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
-    clip-path: circle(49%);
+    object-fit: cover;
+    box-shadow:
+      0 0 0 3px light-dark(#f3fbf4, #18271e),
+      0 0 0 4px #81b58a99;
   }
-  & .user-block-username::before {
+  & .user-block-username:not(:has(.tv-member-avatar))::before {
     content: '';
-    display: block;
-    flex: none;
-    width: 44px;
-    height: 44px;
     background: var(--tv-soft)
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23818b84' stroke-width='1.6'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 7 0 0 1 16 0'/%3E%3C/svg%3E")
-      center/25px no-repeat;
-    border-radius: 50%;
+      center/26px no-repeat;
   }
   & .user-block-username :is(.username, a) {
     min-width: 0;
     white-space: normal;
     overflow-wrap: anywhere;
+    text-decoration: none;
     letter-spacing: -0.025em;
     color: var(--tv-ink) !important;
-    font: 630 19px/1.3 var(--drawer-font) !important;
+    font: 650 clamp(19px, 4.6vw, 23px)/1.2 var(--drawer-font) !important;
   }
-  & .user-block-username a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  & .user-block-username a {
+    display: block;
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    &[data-tv-profile]::after {
+      content: attr(data-tv-profile) ' ↗';
+      display: block;
+      margin-top: 4px;
+      color: light-dark(#226438, #a6dbac);
+      letter-spacing: 0;
+      font: 540 13px/18px var(--drawer-font);
+    }
+  }
+  & .tv-member-card {
+    display: block;
+    grid-column: 1/-1;
+    width: 100%;
+    height: 84px;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+  & .tv-member-card ~ .user-block-username {
+    grid-column: 1;
+    background: none;
+    padding: 14px 12px 16px var(--drawer-pad);
+    &::after {
+      content: none;
+    }
+    & .tv-member-avatar,
+    &:not(:has(.tv-member-avatar))::before {
+      align-self: flex-start;
+      margin-top: -36px;
+      width: 66px;
+      height: 66px;
+      box-shadow: 0 0 0 4px var(--tv-panel);
+    }
+    & a[data-tv-profile]::after {
+      content: '↗';
+      display: inline;
+      margin-left: 6px;
+      color: var(--tv-muted);
+      font-size: 16px;
+      white-space: nowrap;
+    }
   }
   & .user-block .wager-mode {
+    grid-column: 1/-1;
     display: flex;
     align-items: center;
-    flex: none;
     gap: 4px;
-    margin: 0;
-    min-height: 32px;
+    min-width: 0;
+    margin: 0 var(--drawer-pad);
+    min-height: 52px;
+    &::before {
+      content: '';
+      flex: none;
+      width: 20px;
+      height: 20px;
+      margin-right: 8px;
+      background: var(--tv-muted);
+      mask: url('tv-icon:wallet') center/contain no-repeat;
+    }
     & .wager-mode-switcher {
-      display: flex;
-      align-items: center;
-      padding: 0;
-      gap: 10px;
+      display: contents;
     }
-    & input {
-      accent-color: var(--tv-accent);
-    }
-    & span:not(.mdl-switch *) {
-      font: 510 14px/1.4 var(--drawer-font);
+    & .wager-mode-switcher > span {
+      font: 550 14px/1.4 var(--drawer-font);
+      overflow-wrap: anywhere;
       margin: 0;
       color: var(--tv-ink);
     }
     & i#challenger-mode-info {
-      width: 24px;
-      height: 28px;
+      order: 1;
+      flex: none;
+      width: 26px;
+      height: 32px;
       padding: 0;
       font-size: 0;
       background: var(--tv-muted);
       mask: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round"%3E%3Ccircle cx="12" cy="12" r="9"/%3E%3Cpath d="M12 11v6m0-10v.5"/%3E%3C/svg%3E')
-        center/18px no-repeat;
+        center/17px no-repeat;
       &:hover {
         background: var(--tv-ink);
       }
     }
     & label.mdl-switch {
-      width: 36px;
-      min-width: 36px;
-      box-sizing: border-box;
+      order: 2;
+      position: relative;
+      flex: none;
+      width: 40px;
+      height: 42px;
+      margin: 0 0 0 auto;
       padding: 0;
+      & input {
+        display: block !important;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+        z-index: 1;
+      }
+      & > :not(input) {
+        display: none;
+      }
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        border-radius: 16px;
+        inset: 9px 0;
+        background: light-dark(#7a857e, #606563);
+      }
+      &::after {
+        inset: 12px auto auto 3px;
+        width: 18px;
+        height: 18px;
+        background: white;
+        box-shadow: 0 1px 3px #0003;
+      }
+      &:has(input:checked)::before {
+        background: var(--tv-accent);
+      }
+      &:has(input:checked)::after {
+        transform: translateX(16px);
+        background: var(--tv-on-accent);
+      }
+      &:has(input:focus-visible)::before {
+        outline: 2px solid var(--tv-focus);
+        outline-offset: 3px;
+      }
+      &:has(input:disabled) {
+        opacity: 0.55;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html:not([data-tv-reduce]) &::after {
+          transition: transform 150ms ease-out;
+        }
+      }
     }
-    & .mdl-switch:not(.is-checked) .mdl-switch__track {
-      background: light-dark(#a0ada5, #626964);
+  }
+  & .user-block .tv-member-card ~ .wager-mode {
+    &::before {
+      content: none;
     }
-    & .mdl-switch:not(.is-checked) .mdl-switch__thumb {
-      background: light-dark(#4d5851, #dadfdb);
-    }
-    & .mdl-switch.is-checked .mdl-switch__track {
-      background: light-dark(#8ec49b, #4b7551);
-    }
-    & .mdl-switch.is-checked .mdl-switch__thumb {
-      background: var(--tv-accent);
+    @media (min-width: 651px) {
+      grid-column: 2;
+      margin-left: 0;
+      & label.mdl-switch {
+        margin-left: 6px;
+      }
     }
   }
   & .sidebar-user-cash {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin: 16px 0 12px;
-    border-block: var(--drawer-line);
-    padding: 16px 0;
+    margin: 0 0 8px;
+    border-bottom: var(--drawer-line);
+    padding: 8px 0 16px;
     background: transparent !important;
   }
   & .sidebar-user-cash .sidebar-user-cash-item {
@@ -383,7 +501,47 @@
       grid-column: 1/-1;
     }
   }
+  /* Pair play links with account tools, keeping CMG's anchors and events. */
   & .cmg-navigation > .mdl-navigation__link {
+    order: calc(var(--drawer-pair, 6) + var(--drawer-offset, 0));
+    &:is([href$='/bank'], [href$='/my-matches']) {
+      --drawer-pair: 1;
+    }
+    &:is([href$='/team-manage'], [href*='claim'], :has([mi-name='money'])) {
+      --drawer-pair: 2;
+    }
+    &:is([href$='/team-manage#invites'], .sidebar-purchased-items-link, [href*='purchased']) {
+      --drawer-pair: 3;
+    }
+    &:is([href*='overlay'], :has(.sidebar-image-icon-stream-overlay), [href*='/tickets']) {
+      --drawer-pair: 4;
+    }
+    &:is([href*='calling-cards'], .sidebar-calling-cards-link, [href$='/account-manage']) {
+      --drawer-pair: 5;
+    }
+    @media (max-width: 650px) {
+      &:is(
+        [href$='/bank'],
+        [href*='claim'],
+        :has([mi-name='money']),
+        .sidebar-purchased-items-link,
+        [href*='purchased'],
+        [href*='/tickets'],
+        [href$='/account-manage'],
+        [data-tv-display]
+      ) {
+        --drawer-offset: 6;
+      }
+      &[href$='/bank'] {
+        margin-top: 8px;
+        border-top: var(--drawer-line);
+        border-radius: 0;
+        padding-top: 16px !important;
+      }
+    }
+    &[data-tv-duplicate-profile] {
+      display: none !important;
+    }
     display: flex;
     align-items: center;
     gap: 12px;
@@ -420,8 +578,8 @@
       background: none !important;
       border: 0;
       color: var(--tv-accent) !important;
-      letter-spacing: 0.04em;
-      font: 620 10px/1.4 var(--drawer-font);
+      letter-spacing: 0;
+      font: 600 11px/1.4 var(--drawer-font);
       height: auto;
       padding: 0;
       white-space: nowrap;
@@ -470,17 +628,17 @@
     &::after {
       content: '';
       grid-column: 1/-1;
-      order: 1;
+      order: 13;
       border-top: var(--drawer-line);
       margin: 11px 0 9px;
     }
     & a:has([mi-name='subdirectory_arrow_left']) {
-      order: 2;
+      order: 14;
       grid-column: 1;
     }
   }
   & .language-switcher-mobile.language-switcher-user-menu {
-    order: 3;
+    order: 15;
     grid-column: 2;
     justify-self: end;
     position: relative;
@@ -542,8 +700,19 @@
     }
   }
   @media (max-width: 650px) {
-    & :is(.sidebar-header.user-block, .sidebar-header .user-block) {
-      flex-wrap: wrap;
+    & .user-block-username {
+      gap: 12px;
+      padding-block: 18px;
+    }
+    & .tv-member-card {
+      height: 76px;
+    }
+    & .tv-member-card ~ .user-block-username {
+      grid-column: 1/-1;
+      padding-right: var(--drawer-pad);
+    }
+    & .tv-member-card ~ .wager-mode {
+      border-top: var(--drawer-line);
     }
     & .sidebar-loaded .cmg-navigation > a:not(:has([mi-name='subdirectory_arrow_left'])) {
       grid-column: 1/-1;
