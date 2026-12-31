@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { openFixture } from './extension.mjs'
+
+const path = '/cash-matches/cross-platform/call-of-duty-modern-warfare-4'
+const offer = `<!doctype html><main class="live-wager-block">
+  <div class="live-wager-row">
+    <div class="wager-cost">$5.00</div><div class="wager-team-size">2v2</div>
+    <div class="wager-game-mode">NA | CMG Search and Destroy | Best of 3</div>
+    <div class="wager-elo-level">All skills</div><div class="wager-support-type">Live Support</div>
+    <div class="start-time">Starts in 0:36</div>
+    <div class="wager-info"><i mi-name="info"></i><div class="wager-tooltip">
+      <span>Snipers: Allowed</span><span>Map veto: Enabled</span>
+    </div></div>
+    <div class="wager-actions"><button class="match-accept-link">Accept</button></div>
+  </div>
+</main>`
+
+test('match details fit both themes and keep the live rules, countdown and native action', async t => {
+  const page = await openFixture(t, path, offer)
+  const board = page.frameLocator('dialog[data-team-view-home] iframe')
+  const open = board.locator('.match-offer-actions button')
+  const original = await page.locator('.match-accept-link').elementHandle()
+  await open.click()
+  const review = page.locator('[data-tv-review]:popover-open')
+  await review.waitFor()
+  // The original row also contains a clipped copy of the countdown.
+  const brief = review.locator('[data-tv-brief]')
+  await brief.getByText('Starts in 0:36', { exact: true }).waitFor()
+  await page.locator('.start-time').evaluate(el => (el.textContent = 'Starts in 0:35'))
+  await brief.getByText('Starts in 0:35', { exact: true }).waitFor()
+
+  const accept = review.getByRole('button', { name: /^Accept/ })
+  assert.ok(await accept.evaluate((el, original) => el === original, original))
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 844 })
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate(value => (document.documentElement.dataset.tvTheme = value), theme)
+      await page.evaluate(() => document.fonts.ready)
+      for (const text of ['Search and Destroy', 'Snipers', 'Allowed', 'Map veto', 'Enabled']) {
+        assert.ok(await brief.getByText(text, { exact: true }).isVisible(), text)
+      }
+      assert.ok(
+        await review.evaluate(el => {
+          const rect = el.getBoundingClientRect()
+          return (
+            rect.left >= 0 &&
+            rect.right <= innerWidth &&
+            rect.top >= 0 &&
+            rect.bottom <= innerHeight &&
+            el.scrollWidth <= el.clientWidth
+          )
+        }),
+        `${width}px ${theme}`,
+      )
+      await accept.click({ trial: true })
+    }
+  }
+  await review.locator('[data-tv-close]').click()
+  await review.waitFor({ state: 'hidden' })
+  await open.click({ trial: true })
+})
