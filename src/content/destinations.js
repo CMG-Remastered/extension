@@ -28,6 +28,7 @@ function tvDestination(path) {
     return { view: 'arenaSection', open: tvArenaSections }
   if (path === '/cmg-arena') return { view: 'arenaGames', open: tvArenaGames }
   if (path === '/switcharoo') return { view: 'switcharoo', open: tvSwitcharoo }
+  if (path === '/past-elite-winners') return { view: 'eliteWinners', open: tvEliteWinners }
   if (path === '/tickets') return page('tickets', '#tickets-page')
   if (path === '/mailbox')
     return page(
