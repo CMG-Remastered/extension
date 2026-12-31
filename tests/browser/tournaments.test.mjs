@@ -49,6 +49,16 @@ test('free listings distinguish Elite entry, individual regions and games and pr
   assert.equal(await rows.count(), 0)
   await ui.locator('#tournament-entry').selectOption('Elite')
   assert.equal(await rows.locator('.tournament-entry strong').innerText(), 'Elite')
+  await page.setViewportSize({ width: 390, height: 844 })
+  const filters = ui.getByRole('button', { name: 'Filters (3)' })
+  assert.ok(await region.isHidden())
+  await filters.click()
+  assert.equal(await region.inputValue(), 'US')
+  await region.focus()
+  await page.keyboard.press('Escape')
+  assert.ok(await region.isHidden())
+  assert.ok(await filters.evaluate(el => el.matches(':focus')))
+  assert.equal(await rows.count(), 1)
 })
 
 test('Elite offers the existing past winners destination', async t => {

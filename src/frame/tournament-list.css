@@ -284,6 +284,9 @@
   }
 }
 .cmg-shell #workspace.tv-events.tv-series:not(.tv-directory) {
+  & .tv-series-filters {
+    display: none;
+  }
   & .page-heading {
     flex-wrap: wrap;
     gap: 12px;
@@ -301,7 +304,7 @@
       & .tv-event-search-label {
         display: block;
       }
-      & :is(select, input[type='search']) {
+      & :is(select[id], input[type='search']) {
         width: 100%;
         max-width: 100%;
         min-width: 0;
@@ -320,7 +323,34 @@
     @media (max-width: 840px) {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      & .tournament-filter-label,
+      gap: 10px;
+      padding-block: 10px;
+      & .tv-series-filters {
+        display: flex;
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        min-height: 44px;
+        &[aria-expanded='true'] {
+          background: var(--tv-selected);
+          color: var(--tv-accent);
+        }
+        &[aria-expanded='false'] ~ label {
+          display: none;
+        }
+      }
+      & .tournament-filter-label {
+        grid-column: 1;
+        grid-row: 1;
+        flex-wrap: wrap;
+        min-height: 44px;
+      }
+      & > label .tv-event-search-label {
+        display: none;
+      }
+      & input[type='search']::placeholder {
+        color: var(--tv-muted);
+      }
       & > label:first-of-type,
       & > label:has(#tournament-gameName):last-child {
         grid-column: 1/-1;

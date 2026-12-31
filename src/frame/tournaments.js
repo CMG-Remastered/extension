@@ -241,6 +241,7 @@ function showTournaments() {
     search.focus()
   }
   const toolbar = main.querySelector('.tournament-filter-toolbar')
+  let seriesFilters
   if (collection) {
     main.classList.add('tv-series')
     const labels =
@@ -255,6 +256,29 @@ function showTournaments() {
       label.append(title)
       label.appendChild(document.createElement('select')).id = 'tournament-' + key
     }
+    seriesFilters = document.createElement('button')
+    seriesFilters.className = 'quiet-button tv-series-filters'
+    seriesFilters.setAttribute('aria-expanded', 'false')
+    seriesFilters.setAttribute(
+      'aria-controls',
+      [...toolbar.querySelectorAll('select')].map(select => select.id).join(' '),
+    )
+    seriesFilters.onclick = () =>
+      seriesFilters.setAttribute(
+        'aria-expanded',
+        String(seriesFilters.getAttribute('aria-expanded') !== 'true'),
+      )
+    toolbar.addEventListener('keydown', e => {
+      if (
+        e.key === 'Escape' &&
+        seriesFilters.offsetWidth &&
+        seriesFilters.getAttribute('aria-expanded') === 'true'
+      ) {
+        seriesFilters.setAttribute('aria-expanded', 'false')
+        seriesFilters.focus()
+      }
+    })
+    search.parentElement.after(seriesFilters)
   }
   const resultCount = document.createElement('span')
   if (directory) toolbar.append(reset)
@@ -297,6 +321,10 @@ function showTournaments() {
       )
     const query = search.value.toLowerCase().trim()
     const selectors = [...toolbar.querySelectorAll('select')]
+    if (seriesFilters) {
+      const count = selectors.filter(select => select.value).length
+      seriesFilters.textContent = count ? 'Filters (' + count + ')' : 'Filters'
+    }
     const focused = list.contains(document.activeElement) && document.activeElement.dataset.event
     reset.hidden =
       !query &&
