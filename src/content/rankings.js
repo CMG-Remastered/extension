@@ -2,16 +2,10 @@ function tvTournamentReturn(path) {
   if (!document.referrer) return path
   const from = new URL(document.referrer)
   if (from.origin !== location.origin || from.pathname.replace(/\/$/, '') !== path) return path
-  const selections = from.searchParams.getAll('region')
-  if (selections.length !== 1) return path
-  const region = selections[0]
-  const codes = region.split(',')
-  if (
-    new Set(codes).size !== codes.length ||
-    codes.some(code => !['global', 'na_eu', 'na', 'eu', 'latam'].includes(code))
-  )
-    return path
-  return path + '?' + new URLSearchParams({ region })
+  const query = new URLSearchParams()
+  for (const { key, selected } of tvScheduleFilters(from.searchParams))
+    if (selected.length) query.set(key, selected.join(','))
+  return query.size ? path + '?' + query : path
 }
 
 // Each tournament format has its own scroll position and CMG loads more

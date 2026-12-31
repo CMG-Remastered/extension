@@ -18,6 +18,7 @@ DIST = ROOT / "dist"
 FRAME_SCRIPTS = (
     "board",
     "tournaments",
+    "schedule",
     "footer",
     "home-schedule",
     "display",
@@ -113,18 +114,18 @@ def assemble():
         "native.js": read("content/native.js"),
         "mount.js": scripts("content", *CHAT),
         "party.js": scripts("content", "arena-ready", "party"),
+        "rankings.js": scripts("content", "schedule-query", "rankings"),
+        "tournament-data.js": scripts("content", "schedule-query", "tournament-data"),
     }
     for name in (
         *routes.MODULES,
         "ready-audio",
         "event",
-        "rankings",
         "home-events",
         "home-party",
         "account",
         "promotions",
         "auto",
-        "tournament-data",
         "arrival",
     ):
         files[f"{name}.js"] = read(f"content/{name}.js")

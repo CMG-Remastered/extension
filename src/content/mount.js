@@ -703,6 +703,8 @@ function openHome(board, navigation) {
       button.focus({ preventScroll: true })
     } else if (board?.page && typeof event.data?.page === 'string' && samePage()) {
       board.page(event.data.page)
+    } else if (board?.visit && typeof event.data?.tournament === 'string' && samePage()) {
+      board.visit(event.data.tournament)
     } else if (board?.review && Number.isInteger(event.data?.review)) {
       board.review(event.data.review, cleanup)
     } else if (navigation && event.data === 'invite' && samePage()) {

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Tournament, cash and XP listings keep their redesigned layout when CMG loads ad placements. Search games by name or platform and choose the platform directly on a game cover.
+- Game schedules show the active regions from a shared link, entry per player, prize and time. Filter the full schedule, search the loaded page, move between pages and open game-specific standings.
+- Free, Elite and Throwback schedules show game and region choices, entry requirements and countdowns. Switcharoo and Past Elite Winners now have dedicated layouts.
+
 ## 0.43.13 — Chrome Web Store and GitHub
 
 - Quick Search filters games, teams and pages on your device. To search CMG for a player, type @ and a name, then press Enter. You can also choose Players and click Search CMG players.
