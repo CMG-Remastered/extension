@@ -110,10 +110,12 @@
   }
 }
 
-.cmg-shell .top-actions.tv-personal {
+.cmg-shell .experience-header .top-actions {
+  --action-size: 40px;
+  --action-radius: 9px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 6px;
 }
 .cmg-shell .top-actions [data-tv-tool] {
   display: inline-flex;
@@ -149,31 +151,26 @@
   padding: 0;
   color: light-dark(#344039, #d7dbd8);
   flex: none;
-  width: 34px;
-  min-width: 30px;
-  min-height: 36px;
-  height: 36px;
+  width: var(--action-size);
+  min-width: var(--action-size);
+  min-height: var(--action-size);
+  height: var(--action-size);
   background: none;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--action-radius);
   overflow: visible;
   & .icon {
     width: 21px;
     height: 21px;
     stroke-width: 1.8;
   }
-  &:hover,
-  &:focus-visible {
-    color: var(--tv-ink);
-    background: light-dark(#112d1d0a, #ffffff0d);
-  }
 }
 .cmg-shell .top-actions [data-tv-tool] span {
   position: absolute;
   top: auto;
-  bottom: calc(50% + 7px);
-  left: calc(50% + 9px);
-  right: auto;
+  bottom: calc(50% + 8px);
+  left: auto;
+  right: -3px;
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -190,7 +187,7 @@
   font-variant-numeric: tabular-nums;
   border-radius: 12px;
   padding: 0 4px;
-  transform: translateX(-28%);
+  transform: none;
 }
 @media (max-width: 1199px) {
   .cmg-shell .top-actions [data-tv-tool] span {
@@ -198,15 +195,23 @@
     min-width: 14px;
     height: 14px;
     line-height: 14px;
-    bottom: calc(50% + 6px);
+    bottom: calc(50% + 7px);
   }
 }
 .cmg-shell .top-actions [data-tv-tool='wallet'] {
   flex-direction: column;
   align-items: flex-end;
   gap: 2px;
-  padding-right: 16px;
-  border-right: 1px solid var(--tv-line);
+  padding: 4px 10px;
+  margin-right: 12px;
+  font-variant-numeric: tabular-nums;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 6px -9px 6px auto;
+    width: 1px;
+    background: light-dark(#161b1824, #ffffff1f);
+  }
 }
 .cmg-shell .top-actions [data-tv-tool='wallet'] small {
   font-size: 12px;
@@ -253,17 +258,14 @@
   pointer-events: none;
 }
 @media (max-width: 1199px) {
-  .cmg-shell .top-actions.tv-personal {
-    gap: 8px;
-  }
   .cmg-shell .top-actions [data-tv-tool='wallet'] {
     display: none;
   }
 }
 @media (max-width: 950px) {
-  .cmg-shell .top-actions.tv-personal [data-action='search'] {
-    width: 32px;
-    min-width: 32px;
+  .cmg-shell .experience-header .top-actions {
+    --action-size: 36px;
+    gap: 5px;
   }
   .cmg-shell .top-actions.tv-personal [data-tv-tool='account'] {
     width: 32px;
@@ -272,25 +274,20 @@
   }
 }
 @media (max-width: 410px) {
-  .cmg-shell .top-actions.tv-personal {
-    gap: 5px;
-  }
-  .cmg-shell:has(.tv-personal) #current-game strong {
-    max-width: calc(100vw - 240px);
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
+  .cmg-shell .experience-header .top-actions {
+    --action-size: 34px;
+    gap: 4px;
   }
 }
 
 .cmg-shell .top-actions.tv-personal :is([data-tv-tool='login'], [data-tv-tool='register']) {
   width: auto;
   min-width: max-content;
-  height: 36px;
+  height: var(--action-size);
   white-space: nowrap;
   padding: 0 10px;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--action-radius);
   font: 615 14px/1 var(--sans);
   letter-spacing: -0.01em;
 }
@@ -300,6 +297,19 @@ html[data-tv-app] .cmg-shell .experience-header .top-actions.tv-personal [data-t
   padding-inline: 15px;
   &:hover {
     background: light-dark(#0e5228, var(--tv-green-hover));
+  }
+}
+@media (max-width: 375px) {
+  html[data-tv-app]
+    .cmg-shell
+    .experience-header
+    .top-actions.tv-personal
+    :is([data-tv-tool='login'], [data-tv-tool='register']) {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+  .cmg-shell .experience-header #current-game {
+    gap: 3px;
   }
 }
 .cmg-shell .top-actions.tv-personal [data-tv-tool='wallet'] strong {
@@ -350,7 +360,8 @@ html[data-tv-navigation] {
   color: light-dark(#344039, #e0e1df);
   font: 500 14px/1 var(--sans);
   white-space: nowrap;
-  padding: 8px;
+  padding: 0 10px;
+  height: var(--action-size);
 }
 .cmg-shell .top-actions .tv-invite .icon {
   width: 17px;
