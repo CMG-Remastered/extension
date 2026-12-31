@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Ladder match rosters show the full calling card without a second dark overlay. Long gamertags get extra contrast where they cross the artwork.
+
 ## 0.43.13 — Chrome Web Store and GitHub
 
 - Quick Search filters games, teams and pages on your device. To search CMG for a player, type @ and a name, then press Enter. You can also choose Players and click Search CMG players.

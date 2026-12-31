@@ -284,9 +284,6 @@ html[data-tv-view='native']
   & .team-table .roster-row {
     --team-panel: light-dark(var(--tv-roster-light), #202120);
     background-color: var(--team-panel);
-    background-size: cover !important;
-    background-position: center;
-    background-repeat: no-repeat;
     height: calc(100cqw * 72 / 1255 + 1px);
   }
   & .team-table .roster-row td {
@@ -306,29 +303,84 @@ html[data-tv-view='native']
     background: light-dark(var(--tv-roster-hover-light), #282a28) !important;
   }
   & .team-table .roster-row[style*='url('] {
-    /* Use the same dark backing as Arena, even while the image loads. */
+    position: relative;
+    isolation: isolate;
     color-scheme: dark;
     --tv-muted: #e8eeeb;
-    --row-shade: #111714b8;
     --tv-social-filter: none;
-    &:is(:hover, :focus-within) {
-      --row-shade: #18201db0;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    /* CMG can supply a shade before the image. Paint only the artwork
+       and use one continuous gradient across all eight columns. */
+    &[style*='linear-gradient(' i] {
+      background-size:
+        0 0,
+        contain !important;
+    }
+    /* A pseudo-element on the row itself would create an extra column. */
+    & td:first-child {
+      position: static;
+    }
+    & td:first-child::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(90deg, #080c0f40, #080c0fb8 6% 23%, #080c0fa8 43% 88%, #080c0f60);
+    }
+    & .member-gamertag {
+      color: #fff;
+      text-shadow:
+        0 1px 2px #000,
+        0 0 4px #0009;
+    }
+    @container brief (width >= 1160px) {
+      /* Open the space between the gamertag and skill level. */
+      & td:first-child::before {
+        background: linear-gradient(
+          90deg,
+          #080c0f40,
+          #080c0fba 6% 18%,
+          #080c0fa8 28%,
+          #080c0f22 38%,
+          #080c0fa8 44% 86%,
+          #080c0f52
+        );
+      }
+      /* Extend the shade only as far as a long tag reaches into the gap. */
+      & .member-gamertag {
+        width: fit-content;
+        position: relative;
+        &::before {
+          content: '';
+          position: absolute;
+          inset: -16px -3cqw -16px 0;
+          background: radial-gradient(ellipse 9cqw 50% at 17cqw 50%, #080c0fb8 40%, transparent);
+          mask-image: linear-gradient(to left, transparent, #000 3cqw);
+          z-index: -1;
+          pointer-events: none;
+        }
+      }
     }
     & .elo-skill-level[style],
     & img[src*='/actia-svg.svg'] {
       filter: none;
     }
     & td {
-      background: var(--row-shade) !important;
+      background: transparent !important;
+      text-shadow: 0 1px 3px #000c;
     }
-    & td:first-child {
-      background: linear-gradient(90deg, transparent, var(--row-shade) 56px) !important;
+    &:is(:hover, :focus-within) td {
+      background: #ffffff09 !important;
     }
     & .circle {
       box-shadow: 0 0 0 2px var(--team-panel);
     }
     & .elo-skill-level-block {
       background: var(--team-panel);
+      text-shadow: none;
       border-radius: 2px;
       box-shadow: 0 0 0 4px var(--team-panel);
     }
