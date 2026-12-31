@@ -23,7 +23,6 @@ function openHome(board, navigation) {
       slot.checkVisibility({ visibilityProperty: true }),
     )
   }
-  if (board && needsNativeLayout()) return 'native'
   const origin = location.origin
   const routes = [
     '/cmg-arena',
@@ -34,6 +33,7 @@ function openHome(board, navigation) {
     '/articles',
     '/faq',
     '/free-tournaments',
+    '/switcharoo',
     '/throwbacks',
     '/elite',
     '/contact',
@@ -456,9 +456,9 @@ function openHome(board, navigation) {
     const players = [...members.values()].sort((a, b) => quality(a) - quality(b)).slice(0, 10)
     post({ playerResults: { key, players, failed } })
   }
-  // Home is a separate extension document. Leave the actual CMG slots
-  // and all their children in place. The frame reserves space after the
-  // game and shortcuts and reports the visible part as the user scrolls.
+  // Home and competition listings share the same frame. Leave the actual
+  // CMG slots and all their children in place. The frame reserves space
+  // in the scrollable content and reports its visible part as users scroll.
   const inline = new Set()
   const positionedStyles = new WeakMap()
   let lastSizes = '',
@@ -555,8 +555,7 @@ function openHome(board, navigation) {
   function yieldToPlacement() {
     if (!dialog.isConnected) return
     if (navigation) fitNavigation()
-    else if (!board) fitHome()
-    else if (needsNativeLayout()) cleanup()
+    else fitHome()
   }
   const watched = navigation ? playerSlots : placements
   const tracked = new Set()
@@ -619,7 +618,6 @@ function openHome(board, navigation) {
       document.addEventListener('click', findFromStandings)
     } else {
       if (needsNativeLayout()) {
-        if (board) return cleanup()
         dialog.show()
         fitHome()
       } else dialog.showModal()
@@ -664,7 +662,7 @@ function openHome(board, navigation) {
       homeParty.sync(event.data.watchParty)
     } else if (event.data?.playerSearch && dialog.open && samePage()) {
       findPlayers(event.data.playerSearch)
-    } else if (!navigation && !board && event.data?.homeSlotLayout) {
+    } else if (!navigation && event.data?.homeSlotLayout) {
       positionSlots(event.data.homeSlotLayout)
     } else if (navigation && event.data?.layout) {
       layout(event.data.layout)
