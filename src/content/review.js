@@ -86,8 +86,8 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
   const baseCount = details.childElementCount
   let previousTooltip
   function refresh(matches) {
-    const start = matches.get(fields.id)?.fields.start
-    if (start && countdown.dataset.start !== start) setBriefingStart(countdown, start)
+    const current = matches.get(fields.id)?.fields
+    if (current && countdown.dataset.start !== current.start) setBriefingStart(countdown, current)
     // Only use rules destinations supplied by this listing. Keep the review
     // open in its original tab while the player reads the full rules.
     const source = [...row.querySelectorAll('a[href]')].find(
@@ -287,8 +287,8 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
   return { valid, dismiss, refresh }
 }
 
-function setBriefingStart(element, start) {
-  const duration = offerCountdown(start)
+function setBriefingStart(element, { start, countdown }) {
+  const duration = countdown?.label
   const available = /^available now$/i.test(start)
   element.dataset.start = start
   element.classList.toggle('countdown', !!duration)
@@ -300,6 +300,7 @@ function setBriefingStart(element, start) {
       ? 'Status'
       : 'Start time'
   element.querySelector('strong').textContent = duration || start
+  element.querySelector('small').textContent = countdown?.local ? '(' + countdown.local + ')' : ''
 }
 
 // Shadow content shares the row's grid with the original CMG actions.
@@ -321,7 +322,7 @@ function matchBriefing(fields) {
     </header>
     <div class="entry">
       <div class="cost"><span></span> <strong></strong></div>
-      <div class="start"><span></span> <strong></strong></div>
+      <div class="start"><span></span> <div class="when"><strong></strong> <small title="Estimated start in your local time"></small></div></div>
     </div>
     <section class="rules">
       <h3>Match rules</h3>
@@ -356,7 +357,7 @@ function matchBriefing(fields) {
   set('.cost strong', xp ? 'Free' : fields.entry)
   if (xp) root.querySelector('.cost').classList.add('free')
   else root.querySelector('.cost').title = 'CMG handles payment.'
-  setBriefingStart(root.querySelector('.start'), fields.start)
+  setBriefingStart(root.querySelector('.start'), fields)
   set('.support', fields.support)
   set('.platform dd', currentListing.platform)
   set('.skill dd', fields.skill)

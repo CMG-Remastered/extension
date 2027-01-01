@@ -225,6 +225,9 @@ dd {
 .entry > div {
   container-type: inline-size;
 }
+.entry:has(.countdown) {
+  grid-template-columns: 0.8fr 1.2fr;
+}
 .start {
   display: grid;
   grid-template-rows: auto 1fr;
@@ -237,15 +240,32 @@ dd {
 }
 .entry strong {
   display: block;
-  margin-top: 4px;
   font: 600 min(40px, 36cqi)/1.05 var(--display);
 }
-.countdown strong {
-  font-size: min(40px, 31cqi);
+.cost strong,
+.when {
+  margin-top: 4px;
+}
+.when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  align-items: baseline;
+}
+.when small {
+  color: var(--tv-muted);
+  font-size: clamp(12px, 9.5cqi, 14px);
+  white-space: nowrap;
+}
+.when small:empty {
+  display: none;
+}
+.start.countdown strong {
+  font-size: min(32px, 19cqi);
   color: var(--tv-accent);
 }
 .start.compact strong {
-  font-size: min(30px, 21cqi);
+  font-size: min(24px, 17cqi);
 }
 .start.available strong {
   font-size: min(28px, 19cqi);
@@ -259,6 +279,12 @@ dd {
 }
 
 @media (max-width: 830px) {
+  .cost {
+    padding-right: 6px;
+  }
+  .start {
+    padding-left: 12px;
+  }
   .format {
     gap: 8px 12px;
     font-size: 13px;

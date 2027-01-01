@@ -27,7 +27,12 @@ test('match details fit both themes and keep the live rules, countdown and nativ
   await review.waitFor()
   // The original row also contains a clipped copy of the countdown.
   const brief = review.locator('[data-tv-brief]')
-  await brief.getByText('Starts in 36 sec', { exact: true }).waitFor()
+  await brief.getByText('36 sec', { exact: true }).waitFor()
+  assert.equal(await brief.locator('.start span').textContent(), 'Starts in')
+  const clock = brief.locator('.start small')
+  const estimate = await clock.textContent()
+  assert.ok(await clock.isVisible())
+  assert.equal(await board.locator('.available small').textContent(), estimate)
   const title = brief.getByRole('heading', { name: 'Search and Destroy', exact: true })
   assert.equal(await title.textContent(), 'Search & Destroy')
   assert.ok(await brief.locator('.format').getByText('Live Support').isVisible())
@@ -40,8 +45,10 @@ test('match details fit both themes and keep the live rules, countdown and nativ
     ),
   )
   await page.locator('.start-time').evaluate(el => (el.textContent = 'Starts in 0:35'))
-  await brief.getByText('Starts in 35 sec', { exact: true }).waitFor()
+  await brief.getByText('35 sec', { exact: true }).waitFor()
   await board.getByText('Starts in 35 sec', { exact: true }).waitFor()
+  const updated = await board.locator('.available small').textContent()
+  assert.equal(await clock.textContent(), updated)
 
   const accept = review.getByRole('button', { name: /^Accept/ })
   assert.ok(await accept.evaluate((el, original) => el === original, original))
@@ -55,6 +62,19 @@ test('match details fit both themes and keep the live rules, countdown and nativ
           el => el.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(el).lineHeight)),
         ),
         `The mode title should fit on one line at ${width}px`,
+      )
+      assert.ok(
+        await clock.evaluate(el => {
+          const duration = el.previousElementSibling
+          const label = el.closest('.entry').querySelector('.cost span')
+          return (
+            parseFloat(getComputedStyle(el).fontSize) <
+              parseFloat(getComputedStyle(duration).fontSize) &&
+            el.getBoundingClientRect().left >= duration.getBoundingClientRect().right &&
+            label.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(label).lineHeight))
+          )
+        }),
+        `The estimate should fit beside the countdown and the fee label should stay on one line at ${width}px`,
       )
       for (const text of ['Snipers', 'Allowed', 'Map veto', 'Enabled']) {
         assert.ok(await brief.getByText(text, { exact: true }).isVisible(), text)
@@ -80,12 +100,14 @@ test('match details fit both themes and keep the live rules, countdown and nativ
   await review.waitFor({ state: 'hidden' })
   await open.click()
   await review.waitFor()
+  await clock.hover()
+  assert.equal(await clock.textContent(), updated)
   await page.mouse.click(2, 2)
   await review.waitFor({ state: 'hidden' })
   await open.click({ trial: true })
 })
 
-test('timed XP offers show free entry and use only the precision CMG supplies', async t => {
+test('timed XP offers pair free entry with the estimated local start on both surfaces', async t => {
   const page = await openFixture(
     t,
     path.replace('/cash-matches/', '/ladder/'),
@@ -94,12 +116,28 @@ test('timed XP offers show free entry and use only the precision CMG supplies', 
   await page.setViewportSize({ width: 320, height: 640 })
   const board = page.frameLocator('dialog[data-team-view-home] iframe')
   await board.getByText('Starts in 5 min', { exact: true }).waitFor()
+  const estimate = await board.locator('.available small').textContent()
+  // The initial offer may load on either side of a minute boundary.
+  assert.ok(
+    await page.evaluate(
+      clock =>
+        [performance.timeOrigin, Date.now()].some(now => {
+          const local = new Date(now + 5 * 60000).toLocaleTimeString(undefined, {
+            hour: 'numeric',
+            minute: '2-digit',
+          })
+          return clock === '(' + local + ')'
+        }),
+      estimate,
+    ),
+  )
   assert.equal(await board.locator('.match-offer-reward strong').textContent(), 'Free')
   await board.getByRole('button', { name: /View match.*Free XP match/ }).click()
   const brief = page.locator('[data-tv-review]:popover-open [data-tv-brief]')
   await brief.getByText('XP Matches', { exact: true }).waitFor()
   assert.equal(await brief.locator('.cost strong').textContent(), 'Free')
   assert.equal(await brief.locator('.start strong').textContent(), '5 min')
+  assert.equal(await brief.locator('.start small').textContent(), estimate)
   for (const [native, shown] of [
     ['12:59:59', '12h 59m 59s'],
     ['12:59', '12m 59s'],
@@ -110,8 +148,12 @@ test('timed XP offers show free entry and use only the precision CMG supplies', 
     await page
       .locator('.start-time')
       .evaluate((el, time) => (el.textContent = 'Starts in ' + time), native)
-    await brief.getByText('Starts in ' + shown, { exact: true }).waitFor()
+    await brief.getByText(shown, { exact: true }).waitFor()
     await board.getByText('Starts in ' + shown, { exact: true }).waitFor()
+    const clock = brief.locator('.start small')
+    assert.equal(await clock.isVisible(), native !== '0:00')
+    assert.equal(await clock.textContent(), await board.locator('.available small').textContent())
+    if (native === '12:59:59') assert.notEqual(await clock.textContent(), estimate)
     assert.ok(
       await brief
         .locator('.start strong')
@@ -127,6 +169,8 @@ test('a scheduled time of day remains a clock on the card and in match details',
   await board.locator('.match-offer-actions button').click()
   const brief = page.locator('[data-tv-review]:popover-open [data-tv-brief]')
   await brief.getByText('Start time 7:30 PM', { exact: true }).waitFor()
+  assert.ok(await brief.locator('.start small').isHidden())
+  assert.ok(await board.locator('.available small').isHidden())
 })
 
 test('an XP offer keeps long terms readable and disabled acceptance intact', async t => {
@@ -153,6 +197,8 @@ test('an XP offer keeps long terms readable and disabled acceptance intact', asy
   await brief.getByText('Available now', { exact: true }).waitFor()
   assert.ok(await brief.getByText('OnlyPlayersRankedGoldOrPlatinumThisSeason').isVisible())
   assert.equal(await brief.locator('.start span').textContent(), 'Status')
+  assert.ok(await brief.locator('.start small').isHidden())
+  assert.ok(await board.locator('.available small').isHidden())
   assert.equal(await brief.locator('.cost strong').textContent(), 'Free')
   assert.ok(await brief.locator('.format').getByText('Tickets').isVisible())
   assert.ok(await brief.getByRole('link', { name: 'Full rules' }).isVisible())
