@@ -355,8 +355,12 @@ function matchBriefing(fields) {
   )
   set('.cost span', xp ? 'Entry' : 'Entry fee')
   set('.cost strong', xp ? 'Free' : fields.entry)
-  if (xp) root.querySelector('.cost').classList.add('free')
-  else root.querySelector('.cost').title = 'CMG handles payment.'
+  const cost = root.querySelector('.cost')
+  if (xp) cost.classList.add('free')
+  else {
+    cost.title = 'CMG handles payment.'
+    if (fields.entry.length > 6) cost.classList.add('long')
+  }
   setBriefingStart(root.querySelector('.start'), fields)
   set('.support', fields.support)
   set('.platform dd', currentListing.platform)

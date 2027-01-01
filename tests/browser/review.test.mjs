@@ -17,7 +17,7 @@ const offer = `<!doctype html><main class="live-wager-block">
 </main>`
 
 test('match details fit both themes and keep the live rules, countdown and native action', async t => {
-  const page = await openFixture(t, path, offer)
+  const page = await openFixture(t, path, offer.replace('$5.00', '$1,000.00'))
   const board = page.frameLocator('dialog[data-team-view-home] iframe')
   const open = board.locator('.match-offer-actions button')
   await board.getByText('Starts in 36 sec', { exact: true }).waitFor()
@@ -38,7 +38,7 @@ test('match details fit both themes and keep the live rules, countdown and nativ
   assert.ok(await brief.locator('.format').getByText('Live Support').isVisible())
   assert.equal(await review.getByRole('button', { name: /Back to matches/ }).count(), 0)
   assert.equal(await brief.getByText('Best of 3', { exact: true }).count(), 1)
-  assert.ok(await brief.getByText('$5.00', { exact: true }).isVisible())
+  assert.ok(await brief.getByText('$1,000.00', { exact: true }).isVisible())
   assert.ok(
     await review.evaluate(el =>
       getComputedStyle(el).getPropertyValue('--tv-match-art').includes('data:image/webp'),
@@ -66,15 +66,17 @@ test('match details fit both themes and keep the live rules, countdown and nativ
       assert.ok(
         await clock.evaluate(el => {
           const duration = el.previousElementSibling
-          const label = el.closest('.entry').querySelector('.cost span')
+          const cost = el.closest('.entry').querySelector('.cost')
           return (
             parseFloat(getComputedStyle(el).fontSize) <
               parseFloat(getComputedStyle(duration).fontSize) &&
             el.getBoundingClientRect().left >= duration.getBoundingClientRect().right &&
-            label.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(label).lineHeight))
+            [...cost.children].every(
+              part => part.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(part).lineHeight)),
+            )
           )
         }),
-        `The estimate should fit beside the countdown and the fee label should stay on one line at ${width}px`,
+        `The estimate should fit beside the countdown and the fee should stay on one line at ${width}px`,
       )
       for (const text of ['Snipers', 'Allowed', 'Map veto', 'Enabled']) {
         assert.ok(await brief.getByText(text, { exact: true }).isVisible(), text)

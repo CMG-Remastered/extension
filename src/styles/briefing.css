@@ -242,6 +242,9 @@ dd {
   display: block;
   font: 600 min(40px, 36cqi)/1.05 var(--display);
 }
+.cost.long strong {
+  font-size: min(32px, 27cqi);
+}
 .cost strong,
 .when {
   margin-top: 4px;
