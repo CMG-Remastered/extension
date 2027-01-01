@@ -291,6 +291,7 @@ function tvOpenPanel(shell, kind, release, openDisplay) {
     timer
   let portrait, card, cardHeader, cardOwner
   const announcements = panel === chat ? tvChatOffers(chat) : null
+  const friends = panel === chat ? tvChatFriends(chat, temporary, capture) : null
   const annotations = []
   const ready = () =>
     panel === notice ||
@@ -310,6 +311,7 @@ function tvOpenPanel(shell, kind, release, openDisplay) {
     restoreChatNames()
     for (const row of chatEvents.values()) row.remove()
     announcements?.dispose()
+    friends?.dispose()
     close.remove()
     portrait?.remove()
     card?.remove()
@@ -707,6 +709,7 @@ function tvOpenPanel(shell, kind, release, openDisplay) {
     }
     if (panel === chat) {
       announcements.sync()
+      friends.sync()
       matchPreviews()
       chatControls()
       const expanded = chat.querySelector('.chat-window:not(.chat-panel-closed,.minimized-window)')
@@ -804,6 +807,7 @@ function tvOpenPanel(shell, kind, release, openDisplay) {
   document.addEventListener(
     'click',
     e => {
+      if (friends?.blockOutsideClick(e)) return
       if (document.querySelector('dialog[open]:not([data-team-view-home],[data-tv-mast])')) return
       const rect = panel.getBoundingClientRect()
       const outside =
@@ -842,6 +846,7 @@ function tvOpenPanel(shell, kind, release, openDisplay) {
   document.addEventListener(
     'keydown',
     e => {
+      if (friends?.handleKey(e)) return
       if (document.querySelector('dialog[open]:not([data-team-view-home],[data-tv-mast])')) return
       if (panel === drawer && panel.contains(e.target)) {
         if (
@@ -886,7 +891,7 @@ function tvOpenPanel(shell, kind, release, openDisplay) {
         (e.key === 'Enter' || e.key === ' ') &&
         panel.contains(e.target) &&
         (e.target.matches?.(
-          '.chat-window-header .close-chat-window[role=button],[data-tv-chat-link],.chat-notification-close[role=button],div.chat-accordion-menu[role=button],div.chat-lobby-list-item[role=button],div.chat-menu-button[role=button],.chat-menu-options > div[role=button]',
+          '.chat-window-header .close-chat-window[role=button],[data-tv-chat-link],.chat-notification-close[role=button],div.chat-accordion-menu[role=button],div.chat-lobby-list-item[role=button],div.chat-menu-button[role=button],.chat-menu-options > div[role=button],.accepted-friend span.friend-name[role=button]',
         ) ||
           (e.target.matches?.('[role=button]:not(button,a,input)') &&
             composerActions.some(([selector]) => e.target.matches(selector))))

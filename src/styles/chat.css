@@ -549,7 +549,7 @@
     & .chat-panel-content > .chat-accordion:nth-child(4) {
       --chat-icon: url('tv-icon:clock');
     }
-    & .chat-panel-content > .chat-accordion:nth-child(5) {
+    & .chat-accordion:has(> .chat-accordion-content > .friends-list-container) {
       --chat-icon: url('tv-icon:people');
     }
     & .chat-accordion-menu.friend-requests-menu {

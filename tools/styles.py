@@ -14,6 +14,7 @@ CONTROLS = (
     "account",
     "notifications",
     "chat",
+    "chat-friends",
     "promotions",
     "dialogs",
     "announcements",

@@ -1,0 +1,299 @@
+#chat-component[data-tv-panel='chat']:popover-open .chat-panel.is-opened {
+  & .friends-list-container {
+    padding: 10px;
+    & .information-text {
+      display: block;
+      padding: 16px 4px 6px;
+    }
+  }
+  & .friends-list-container .add-friend {
+    display: flex;
+    gap: 4px;
+    background: var(--tv-panel);
+    border: 1px solid var(--tv-control-line);
+    border-radius: 9px;
+    padding: 3px;
+    &:has(input:focus) {
+      border-color: transparent;
+      box-shadow: var(--tv-field-ring);
+    }
+    & input {
+      flex: 1;
+      min-width: 0;
+      padding: 0 9px;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      outline: none !important;
+      font: 470 15px/1.4 var(--chat-text);
+      color: var(--tv-ink);
+      caret-color: var(--chat-accent);
+    }
+    & button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: auto;
+      min-height: 38px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 6px;
+      font: 610 14px/1.3 var(--chat-text);
+      background: var(--tv-selected);
+      color: var(--chat-accent);
+      cursor: pointer;
+      & img {
+        display: none;
+      }
+      &::before {
+        content: '';
+        width: 18px;
+        height: 18px;
+        background: currentColor;
+        mask: url('tv-icon:invite') center/contain no-repeat;
+      }
+      &::after {
+        content: 'Add';
+      }
+    }
+    & input:not(:placeholder-shown) + button,
+    & button:is(:hover, :focus-visible) {
+      background: var(--chat-accent);
+      color: var(--tv-on-accent);
+    }
+  }
+  & .second-level-friendlist-item {
+    display: flex;
+    flex-direction: column;
+    margin: 8px -4px -4px;
+  }
+  & .chat-preview-friend:is(.accepted-friend, .pending-friend, .friend-awaiting-acceptance) {
+    --friend-surface: light-dark(#f4f7f5, #1d1d1d);
+    display: grid;
+    box-sizing: border-box;
+    align-items: center;
+    column-gap: 12px;
+    padding: 10px 8px;
+    background: var(--friend-surface);
+    border: 0;
+    border-radius: 8px;
+    color: var(--tv-ink);
+    font: 480 14px/1.45 var(--chat-text);
+    text-align: left;
+    cursor: auto;
+    &.accepted-friend {
+      cursor: pointer;
+      grid-template-rows: auto auto;
+      &:is(:hover, :focus-within, .active-chat-list-item) {
+        --friend-surface: light-dark(#e5ede7, #2c2f2d);
+      }
+    }
+    &:is(.accepted-friend, .pending-friend) {
+      grid-template-columns: 40px minmax(0, 1fr) auto;
+    }
+    & .chat-preview-image {
+      position: relative;
+      grid-area: 1 / 1 / -1;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      background: light-dark(#e0e8e2, #383b39);
+      border-radius: 50%;
+      &:not(:has(img[src][data-tv-missing='false']))::before {
+        content: '';
+        position: absolute;
+        inset: 9px;
+        background: var(--chat-muted);
+        mask: url('tv-icon:account') center/contain no-repeat;
+      }
+      & img.friend-image {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        object-fit: cover;
+        &[data-tv-missing='true'],
+        &:not([src]) {
+          visibility: hidden;
+        }
+      }
+      & .availability-icon-container {
+        display: grid;
+        position: absolute;
+        inset: auto 0 0 auto;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px var(--friend-surface);
+      }
+      & .availability-icon {
+        width: 10px;
+        height: 10px;
+        box-sizing: border-box;
+        background: var(--friend-surface);
+        border: 2px solid light-dark(#77837c, #989e99);
+        border-radius: 50%;
+        &.availability-icon-online {
+          background: light-dark(#15813e, var(--tv-green));
+          border: 0;
+        }
+      }
+    }
+    & .chat-preview-info {
+      display: contents;
+    }
+    & .friend-name {
+      grid-area: 1 / 2;
+      justify-self: start;
+      max-width: 100%;
+      font: 600 16px/21px var(--chat-text);
+      color: var(--tv-ink);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      border-radius: 3px;
+    }
+    &.accepted-friend .friend-name {
+      align-self: end;
+    }
+    & .availability-description-container {
+      grid-area: 2 / 2;
+      align-self: start;
+    }
+    & .availability-description {
+      float: none;
+      text-align: left;
+      text-transform: none;
+      font: 480 13px/18px var(--chat-text);
+      color: var(--chat-muted);
+      overflow-wrap: anywhere;
+      &::first-letter {
+        text-transform: uppercase;
+      }
+      &[data-tv-elapsed='true']::after {
+        content: '\00a0 ago';
+      }
+    }
+    &.availability-container-online .availability-description {
+      color: var(--chat-accent);
+      font-weight: 550;
+    }
+    & .remove-friend-icon:has(+ .tv-friend-tools) {
+      display: none;
+    }
+    & .tv-friend-tools {
+      grid-area: 1 / 3 / -1;
+    }
+    & :is(.tv-friend-tools button, .invitation-action-button) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      min-height: 40px;
+      padding: 0 12px;
+      margin: 0;
+      border: 0;
+      border-radius: 7px;
+      color: var(--tv-ink);
+      background: transparent;
+      font: 575 14px/1.4 var(--chat-text);
+      cursor: pointer;
+      &:is(:hover, :focus-visible) {
+        background: var(--tv-menu-hover);
+      }
+    }
+    &.accepted-friend .tv-friend-tools > button {
+      width: 40px;
+      padding: 0;
+      color: var(--chat-muted);
+      &::before {
+        content: '';
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow:
+          -6px 0,
+          6px 0;
+      }
+      &:is(:hover, :focus-visible, :has(+ :popover-open)) {
+        background: light-dark(#ffffffc9, #ffffff12);
+        color: var(--tv-ink);
+      }
+    }
+    & .tv-friend-options {
+      position: fixed;
+      inset: auto;
+      position-area: bottom span-left;
+      position-try-fallbacks: flip-block;
+      position-visibility: anchors-visible;
+      justify-self: end;
+      margin: 4px 0;
+      padding: 4px;
+      border: var(--tv-border);
+      border-radius: 10px;
+      background: var(--tv-menu);
+      box-shadow: var(--tv-menu-shadow);
+      & button {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 10px;
+        outline-offset: -2px !important;
+        &::before {
+          content: '';
+          width: 18px;
+          height: 18px;
+          background: currentColor;
+          mask: url('tv-icon:chat') center/contain no-repeat;
+        }
+        &:last-child {
+          color: var(--tv-negative);
+          &::before {
+            mask-image: url('tv-icon:unfriend');
+          }
+        }
+      }
+    }
+    &.pending-friend {
+      grid-template-rows: auto;
+      padding-inline: 14px;
+    }
+    &.friend-awaiting-acceptance {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 10px 14px 14px;
+      & .awaiting-acceptance-invitation-image {
+        display: none;
+      }
+      & .invitation-content {
+        grid-column: 1 / -1;
+        padding: 0;
+        color: var(--chat-muted);
+        overflow-wrap: anywhere;
+        & a {
+          color: var(--tv-ink);
+        }
+      }
+      & .invitation-action-button:has(img:is([alt='accept' i], [alt='decline' i])) {
+        background: var(--tv-panel);
+        border: 1px solid var(--tv-control-line);
+        & img {
+          display: none;
+        }
+        &::after {
+          content: 'Decline';
+        }
+        &:has([alt='accept' i]) {
+          background: var(--tv-selected);
+          color: var(--chat-accent);
+          border-color: transparent;
+          &::after {
+            content: 'Accept';
+          }
+        }
+        &:is(:hover, :focus-visible) {
+          border-color: currentColor;
+        }
+      }
+    }
+  }
+}
