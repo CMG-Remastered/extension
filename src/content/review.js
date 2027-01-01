@@ -66,13 +66,9 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
   exit.type = 'button'
   exit.dataset.tvClose = ''
   exit.setAttribute('aria-label', 'Close match details')
-  exit.textContent = '×'
+  exit.title = 'Back to matches'
   const events = new AbortController()
   const destination = accept.closest('a[href]')?.href
-  const back = document.createElement('button')
-  back.type = 'button'
-  back.dataset.tvBack = ''
-  back.textContent = '←   Back to matches'
   const valid = matches =>
     matches.get(fields.id)?.row === row &&
     row.contains(accept) &&
@@ -84,14 +80,15 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
   // pointer exit. Collapse the tooltip again when the review closes.
   const icon = responsive && info?.querySelector('i[mi-name=info]')
   const hovered = icon && !info.querySelector('.wager-tooltip')
-  const details = sheet.shadowRoot.querySelector('dl')
+  const overview = sheet.shadowRoot.querySelector('.rules')
+  const topics = overview.querySelector('.topics')
+  const gameplay = topics.querySelector('.gameplay dl')
+  const additional = topics.querySelector('.additional')
   const countdown = sheet.shadowRoot.querySelector('.start')
-  const overview = details.parentElement
-  const baseCount = details.childElementCount
   let previousTooltip
   function refresh(matches) {
-    const start = matches.get(fields.id)?.fields.start
-    if (start && countdown.textContent !== start) countdown.textContent = start
+    const current = matches.get(fields.id)?.fields
+    if (current && countdown.dataset.start !== current.start) setBriefingStart(countdown, current)
     // Only use rules destinations supplied by this listing. Keep the review
     // open in its original tab while the player reads the full rules.
     const source = [...row.querySelectorAll('a[href]')].find(
@@ -114,13 +111,19 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
     } else if (!source && tooltip) existing?.remove()
     if (!tooltip || previousTooltip === tooltip.innerHTML) return
     previousTooltip = tooltip.innerHTML
-    while (details.childElementCount > baseCount) details.lastElementChild.remove()
+    gameplay.replaceChildren()
+    additional.replaceChildren()
     for (const note of overview.querySelectorAll('p')) note.remove()
-    let complete = !info.querySelector(
+    // The briefing already exposes this exact rules destination. Retain
+    // native Info whenever the tooltip contains anything else interactive.
+    const mirrored = source?.parentElement === tooltip && !source.childElementCount ? source : null
+    const actions = info.querySelectorAll(
       'a,button,input,select,textarea,[role=button],img,svg,[tabindex]',
     )
+    let complete = [...actions].every(action => action === mirrored)
+    let ruleCount = 0
     for (const rule of tooltip.childNodes) {
-      if (rule.nodeType === Node.COMMENT_NODE) continue
+      if (rule.nodeType === Node.COMMENT_NODE || rule === mirrored) continue
       const value = rule.textContent.trim()
       if (!value) continue
       const split = value.indexOf(':')
@@ -134,15 +137,29 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
         if (rule !== source) {
           const note = document.createElement('p')
           note.textContent = value
-          details.before(note)
+          topics.before(note)
         }
         continue
       }
-      const pair = details.appendChild(document.createElement('div'))
-      pair.appendChild(document.createElement('dt')).textContent = value.slice(0, split).trim()
-      pair.appendChild(document.createElement('dd')).textContent = value.slice(split + 1).trim()
+      const pair = document.createElement('div')
+      const label = value.slice(0, split).trim()
+      const setting = value.slice(split + 1).trim()
+      if (/^snipers?$/i.test(label)) pair.className = 'snipers'
+      else if (/^map veto$/i.test(label)) pair.className = 'veto'
+      // Narrow screens flatten the groups back into CMG's original order.
+      pair.style.order = ++ruleCount
+      pair.appendChild(document.createElement('dt')).textContent = label
+      pair.append(' ')
+      const description = pair.appendChild(document.createElement('dd'))
+      description.textContent = setting
+      if (pair.className) {
+        if (/^(allowed|not allowed|enabled|disabled|banned)$/i.test(setting)) {
+          description.className = 'status'
+        }
+        gameplay.append(pair)
+      } else additional.append(pair)
     }
-    info.toggleAttribute('data-tv-summarized', complete && details.childElementCount > baseCount)
+    info.toggleAttribute('data-tv-summarized', complete && ruleCount > 0)
   }
   let finished = false
   function dismiss(restore = true) {
@@ -154,7 +171,6 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
     if (row.matches(':popover-open')) row.hidePopover()
     sheet.remove()
     exit.remove()
-    back.remove()
     row.removeAttribute('popover')
     row.removeAttribute('data-tv-review')
     for (const el of marked) el.removeAttribute('data-tv-slot')
@@ -174,10 +190,10 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
   // A modal makes every native control outside it inert. Retain the frame,
   // including its filters and scroll position, while reviewing the real row.
   if (shell.matches(':modal')) shell.close()
-  shell.dataset.tvBehind = ''
+  shell.dataset.tvBehind = 'review'
   if (!shell.open) shell.show()
-  // The backdrop already catches pointer events. Changing inert on a
-  // cross-process frame can swallow the first click after Escape in Brave.
+  // Changing inert on a cross-process frame can swallow the first click
+  // after Escape in Brave. Block pointer events on the iframe with CSS.
   // Keep the frame mounted, outside the tab order and accessibility tree.
   frame.tabIndex = -1
   row.dataset.tvReview = ''
@@ -203,7 +219,7 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
   }
   row.setAttribute('popover', 'manual')
   accept.dataset.tvAccept = ''
-  row.append(sheet, exit, back)
+  row.append(sheet, exit)
   try {
     row.showPopover()
   } catch {
@@ -227,12 +243,17 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
         event.stopImmediatePropagation()
         dismiss()
       } else if (event.key === 'Tab') {
-        const items = [...row.querySelectorAll(controls)].filter(
-          el => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length,
-        )
+        // The rules link is inside the open shadow root. Keep its place
+        // in the tab order even when CMG disables the Accept button.
+        const items = [...row.querySelectorAll(controls + ',[data-tv-brief]')]
+          .map(el => (el === sheet ? overview.querySelector('a[href]') : el))
+          .filter(
+            el => el && el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length,
+          )
+        const focused = sheet.shadowRoot.activeElement || event.target
         if (
-          (event.shiftKey && event.target === items[0]) ||
-          (!event.shiftKey && event.target === items.at(-1))
+          (event.shiftKey && focused === items[0]) ||
+          (!event.shiftKey && focused === items.at(-1))
         ) {
           event.preventDefault()
           items[event.shiftKey ? items.length - 1 : 0]?.focus()
@@ -244,12 +265,7 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
   document.addEventListener(
     'click',
     event => {
-      if (
-        !row.contains(event.target) ||
-        event.target === back ||
-        event.target === exit ||
-        !valid(snapshot())
-      ) {
+      if (!row.contains(event.target) || event.target === exit || !valid(snapshot())) {
         event.preventDefault()
         event.stopImmediatePropagation()
         dismiss()
@@ -285,8 +301,23 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
   return { valid, dismiss, refresh }
 }
 
-// Match the original openMatchListingDetails structure. Grid items share the
-// row's layout with CMG's native actions without moving those controls.
+function setBriefingStart(element, { start, countdown }) {
+  const duration = countdown?.label
+  const available = /^available now$/i.test(start)
+  element.dataset.start = start
+  element.classList.toggle('countdown', !!duration)
+  element.classList.toggle('compact', duration?.length > 7)
+  element.classList.toggle('available', available)
+  element.querySelector('span').textContent = duration
+    ? 'Starts in'
+    : available
+      ? 'Status'
+      : 'Start time'
+  element.querySelector('strong').textContent = duration || start
+  element.querySelector('small').textContent = countdown?.local ? '(' + countdown.local + ')' : ''
+}
+
+// Shadow content shares the row's grid with the original CMG actions.
 function matchBriefing(fields) {
   const host = document.createElement('div')
   host.dataset.tvBrief = ''
@@ -295,100 +326,65 @@ function matchBriefing(fields) {
   css.replaceSync(briefingCSS)
   root.adoptedStyleSheets = [css]
   root.innerHTML = `
-    <style>
-      :host{--sans:"TV Instrument",system-ui,sans-serif;--display:"TV Barlow",sans-serif}
-      *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-      .modal.listing-match-sheet{display:contents;color:#f3f5ef;font:400 16px/1.5 var(--sans);text-align:left}
-      .dialog-header{grid-area:heading;display:flex;align-items:center}
-      .listing-match-identity{grid-area:hero}
-      .listing-briefing-rules :is(dd,dt){overflow-wrap:anywhere}
-      .listing-briefing-rules{grid-area:rules;margin:28px var(--pad) 0}
-      .listing-briefing-entry{grid-area:team;margin:28px var(--pad) 0 0}
-      .entry-team-summary>*{display:block}
-      .match-rules-overview dl{display:grid}
-      .match-rules-overview p{margin:10px 0;overflow-wrap:anywhere}
-      .match-rules-overview a{display:inline-block;padding:12px 0;color:inherit;text-underline-offset:4px;overflow-wrap:anywhere;max-width:100%}
-      .match-rules-overview a:focus-visible{outline:2px solid var(--tv-focus);outline-offset:2px}
-      .match-rules-overview h3{display:flex;justify-content:space-between}
-      .match-rules-overview small{color:#b5b9b1}
-      .match-support-channel{display:flex;align-items:center;gap:8px}
-      /* The site's light selectors cannot cross the briefing's shadow root. */
-      :host-context(html[data-tv-theme=light]) .modal.listing-match-sheet {
-        color:var(--tv-ink);
-        & > .dialog-header{background:var(--tv-panel)!important;border-color:var(--tv-line)}
-        & > .dialog-header h2{color:var(--tv-ink)}
-        & > .dialog-header h2::before{filter:brightness(.16)}
-        & .listing-match-identity{background:var(--tv-soft);border-color:var(--tv-line)}
-        & .listing-match-identity::before{opacity:.12}
-        & :is(.listing-match-context h3,.listing-match-size,.listing-entry-value){color:var(--tv-ink)}
-        & :is(.eyebrow,.listing-match-ladder,.listing-match-context p,.listing-entry-label,.listing-entry-unit,
-              .match-support-channel,.entry-roster-explanation,.match-rules-overview dt,small){color:var(--tv-muted)}
-        & :is(.listing-entry-cost,.listing-briefing-entry,.match-rules-overview dl > div){border-color:var(--tv-line)}
-      }
-      @media(max-width:700px){
-        .modal .listing-briefing-rules{margin-top:16px}
-        .modal .listing-briefing-entry{margin:6px var(--pad) 0;padding-top:14px}
-        .modal.listing-match-sheet .entry-team-summary--briefing>.eyebrow{margin-bottom:4px}
-        .modal.listing-match-sheet .entry-team-summary--briefing>.entry-roster-explanation{margin-top:6px}
-        .modal.listing-match-sheet .match-rules-overview>dl>div{padding:8px 0}
-        .modal .listing-match-identity{padding:16px 20px;gap:12px}
-        .modal.listing-match-sheet .listing-match-context{gap:8px}
-        .modal .listing-entry-cost{padding-top:10px}
-      }
-    </style>
-    <div class="modal experience-dialog listing-match-sheet">
-      <header class="dialog-header"><h2>Match details</h2></header>
-      <div class="listing-match-identity">
-        <header class="listing-match-context">
-          <span class="eyebrow"><span class="game-name"></span><span class="listing-match-ladder"></span></span>
-          <h3></h3>
-          <p><strong class="listing-match-size"></strong><span class="region"></span><span class="series"></span></p>
-        </header>
-        <div class="listing-entry-cost">
-          <div><span class="listing-entry-label"></span><strong class="listing-entry-value"></strong><span class="listing-entry-unit"></span></div>
-          <span class="match-support-channel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v13H9l-5 4zM8 9h8M8 12h5"/></svg><span></span></span>
-        </div>
+    <header class="identity" aria-label="Match details">
+      <div class="competition"><span class="game"></span><span class="ladder"></span></div>
+      <h2></h2>
+      <div class="format">
+        <span class="size"></span><span class="series"></span>
+        <span class="region"></span><span class="support"></span>
       </div>
-      <section class="listing-briefing-rules"><div class="match-rules-overview">
-        <h3>Match rules</h3>
-        <dl><div><dt>Platform</dt><dd class="platform"></dd></div>
-          <div><dt>Skill level</dt><dd class="skill"></dd></div>
-          <div><dt>Series</dt><dd class="format"></dd></div>
-          <div><dt>Start time</dt><dd class="start"></dd></div></dl>
-      </div></section>
-      <aside class="listing-briefing-entry"><div class="entry-team-summary entry-team-summary--briefing">
-        <span class="eyebrow">Your lineup</span><strong></strong>
-        <p class="entry-roster-explanation"></p>
-      </div></aside>
-    </div>`
+    </header>
+    <div class="entry">
+      <div class="cost"><span></span> <strong></strong></div>
+      <div class="start"><span></span> <div class="when"><strong></strong> <small title="Estimated start in your local time"></small></div></div>
+    </div>
+    <section class="rules">
+      <h3>Match rules</h3>
+      <div class="topics">
+        <div class="eligibility">
+          <h4>Who can play</h4>
+          <dl>
+            <div class="platform"><dt>Platform</dt><dd></dd></div>
+            <div class="skill"><dt>Skill level</dt><dd></dd></div>
+          </dl>
+        </div>
+        <div class="gameplay"><h4>Gameplay</h4><dl></dl></div>
+        <dl class="additional"></dl>
+      </div>
+    </section>`
   const set = (selector, text) => {
     root.querySelector(selector).textContent = text
   }
-  const xp = fields.entry === 'XP'
-  set('.game-name', currentListing.name)
-  set('.platform', currentListing.platform)
-  set('.listing-match-ladder', xp ? 'XP Matches' : 'Cash Matches')
-  set('.listing-match-context h3', fields.mode)
-  set('.listing-match-size', fields.size)
+  const xp = currentListing.kind === 'xp'
+  set('.game', currentListing.name)
+  set('.ladder', xp ? 'XP Matches' : 'Cash Matches')
+  const title = root.querySelector('h2')
+  if (/^search (and|&) destroy$/i.test(fields.mode)) {
+    title.setAttribute('aria-label', fields.mode)
+    title.innerHTML = 'Search <span>&amp;</span> Destroy'
+  } else {
+    title.textContent = fields.mode
+    if (fields.mode.length > 28) title.classList.add('long')
+  }
+  set('.size', fields.size)
+  const count = Number(fields.size.split(/v/i)[0])
+  root.querySelector('.size').title = count === 1 ? 'Singles match' : count + ' players per team'
+  set('.series', fields.series)
   set(
     '.region',
     { NA: 'North America', EU: 'Europe', WORLDWIDE: 'Worldwide' }[fields.region] || fields.region,
   )
-  set('.series', fields.series)
-  set('.listing-entry-label', xp ? 'Ladder match' : 'Entry')
-  set('.listing-entry-value', fields.entry)
-  set('.listing-entry-unit', xp ? 'No cash entry' : '')
-  set('.match-support-channel span', fields.support)
-  set('.skill', fields.skill)
-  set('.format', fields.series)
-  set('.start', fields.start)
-  const count = Number(fields.size.split('v')[0])
-  set('.entry-team-summary strong', count === 1 ? 'Singles match' : count + ' players per team')
-  set(
-    '.entry-roster-explanation',
-    xp
-      ? 'Check the match rules before accepting.'
-      : 'Check the rules and entry fee before accepting. CMG handles payment.',
-  )
+  set('.cost span', xp ? 'Entry' : 'Entry fee')
+  set('.cost strong', xp ? 'Free' : fields.entry)
+  const cost = root.querySelector('.cost')
+  if (xp) cost.classList.add('free')
+  else {
+    cost.title = 'CMG handles payment.'
+    if (fields.entry.length > 6) cost.classList.add('long')
+  }
+  setBriefingStart(root.querySelector('.start'), fields)
+  set('.support', fields.support)
+  set('.platform dd', currentListing.platform)
+  set('.skill dd', fields.skill)
   return host
 }

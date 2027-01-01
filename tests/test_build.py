@@ -58,6 +58,33 @@ class ExtensionBuild(unittest.TestCase):
         for name in ("native.css", "review.css", "auth.css", "deposit.css", "cookie-settings.css"):
             self.assertEqual(self.files[name].count(b"data:font/woff2;base64,"), 2, name)
 
+    def test_match_art_is_scoped_to_the_listing_and_game_family(self):
+        games = json.loads(build.read("games.json"))
+        expected = {}
+        for game in games:
+            name = (
+                "match-operator.css"
+                if game["familyId"] == "call-of-duty"
+                else "match-controller.css"
+            )
+            for path, listing in routes.listings_for([game]).items():
+                if listing["kind"] in ("cash", "xp"):
+                    for url in routes.on_cmg(routes.exact(path[1:])):
+                        expected[url] = name
+
+        actual = {}
+        for group in self.groups:
+            for name in group.get("css", []):
+                if b"--tv-match-art:" not in self.files[name]:
+                    continue
+                self.assertIn(
+                    b'[data-tv-review]{--tv-match-art:url("data:image/webp;', self.files[name]
+                )
+                for url in group["matches"]:
+                    self.assertNotIn(url, actual)
+                    actual[url] = name
+        self.assertEqual(actual, expected)
+
     def test_site_access_is_limited_to_cmg(self):
         self.assertEqual(self.manifest["manifest_version"], 3)
         for key in (
