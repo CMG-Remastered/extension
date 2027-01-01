@@ -52,7 +52,7 @@ test('match details fit both themes and keep the live rules, countdown and nativ
 
   const accept = review.getByRole('button', { name: /^Accept/ })
   assert.ok(await accept.evaluate((el, original) => el === original, original))
-  for (const width of [1440, 768, 390, 320]) {
+  for (const width of [1440, 768, 701, 700, 390, 320]) {
     await page.setViewportSize({ width, height: width === 320 ? 640 : 844 })
     for (const theme of ['light', 'dark']) {
       await page.evaluate(value => (document.documentElement.dataset.tvTheme = value), theme)
@@ -81,6 +81,25 @@ test('match details fit both themes and keep the live rules, countdown and nativ
       for (const text of ['Snipers', 'Allowed', 'Map veto', 'Enabled']) {
         assert.ok(await brief.getByText(text, { exact: true }).isVisible(), text)
       }
+      const desktop = width > 700
+      for (const name of ['Who can play', 'Gameplay']) {
+        assert.equal(await brief.getByRole('heading', { name }).isVisible(), desktop)
+      }
+      const entry = await brief.locator('.entry').boundingBox()
+      const rules = await brief.locator('.rules').boundingBox()
+      const action = await accept.boundingBox()
+      if (desktop) {
+        assert.ok(rules.y + rules.height <= entry.y)
+        assert.ok(Math.abs(entry.y + entry.height / 2 - action.y - action.height / 2) < 1)
+        assert.equal(
+          (await brief.locator('.snipers').boundingBox()).y,
+          (await brief.locator('.veto').boundingBox()).y,
+          `Common gameplay settings should fit side by side at ${width}px`,
+        )
+      } else {
+        assert.ok(entry.y + entry.height <= rules.y)
+        assert.ok(rules.y + rules.height <= action.y)
+      }
       assert.ok(
         await review.evaluate(el => {
           const rect = el.getBoundingClientRect()
@@ -107,6 +126,46 @@ test('match details fit both themes and keep the live rules, countdown and nativ
   await page.mouse.click(2, 2)
   await review.waitFor({ state: 'hidden' })
   await open.click({ trial: true })
+})
+
+test('desktop rules regroup when CMG adds or removes gameplay settings', async t => {
+  const page = await openFixture(t, path, offer)
+  const board = page.frameLocator('dialog[data-team-view-home] iframe')
+  await board.locator('.match-offer-actions button').click()
+  const review = page.locator('[data-tv-review]:popover-open')
+  const brief = review.locator('[data-tv-brief]')
+  const tooltip = review.locator('.wager-tooltip')
+  const gameplay = brief.getByRole('heading', { name: 'Gameplay' })
+  await gameplay.waitFor()
+  await tooltip.evaluate(el => {
+    el.innerHTML = '<span>Round limit: 6</span><span>Friendly fire: Disabled</span>'
+  })
+  await gameplay.waitFor({ state: 'hidden' })
+  assert.equal(await brief.getByText('Who can play').isVisible(), false)
+  assert.deepEqual(await brief.locator('.additional dd').allTextContents(), ['6', 'Disabled'])
+  const platform = await brief.getByText('Platform', { exact: true }).boundingBox()
+  const skill = await brief.getByText('Skill level').boundingBox()
+  assert.equal(platform.y, skill.y)
+  assert.ok(platform.x + platform.width < skill.x)
+
+  await tooltip.evaluate(el => {
+    el.insertAdjacentHTML('beforeend', '<span>Snipers: Banned</span><span>Map veto: Enabled</span>')
+  })
+  await gameplay.waitFor()
+  assert.deepEqual(await brief.locator('.gameplay dd').allTextContents(), ['Banned', 'Enabled'])
+  assert.deepEqual(await brief.locator('.additional dd').allTextContents(), ['6', 'Disabled'])
+  const extra = await brief.locator('.additional').boundingBox()
+  const group = await brief.locator('.gameplay').boundingBox()
+  assert.ok(extra.y >= group.y + group.height)
+  assert.ok(await review.locator('.wager-info').isHidden())
+  await tooltip.evaluate(el => el.children[1].remove())
+  await brief.getByText('Friendly fire').waitFor({ state: 'detached' })
+  assert.equal((await brief.locator('.additional > div').boundingBox()).width, extra.width)
+  await page.setViewportSize({ width: 390, height: 844 })
+  const limit = await brief.getByText('Round limit').boundingBox()
+  const snipers = await brief.getByText('Snipers').boundingBox()
+  assert.equal(limit.y, snipers.y)
+  assert.ok(limit.x < snipers.x, 'Phones preserve CMG’s rule order from left to right')
 })
 
 test('timed XP offers pair free entry with the estimated local start on both surfaces', async t => {

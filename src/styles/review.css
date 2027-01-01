@@ -102,9 +102,9 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
   overflow: auto !important;
   overscroll-behavior: contain;
   display: grid !important;
-  grid-template-columns: minmax(0, 1.52fr) minmax(280px, 1fr) !important;
-  grid-template-rows: max-content max-content 1fr max-content !important;
-  grid-template-areas: 'hero hero' 'rules entry' 'rules accept' 'info .' !important;
+  grid-template-columns: minmax(0, 3fr) minmax(244px, 2fr) !important;
+  grid-template-rows: repeat(4, max-content) !important;
+  grid-template-areas: 'hero hero' 'rules rules' 'info info' 'entry accept' !important;
   align-items: stretch !important;
   gap: 0 !important;
   padding: 0 !important;
@@ -186,9 +186,9 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
   }
   & [data-tv-slot='accept'] {
     grid-area: accept;
-    align-self: start !important;
-    min-height: 48px !important;
-    margin: 0 var(--pad) var(--pad) !important;
+    align-self: center !important;
+    min-height: 52px !important;
+    margin: 16px var(--pad) !important;
     padding: 12px 16px !important;
     border-radius: 8px !important;
     font-size: 16px !important;
@@ -288,6 +288,11 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
     grid-template-columns: minmax(0, 1fr) !important;
     grid-template-rows: repeat(5, max-content) !important;
     grid-template-areas: 'hero' 'entry' 'rules' 'info' 'accept' !important;
+    & [data-tv-slot='accept'] {
+      align-self: start !important;
+      min-height: 48px !important;
+      margin: 0 var(--pad) var(--pad) !important;
+    }
     & [data-tv-close] {
       margin: 8px 8px 0 0 !important;
     }

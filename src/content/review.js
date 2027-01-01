@@ -80,10 +80,11 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
   // pointer exit. Collapse the tooltip again when the review closes.
   const icon = responsive && info?.querySelector('i[mi-name=info]')
   const hovered = icon && !info.querySelector('.wager-tooltip')
-  const details = sheet.shadowRoot.querySelector('dl')
+  const overview = sheet.shadowRoot.querySelector('.rules')
+  const topics = overview.querySelector('.topics')
+  const gameplay = topics.querySelector('.gameplay dl')
+  const additional = topics.querySelector('.additional')
   const countdown = sheet.shadowRoot.querySelector('.start')
-  const overview = details.parentElement
-  const baseCount = details.childElementCount
   let previousTooltip
   function refresh(matches) {
     const current = matches.get(fields.id)?.fields
@@ -110,7 +111,8 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
     } else if (!source && tooltip) existing?.remove()
     if (!tooltip || previousTooltip === tooltip.innerHTML) return
     previousTooltip = tooltip.innerHTML
-    while (details.childElementCount > baseCount) details.lastElementChild.remove()
+    gameplay.replaceChildren()
+    additional.replaceChildren()
     for (const note of overview.querySelectorAll('p')) note.remove()
     // The briefing already exposes this exact rules destination. Retain
     // native Info whenever the tooltip contains anything else interactive.
@@ -119,6 +121,7 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
       'a,button,input,select,textarea,[role=button],img,svg,[tabindex]',
     )
     let complete = [...actions].every(action => action === mirrored)
+    let ruleCount = 0
     for (const rule of tooltip.childNodes) {
       if (rule.nodeType === Node.COMMENT_NODE || rule === mirrored) continue
       const value = rule.textContent.trim()
@@ -134,18 +137,29 @@ function reviewNativeOffer({ row, fields }, release, closeBoard) {
         if (rule !== source) {
           const note = document.createElement('p')
           note.textContent = value
-          details.before(note)
+          topics.before(note)
         }
         continue
       }
-      const pair = details.appendChild(document.createElement('div'))
+      const pair = document.createElement('div')
       const label = value.slice(0, split).trim()
+      const setting = value.slice(split + 1).trim()
       if (/^snipers?$/i.test(label)) pair.className = 'snipers'
       else if (/^map veto$/i.test(label)) pair.className = 'veto'
+      // Narrow screens flatten the groups back into CMG's original order.
+      pair.style.order = ++ruleCount
       pair.appendChild(document.createElement('dt')).textContent = label
-      pair.appendChild(document.createElement('dd')).textContent = value.slice(split + 1).trim()
+      pair.append(' ')
+      const description = pair.appendChild(document.createElement('dd'))
+      description.textContent = setting
+      if (pair.className) {
+        if (/^(allowed|not allowed|enabled|disabled|banned)$/i.test(setting)) {
+          description.className = 'status'
+        }
+        gameplay.append(pair)
+      } else additional.append(pair)
     }
-    info.toggleAttribute('data-tv-summarized', complete && details.childElementCount > baseCount)
+    info.toggleAttribute('data-tv-summarized', complete && ruleCount > 0)
   }
   let finished = false
   function dismiss(restore = true) {
@@ -326,10 +340,17 @@ function matchBriefing(fields) {
     </div>
     <section class="rules">
       <h3>Match rules</h3>
-      <dl>
-        <div class="platform"><dt>Platform</dt><dd></dd></div>
-        <div class="skill"><dt>Skill level</dt><dd></dd></div>
-      </dl>
+      <div class="topics">
+        <div class="eligibility">
+          <h4>Who can play</h4>
+          <dl>
+            <div class="platform"><dt>Platform</dt><dd></dd></div>
+            <div class="skill"><dt>Skill level</dt><dd></dd></div>
+          </dl>
+        </div>
+        <div class="gameplay"><h4>Gameplay</h4><dl></dl></div>
+        <dl class="additional"></dl>
+      </div>
     </section>`
   const set = (selector, text) => {
     root.querySelector(selector).textContent = text

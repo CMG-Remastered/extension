@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Match cards and details show an estimated local start time beside the countdown. They distinguish “Available now” from a scheduled start and mark XP entry as free.
-- Match details pair the entry fee with the start time and show support alongside the match format. The illustrated header keeps Search & Destroy on one line, and long rules wrap on small screens. Close the dialog with the ×, Escape or a click outside it.
+- Desktop match details group rules under Who can play and Gameplay, with extra settings below. The entry fee, start time and Accept button share one row. The illustrated header keeps Search & Destroy on one line and shows support alongside the match format. Phones keep the compact rules grid. Close the dialog with the ×, Escape or a click outside it.
 - The account menu puts your profile and Cash Matches controls above the shortcuts. It shows your equipped calling card after CMG displays it on a roster or in Calling Cards in this tab. A contour pattern fills in when artwork is missing.
 - Free Agents, Teams and Admins now use the selected theme, including empty lists, staff contact controls and expanded rosters. Broken staff page counts use the rows on screen. Tournament start times stay visible and skill help keeps each tier name intact.
 - Friends List shows availability below each name. Open a chat from the name or use the three-dot button for Message and Remove friend. Friend requests now have labeled Add, Accept, Decline and Cancel controls.
