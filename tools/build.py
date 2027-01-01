@@ -44,7 +44,7 @@ DESIGN = (
     "light",
     "focus",
 )
-CHAT = ("chat-event", "chat-details", "chat-auto", "chat-emblem", "chat-links", "mount")
+CHAT = ("chat-event", "chat-details", "chat-auto", "chat-emblem", "chat-links", "chat-friends", "mount")
 
 
 def read(name):

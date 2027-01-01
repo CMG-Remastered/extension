@@ -14,6 +14,7 @@ CONTROLS = (
     "account",
     "notifications",
     "chat",
+    "chat-friends",
     "promotions",
     "dialogs",
     "announcements",
@@ -140,7 +141,7 @@ def embed_icons(css, glyphs):
 def bundles(glyphs):
     def embed(css):
         css = embed_icons(css, glyphs)
-        for name in ("cmg-logo.png", "cmg-camo.svg", "mw4-banner.webp"):
+        for name in ("cmg-logo.png", "cmg-camo.svg", "mw4-banner.webp", "account-contours.svg"):
             if name in css:
                 css = css.replace("public/assets/" + name, name).replace(name, image(name))
         return css.replace("tv-chat-mw4.webp", image("optimized/mw4-thumb.webp"))

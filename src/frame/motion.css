@@ -124,7 +124,7 @@
   /* Leave the transcript and scroll anchor in place as messages arrive.
      Only reveal a newly opened list or conversation once. */
   :where(html:not([data-tv-reduce])) #chat-component[data-tv-panel='chat']:popover-open {
-    & :is(.chat-search, .chat-textarea-container) {
+    & :is(.chat-search, .chat-textarea-container, .add-friend) {
       transition:
         border-color 140ms ease,
         box-shadow 160ms ease;
@@ -132,6 +132,9 @@
     &
       :is(
         .chat-search-icon,
+        .add-friend button,
+        .tv-friend-tools button,
+        .chat-preview-friend .invitation-action-button,
         .chat-menu-button,
         .close-chat-window,
         .escalate-button,
@@ -148,7 +151,8 @@
       transition: background-color 140ms;
     }
     & .chat-accordion-menu.is-opened + .chat-accordion-content:not(:empty),
-    & .chat-menu-options {
+    & .chat-menu-options,
+    & .tv-friend-options:popover-open {
       animation: tv-chat-list-in 165ms var(--tv-ease-out);
     }
     & .chat-window:not(.minimized-window, .chat-panel-closed) .chat-window-messages {
