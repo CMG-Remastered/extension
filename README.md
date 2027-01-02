@@ -52,24 +52,24 @@ The extension can read and change supported pages on `checkmategaming.com` and `
 
 ## Verify the manual release
 
-Download **CMG-Remastered-0.43.13.zip** from the [GitHub release](https://github.com/CMG-Remastered/extension/releases/tag/v0.43.13) for a manual install. This copy requires manual updates.
+Download **CMG-Remastered-0.43.14.zip** from the [GitHub release](https://github.com/CMG-Remastered/extension/releases/tag/v0.43.14) for a manual install. This copy requires manual updates.
 
 From the download folder, check the ZIP against GitHub’s signed release record with the [GitHub CLI](https://cli.github.com/manual/gh_release_verify-asset).
 
 ```sh
-gh release verify-asset v0.43.13 CMG-Remastered-0.43.13.zip --repo CMG-Remastered/extension
+gh release verify-asset v0.43.14 CMG-Remastered-0.43.14.zip --repo CMG-Remastered/extension
 ```
 
 The [release workflow](.github/workflows/release.yml) runs on `main`, rebuilds the pinned release tag, and checks the files and final ZIP before creating a draft. You can also verify the workflow’s signed build record.
 
 ```sh
-gh attestation verify CMG-Remastered-0.43.13.zip --repo CMG-Remastered/extension --signer-workflow CMG-Remastered/extension/.github/workflows/release.yml
+gh attestation verify CMG-Remastered-0.43.14.zip --repo CMG-Remastered/extension --signer-workflow CMG-Remastered/extension/.github/workflows/release.yml
 ```
 
-To rebuild independently, run `python tools/build.py --verify` in a separate checkout of the [v0.43.13 tag](https://github.com/CMG-Remastered/extension/tree/v0.43.13). It compares each packaged file with the [release checksums](releases/0.43.13.sha256). The published ZIP has this SHA-256 digest.
+To rebuild independently, run `python tools/build.py --verify` in a separate checkout of the [v0.43.14 tag](https://github.com/CMG-Remastered/extension/tree/v0.43.14). It compares each packaged file with the [release checksums](releases/0.43.14.sha256). The published ZIP has this SHA-256 digest.
 
 ```text
-8d37707e6c12f8b6e4c7ae622f6ab6cb8d29821253612d01e852623cdc9f6925
+7fab1f0c4df4ac48a653b11a83f9c265f568103502e1cec48d069f75bee7b7d2
 ```
 
 Different compression libraries can produce different archive hashes from identical files. The individual checksums let you verify the contents independently.
