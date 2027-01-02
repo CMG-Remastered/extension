@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Ladder match rosters show the full calling card without a second dark overlay. Long gamertags get extra contrast where they cross the artwork.
 - Match cards and details show an estimated local start time beside the countdown. They distinguish “Available now” from a scheduled start and mark XP entry as free.
 - Desktop match details group rules under Who can play and Gameplay, with extra settings below. The entry fee, start time and Accept button share one row. The illustrated header keeps Search & Destroy on one line and shows support alongside the match format. Phones keep the compact rules grid. Close the dialog with the ×, Escape or a click outside it.
 - The account menu puts your profile and Cash Matches controls above the shortcuts. It shows your equipped calling card after CMG displays it on a roster or in Calling Cards in this tab. A contour pattern fills in when artwork is missing.
