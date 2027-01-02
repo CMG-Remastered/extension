@@ -14,6 +14,7 @@ CONTROLS = (
     "account",
     "notifications",
     "chat",
+    "chat-friends",
     "promotions",
     "dialogs",
     "announcements",
@@ -22,6 +23,8 @@ CONTROLS = (
 )
 SECTIONS = (
     "event",
+    "event-people",
+    "skill",
     "rankings",
     "party",
     "teams",
@@ -78,12 +81,9 @@ def image(name):
     return data_uri(MIME[path.suffix], path.read_bytes())
 
 
-def briefing():
-    return (
-        sheet("briefing")
-        .replace("public/assets/cmg-logo.png", image("cmg-logo.png"))
-        .replace("public/assets/cmg-camo.svg", image("cmg-camo.svg"))
-    )
+def briefing(glyphs):
+    css = sheet("briefing").replace("public/assets/cmg-logo.png", image("cmg-logo.png"))
+    return embed_icons(css, glyphs)
 
 
 def artwork():
@@ -92,6 +92,9 @@ def artwork():
 
     def covers(names):
         return "html[data-tv-view=native]{" + "".join(map(variable, names)) + "}"
+
+    def match_art(name):
+        return f'[data-tv-review]{{--tv-match-art:url("{image(name)}")}}'
 
     shared = ("maps/mw4-reactor-u92.webp", "maps/mw4-nyc.webp")
     scenes = []
@@ -112,6 +115,8 @@ def artwork():
     )
     roster = [variable(path).replace("-clean:", "-poster:") for path in posters]
     return {
+        "match-operator.css": match_art("match-operator.webp"),
+        "match-controller.css": match_art("match-controller.webp"),
         "mw4-hero.css": covers(["highres/mw4-hero.webp"]),
         "arena-covers.css": covers(shared),
         "game-covers.css": covers(["maps/mw3-highrise.webp", "maps/bo7-cortex.webp"]),
@@ -121,7 +126,7 @@ def artwork():
     }
 
 
-def bundles(glyphs):
+def embed_icons(css, glyphs):
     def icon(match):
         svg = (
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" '
@@ -130,9 +135,13 @@ def bundles(glyphs):
         )
         return data_uri("image/svg+xml", svg.encode())
 
+    return re.sub(r"tv-icon:([a-z-]+)", icon, css)
+
+
+def bundles(glyphs):
     def embed(css):
-        css = re.sub(r"tv-icon:([a-z-]+)", icon, css)
-        for name in ("cmg-logo.png", "cmg-camo.svg", "mw4-banner.webp"):
+        css = embed_icons(css, glyphs)
+        for name in ("cmg-logo.png", "cmg-camo.svg", "mw4-banner.webp", "account-contours.svg"):
             if name in css:
                 css = css.replace("public/assets/" + name, name).replace(name, image(name))
         return css.replace("tv-chat-mw4.webp", image("optimized/mw4-thumb.webp"))

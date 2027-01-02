@@ -49,8 +49,7 @@
   justify-self: center;
   min-height: 40px;
 }
-.tv-platform .quiet-button:hover,
-.tv-game button:hover {
+.tv-platform .quiet-button:hover {
   background: light-dark(#e7ede8, #343634);
   border-color: transparent;
   color: var(--tv-accent);
@@ -99,98 +98,24 @@
 .tv-pair.competition-switch {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.tv-count {
-  font: 500 15px/1.5 var(--sans);
-  color: var(--tv-muted);
-}
-.tv-directory .tournament-discovery {
-  margin: 0;
-}
-.tv-directory .tournament-filter-toolbar {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-.tv-directory .tv-games {
-  display: grid;
-  gap: 24px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 218px), 1fr));
-  padding: 16px 0 80px;
-}
-.cmg-shell #workspace.tv-directory .tv-games .tv-game {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  border: 0;
-  border-radius: 12px;
-  background: light-dark(#fff, #232423);
-  padding: 0;
-  gap: 0;
-  min-width: 0;
-  overflow: hidden;
-}
-.tv-game .tv-cover {
-  aspect-ratio: 1;
-  overflow: hidden;
-  background: light-dark(#e7ede8, #303130);
-}
-.tv-game .tv-cover img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 32%;
-}
 /* The catalog's Zombies square contains a horizontally compressed wide still. */
 :is(.tv-game .tv-cover, .game-art-tile)
   > img:is([src$='/game-85-cover.webp'], [src$='/catalog-85-art.webp']) {
   scale: calc(16 / 9) 1;
   transform-origin: 43% center;
 }
-.tv-games .tv-game h2 {
-  margin: 16px 18px 18px;
-  font: 650 21px/1.2 var(--sans);
-  text-transform: none;
-  letter-spacing: -0.03em;
-  overflow-wrap: anywhere;
-}
-.tv-game .tv-options {
-  margin: auto 18px 4px;
-}
-.tv-game button {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: space-between;
-  min-height: 48px;
-  padding: 6px 0;
-  background: transparent;
-  color: light-dark(#344039, #d2d4d2);
-  font: 550 15px/1.3 var(--sans);
-  border-top: 1px solid var(--tv-line);
-}
-.tv-game button .icon {
-  width: 18px;
-  height: 18px;
-}
 @media (max-width: 650px) {
   .tv-recent > span {
     width: 100%;
   }
-  .tv-directory .tv-games {
-    gap: 16px;
-  }
-  .tv-directory .tournament-filter-toolbar label {
-    flex: 1;
-    min-width: 135px;
-  }
 }
 
-.cmg-shell .top-actions.tv-personal {
+.cmg-shell .experience-header .top-actions {
+  --action-size: 40px;
+  --action-radius: 9px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 6px;
 }
 .cmg-shell .top-actions [data-tv-tool] {
   display: inline-flex;
@@ -226,31 +151,26 @@
   padding: 0;
   color: light-dark(#344039, #d7dbd8);
   flex: none;
-  width: 34px;
-  min-width: 30px;
-  min-height: 36px;
-  height: 36px;
+  width: var(--action-size);
+  min-width: var(--action-size);
+  min-height: var(--action-size);
+  height: var(--action-size);
   background: none;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--action-radius);
   overflow: visible;
   & .icon {
     width: 21px;
     height: 21px;
     stroke-width: 1.8;
   }
-  &:hover,
-  &:focus-visible {
-    color: var(--tv-ink);
-    background: light-dark(#112d1d0a, #ffffff0d);
-  }
 }
 .cmg-shell .top-actions [data-tv-tool] span {
   position: absolute;
   top: auto;
-  bottom: calc(50% + 7px);
-  left: calc(50% + 9px);
-  right: auto;
+  bottom: calc(50% + 8px);
+  left: auto;
+  right: -3px;
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -267,7 +187,7 @@
   font-variant-numeric: tabular-nums;
   border-radius: 12px;
   padding: 0 4px;
-  transform: translateX(-28%);
+  transform: none;
 }
 @media (max-width: 1199px) {
   .cmg-shell .top-actions [data-tv-tool] span {
@@ -275,15 +195,23 @@
     min-width: 14px;
     height: 14px;
     line-height: 14px;
-    bottom: calc(50% + 6px);
+    bottom: calc(50% + 7px);
   }
 }
 .cmg-shell .top-actions [data-tv-tool='wallet'] {
   flex-direction: column;
   align-items: flex-end;
   gap: 2px;
-  padding-right: 16px;
-  border-right: 1px solid var(--tv-line);
+  padding: 4px 10px;
+  margin-right: 12px;
+  font-variant-numeric: tabular-nums;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 6px -9px 6px auto;
+    width: 1px;
+    background: light-dark(#161b1824, #ffffff1f);
+  }
 }
 .cmg-shell .top-actions [data-tv-tool='wallet'] small {
   font-size: 12px;
@@ -323,24 +251,21 @@
   width: 19px;
   height: 19px;
 }
-.experience-dashboard > .tv-placement-space {
+:is(.experience-dashboard, #workspace) > .tv-placement-space {
   width: 100%;
   grid-column: 1/-1;
   margin: 0 auto 20px;
   pointer-events: none;
 }
 @media (max-width: 1199px) {
-  .cmg-shell .top-actions.tv-personal {
-    gap: 8px;
-  }
   .cmg-shell .top-actions [data-tv-tool='wallet'] {
     display: none;
   }
 }
 @media (max-width: 950px) {
-  .cmg-shell .top-actions.tv-personal [data-action='search'] {
-    width: 32px;
-    min-width: 32px;
+  .cmg-shell .experience-header .top-actions {
+    --action-size: 36px;
+    gap: 5px;
   }
   .cmg-shell .top-actions.tv-personal [data-tv-tool='account'] {
     width: 32px;
@@ -349,25 +274,20 @@
   }
 }
 @media (max-width: 410px) {
-  .cmg-shell .top-actions.tv-personal {
-    gap: 5px;
-  }
-  .cmg-shell:has(.tv-personal) #current-game strong {
-    max-width: calc(100vw - 240px);
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
+  .cmg-shell .experience-header .top-actions {
+    --action-size: 34px;
+    gap: 4px;
   }
 }
 
 .cmg-shell .top-actions.tv-personal :is([data-tv-tool='login'], [data-tv-tool='register']) {
   width: auto;
   min-width: max-content;
-  height: 36px;
+  height: var(--action-size);
   white-space: nowrap;
   padding: 0 10px;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--action-radius);
   font: 615 14px/1 var(--sans);
   letter-spacing: -0.01em;
 }
@@ -377,6 +297,19 @@ html[data-tv-app] .cmg-shell .experience-header .top-actions.tv-personal [data-t
   padding-inline: 15px;
   &:hover {
     background: light-dark(#0e5228, var(--tv-green-hover));
+  }
+}
+@media (max-width: 375px) {
+  html[data-tv-app]
+    .cmg-shell
+    .experience-header
+    .top-actions.tv-personal
+    :is([data-tv-tool='login'], [data-tv-tool='register']) {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+  .cmg-shell .experience-header #current-game {
+    gap: 3px;
   }
 }
 .cmg-shell .top-actions.tv-personal [data-tv-tool='wallet'] strong {
@@ -427,7 +360,8 @@ html[data-tv-navigation] {
   color: light-dark(#344039, #e0e1df);
   font: 500 14px/1 var(--sans);
   white-space: nowrap;
-  padding: 8px;
+  padding: 0 10px;
+  height: var(--action-size);
 }
 .cmg-shell .top-actions .tv-invite .icon {
   width: 17px;

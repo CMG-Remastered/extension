@@ -8,8 +8,64 @@ body:has(> dialog[data-team-view-home])
 dialog[data-tv-behind] {
   z-index: 2147483646 !important;
 }
+/* Keep outside clicks in this document while the board is covered. */
+dialog[data-tv-behind='review'] > iframe {
+  pointer-events: none !important;
+}
 dialog[data-team-view-home][data-tv-inline] {
   z-index: 2147483646 !important;
+}
+/* Unlike a modal, an inline dashboard needs the real placement controls.
+   Exclude covered CMG branches from focus and the accessibility tree.
+   Keep host dialogs, review popovers and their ancestors operable. */
+body:has(> dialog[open][data-tv-inline])
+  :is(
+    main,
+    header,
+    nav,
+    footer,
+    aside,
+    section,
+    article,
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    iframe,
+    [tabindex],
+    [contenteditable]
+  ):not(
+    :is(
+      dialog[open],
+      :popover-open,
+      [data-tv-home-slot],
+      .pw-tag,
+      #pw-mobile-video,
+      #pw-desktop-video,
+      .pw-pos-top.is-docked
+    ),
+    :is(
+        dialog[open],
+        :popover-open,
+        [data-tv-home-slot],
+        .pw-tag,
+        #pw-mobile-video,
+        #pw-desktop-video,
+        .pw-pos-top.is-docked
+      )
+      *,
+    :has(
+      dialog[open],
+      :popover-open,
+      [data-tv-home-slot],
+      .pw-tag,
+      #pw-mobile-video,
+      #pw-desktop-video,
+      .pw-pos-top.is-docked
+    )
+  ) {
+  interactivity: inert;
 }
 /* The host keeps its responsive display rules, real dimensions, iframe,
    focus and close controls. Only its position follows the dashboard. */
@@ -33,26 +89,26 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
   pointer-events: auto;
 }
 [data-tv-review]:popover-open {
-  --pad: 32px;
-  --side: 300px;
-  --indent: 29px;
+  --pad: clamp(24px, 3.2vw, 28px);
   position: fixed !important;
   inset: 0 !important;
   margin: auto !important;
   transform: none !important;
   box-sizing: border-box !important;
-  width: min(1040px, 95vw) !important;
+  width: min(896px, 95vw) !important;
   min-width: 0 !important;
   height: fit-content !important;
   max-height: 92dvh !important;
   overflow: auto !important;
+  overscroll-behavior: contain;
   display: grid !important;
-  grid-template-columns: minmax(0, 1fr) calc(var(--side) + var(--pad)) !important;
-  grid-template-areas: 'heading heading' 'hero hero' 'rules team' 'rules accept' 'info back' !important;
+  grid-template-columns: minmax(0, 3fr) minmax(244px, 2fr) !important;
+  grid-template-rows: repeat(4, max-content) !important;
+  grid-template-areas: 'hero hero' 'rules rules' 'info info' 'entry accept' !important;
   align-items: stretch !important;
   gap: 0 !important;
-  padding: 0 0 24px !important;
-  background: light-dark(#fff, #272827) !important;
+  padding: 0 !important;
+  background: var(--tv-panel) !important;
   border: 1px solid var(--tv-line) !important;
   border-radius: 16px !important;
   box-shadow: 0 24px 90px #0008 !important;
@@ -81,7 +137,9 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
     display: contents !important;
   }
   & [data-tv-slot='info'] .wager-tooltip {
-    max-width: 90vw;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     white-space: normal;
   }
   /* Keep the original fields readable by the live offer observer. */
@@ -102,7 +160,7 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
     overflow: hidden !important;
     pointer-events: none !important;
   }
-  & :is([data-tv-slot='accept'], [data-tv-slot='info'], [data-tv-back], [data-tv-close]) {
+  & :is([data-tv-slot='accept'], [data-tv-slot='info'], [data-tv-close]) {
     box-sizing: border-box !important;
     position: static !important;
     float: none !important;
@@ -124,20 +182,25 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
     white-space: normal !important;
     text-transform: none !important;
     cursor: pointer;
+    transition: var(--tv-feedback);
   }
   & [data-tv-slot='accept'] {
     grid-area: accept;
-    align-self: end !important;
-    min-height: 48px !important;
-    margin: 24px var(--pad) 0 var(--indent) !important;
+    align-self: center !important;
+    min-height: 52px !important;
+    margin: 16px var(--pad) !important;
     padding: 12px 16px !important;
-    border-radius: 6px !important;
+    border-radius: 8px !important;
+    font-size: 16px !important;
     font-weight: 600 !important;
     justify-content: space-between !important;
     background: var(--tv-accent) !important;
     color: var(--tv-on-accent) !important;
+    &:not(:disabled, [aria-disabled='true']):hover {
+      background: light-dark(#095825, var(--tv-green-hover)) !important;
+    }
     &::after {
-      content: 'â†’';
+      content: '\2192' / '';
       font-size: 20px;
       line-height: 1;
     }
@@ -148,7 +211,8 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
   }
   & [data-tv-slot='info'] {
     grid-area: info;
-    margin: 8px var(--pad) 0 !important;
+    margin: 0 var(--pad) 12px !important;
+    max-width: calc(100% - 2 * var(--pad)) !important;
     gap: 10px;
     min-height: 44px !important;
     justify-self: start;
@@ -177,24 +241,31 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
       500 14px/1.5 'TV Instrument',
       sans-serif;
   }
-  & [data-tv-back] {
-    grid-area: back;
-    margin: 8px var(--pad) 0 var(--indent) !important;
-    min-height: 44px !important;
-    font-size: 13px !important;
-  }
   & [data-tv-close] {
-    grid-area: heading;
+    grid-area: hero;
     z-index: 1;
     justify-self: end;
-    align-self: center !important;
+    align-self: start !important;
     justify-content: center !important;
-    margin-right: 14px !important;
+    margin: 12px 12px 0 0 !important;
     width: 44px !important;
     height: 44px !important;
-    font: 400 25px/1 sans-serif !important;
+    border: 4px solid transparent !important;
+    border-radius: 50% !important;
+    background: #101011df padding-box !important;
+    color: white !important;
+    &::before {
+      content: '';
+      width: 18px;
+      height: 18px;
+      mask: url('tv-icon:close') center / contain no-repeat;
+      background: currentColor;
+    }
+    &:hover {
+      background-color: #343634 !important;
+    }
   }
-  & :is([data-tv-back], [data-tv-close], [data-tv-slot='info']):hover {
+  & [data-tv-slot='info']:hover {
     color: var(--tv-ink) !important;
   }
   & :focus-visible {
@@ -202,27 +273,28 @@ html[data-tv-theme='light'] [data-tv-home-slot] {
     outline-offset: -3px;
     border-radius: 8px !important;
   }
-}
-@media (max-width: 900px) {
-  [data-tv-review]:popover-open {
-    --pad: 24px;
-    --side: 260px;
-    --indent: 25px;
+  & [data-tv-close]:focus-visible {
+    outline-color: white !important;
+    border-radius: 50% !important;
+    outline-offset: -5px;
+  }
+  & [data-tv-slot='accept']:focus-visible {
+    outline-color: var(--tv-on-accent) !important;
   }
 }
 @media (max-width: 700px) {
   [data-tv-review]:popover-open {
-    --pad: 20px;
-    --indent: 20px;
+    --pad: clamp(16px, 5vw, 24px);
     grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-areas: 'heading' 'hero' 'rules' 'info' 'team' 'accept' 'back' !important;
-    padding-bottom: 10px !important;
+    grid-template-rows: repeat(5, max-content) !important;
+    grid-template-areas: 'hero' 'entry' 'rules' 'info' 'accept' !important;
     & [data-tv-slot='accept'] {
-      margin-top: 14px !important;
+      align-self: start !important;
+      min-height: 48px !important;
+      margin: 0 var(--pad) var(--pad) !important;
     }
-    & [data-tv-back],
-    & [data-tv-slot='info'] {
-      margin-top: 0 !important;
+    & [data-tv-close] {
+      margin: 8px 8px 0 0 !important;
     }
   }
 }

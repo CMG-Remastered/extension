@@ -3,6 +3,18 @@
 ## Unreleased
 
 - Ladder match rosters show the full calling card without a second dark overlay. Long gamertags get extra contrast where they cross the artwork.
+- Match cards and details show an estimated local start time beside the countdown. They distinguish “Available now” from a scheduled start and mark XP entry as free.
+- Desktop match details group rules under Who can play and Gameplay, with extra settings below. The entry fee, start time and Accept button share one row. The illustrated header keeps Search & Destroy on one line and shows support alongside the match format. Phones keep the compact rules grid. Close the dialog with the ×, Escape or a click outside it.
+- The account menu puts your profile and Cash Matches controls above the shortcuts. It shows your equipped calling card after CMG displays it on a roster or in Calling Cards in this tab. A contour pattern fills in when artwork is missing.
+- Free Agents, Teams and Admins now use the selected theme, including empty lists, staff contact controls and expanded rosters. Broken staff page counts use the rows on screen. Tournament start times stay visible and skill help keeps each tier name intact.
+- Friends List shows availability below each name. Open a chat from the name or use the three-dot button for Message and Remove friend. Friend requests now have labeled Add, Accept, Decline and Cancel controls.
+- Team and player links with a language prefix now show chat previews. Chat links, timestamps and header actions have clearer hover, focus and spacing in both themes.
+- Find Teammates opens the tournament lobby in chat. If another conversation is selected, you can pick a room without dismissing your draft first. Room names are readable in light mode and you can navigate the list by keyboard.
+- My team keeps its exact match when switching bracket layouts. Draw tools also work when a bracket loads late or is replaced.
+- Tournament, cash and XP listings keep their redesigned layout when CMG loads ad placements. Search games by name or platform and choose the platform directly on a game cover.
+- Game schedules show the active regions from a shared link, entry per player, prize and time. Filter the full schedule, search the loaded page, move between pages and open game-specific standings.
+- Tournament details separate featured events from registration, show $0 for unpaid places when the full cash pool is accounted for, and highlight claim deadlines. Read the legal disclaimer by topic or expand it all at once.
+- Free, Elite and Throwback schedules show game and region choices, entry requirements and countdowns. Switcharoo and Past Elite Winners now have dedicated layouts.
 
 ## 0.43.13 — Chrome Web Store and GitHub
 

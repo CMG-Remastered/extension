@@ -23,7 +23,6 @@ function openHome(board, navigation) {
       slot.checkVisibility({ visibilityProperty: true }),
     )
   }
-  if (board && needsNativeLayout()) return 'native'
   const origin = location.origin
   const routes = [
     '/cmg-arena',
@@ -34,6 +33,7 @@ function openHome(board, navigation) {
     '/articles',
     '/faq',
     '/free-tournaments',
+    '/switcharoo',
     '/throwbacks',
     '/elite',
     '/contact',
@@ -139,7 +139,7 @@ function openHome(board, navigation) {
     }
     if (!arrival?.pending && !document.querySelector('dialog[open]')) abandon()
   }
-  let chatRoot, chatFrame
+  let chatRoot, chatFrame, teammates
   // CMG may still complete a native open after Escape. Consume that one
   // delayed response before the room observer can show the panel again.
   let cancelledChat, lateOpenTimer
@@ -177,9 +177,11 @@ function openHome(board, navigation) {
       () => post('openDisplay'),
     )
   }
-  function syncRoomChat() {
-    if (navigation?.view !== 'room' || typeof tvAccountControls !== 'function') return
+  function syncNativeChat() {
+    if ((!teammates && navigation?.view !== 'room') || typeof tvAccountControls !== 'function')
+      return
     const { chat } = tvAccountControls()
+    const opener = teammates?.sync(chat)
     const resume = document.querySelector('[data-tv-surface=room] [data-tv-room-chat]')
     // A match can arrive with a conversation selected but its list closed.
     // Keep the composer mounted and let the player bring it forward.
@@ -187,13 +189,14 @@ function openHome(board, navigation) {
       resume.hidden = !chat?.querySelector('.chat-window')
       resume.onclick = () => openPanel('chat', resume)
     }
-    // CMG’s own room button opens the native chat without using the masthead.
+    // Match and tournament actions can open chat without using the masthead.
+    // Lift the already open conversation without toggling CMG's button again.
     if (
       chat !== cancelledChat &&
       chat?.querySelector('.chat-panel.is-opened') &&
       !dialog.hasAttribute('data-tv-expanded')
     )
-      openPanel('chat')
+      openPanel('chat', opener)
   }
   function refreshLinks() {
     chatFrame = null
@@ -205,7 +208,7 @@ function openHome(board, navigation) {
     clearTimeout(teamTimer)
     teamTimer = null
     if (!dialog.open || !samePage()) return
-    syncRoomChat()
+    syncNativeChat()
     if (!chatFrame && chatRoot !== document.getElementById('chat-component')) refreshLinks()
     homeParty?.sync()
     if (typeof tvAccountSnapshot === 'function') {
@@ -300,8 +303,10 @@ function openHome(board, navigation) {
   // Inline units scroll with the document. If CMG docks a player or rail
   // across a navigation strip, move our frame clear of its entire box.
   let bars
+  const docked = new Map()
   function fitNavigation() {
     if ((navigation && !bars) || !dialog.isConnected) return
+    docked.clear()
     const { top, bottom } = bars || { top: 0, bottom: 0 }
     let above = 0,
       below = 0
@@ -326,6 +331,7 @@ function openHome(board, navigation) {
         // Home covers the entire page, including any inset between the
         // player and the edge. Native pages expose only the navigation bars.
         if (navigation && box.top >= top && box.bottom <= innerHeight - bottom) break
+        docked.set(el, box)
         if (box.top <= innerHeight - box.bottom) above = Math.max(above, Math.ceil(box.bottom))
         else below = Math.max(below, Math.ceil(innerHeight - box.top))
         break
@@ -333,11 +339,16 @@ function openHome(board, navigation) {
     }
     if (above + below + top + bottom >= innerHeight && (above || below))
       return navigation ? navigation.exit() : cleanup()
-    dialog.style.setProperty('top', above + 'px', 'important')
-    dialog.style.setProperty('height', 'calc(100dvh - ' + (above + below) + 'px)', 'important')
     if (navigation) {
+      dialog.style.setProperty('top', above + 'px', 'important')
+      dialog.style.setProperty('height', 'calc(100dvh - ' + (above + below) + 'px)', 'important')
       root.style.setProperty('--tv-top', top + above + 'px')
       root.style.setProperty('--tv-bottom', bottom + below + 'px')
+    } else {
+      // Keep the surrounding panel full screen. Only the player's actual
+      // rectangle should expose CMG, never the controls beside it.
+      frame.style.setProperty('margin-top', above + 'px', 'important')
+      frame.style.setProperty('height', 'calc(100% - ' + (above + below) + 'px)', 'important')
     }
   }
   function layout({ top, bottom, expanded }) {
@@ -456,9 +467,9 @@ function openHome(board, navigation) {
     const players = [...members.values()].sort((a, b) => quality(a) - quality(b)).slice(0, 10)
     post({ playerResults: { key, players, failed } })
   }
-  // Home is a separate extension document. Leave the actual CMG slots
-  // and all their children in place. The frame reserves space after the
-  // game and shortcuts and reports the visible part as the user scrolls.
+  // Home and competition listings share the same frame. Leave the actual
+  // CMG slots and all their children in place. The frame reserves space
+  // in the scrollable content and reports its visible part as users scroll.
   const inline = new Set()
   const positionedStyles = new WeakMap()
   let lastSizes = '',
@@ -507,11 +518,12 @@ function openHome(board, navigation) {
     fitNavigation()
     if (!dialog.isConnected) return
     const heights = rows.map(el => Math.ceil(el.getBoundingClientRect().height))
-    const key = heights.join(',') + ';' + innerWidth + ';' + dialog.style.top
+    const key = JSON.stringify([heights, innerWidth, innerHeight, [...docked.values()]])
     if (lastSizes === key) return
     lastSizes = key
-    if (!heights.length) dialog.style.removeProperty('clip-path')
-    post({ homeSlots: { heights, sequence: ++sequence } })
+    const revision = ++sequence
+    if (!heights.length) positionSlots({ positions: [], revision, top: 0, bottom: 0 })
+    post({ homeSlots: { heights, sequence: revision } })
   }
   function positionSlots({ positions, revision, top, bottom }) {
     if (
@@ -525,8 +537,18 @@ function openHome(board, navigation) {
       !Number.isFinite(bottom)
     )
       return
-    const box = dialog.getBoundingClientRect()
+    const box = frame.getBoundingClientRect()
     const mask = ['0 0', '100% 0', '100% 100%', '0 100%', '0 0']
+    for (const { left, top, right, bottom } of docked.values()) {
+      mask.push(
+        left + 'px ' + top + 'px',
+        right + 'px ' + top + 'px',
+        right + 'px ' + bottom + 'px',
+        left + 'px ' + bottom + 'px',
+        left + 'px ' + top + 'px',
+        '0 0',
+      )
+    }
     let i = 0
     for (const slot of inline) {
       const y = positions[i++]
@@ -535,8 +557,8 @@ function openHome(board, navigation) {
         slot.style.setProperty('--tv-slot-y', value)
         positionedStyles.set(slot, slot.getAttribute('style'))
       }
-      const start = Math.max(top, y),
-        end = Math.min(bottom, y + slot.offsetHeight)
+      const start = box.top + Math.max(top, y),
+        end = box.top + Math.min(bottom, y + slot.offsetHeight)
       if (end > start)
         mask.push(
           '0 ' + start + 'px',
@@ -555,8 +577,7 @@ function openHome(board, navigation) {
   function yieldToPlacement() {
     if (!dialog.isConnected) return
     if (navigation) fitNavigation()
-    else if (!board) fitHome()
-    else if (needsNativeLayout()) cleanup()
+    else fitHome()
   }
   const watched = navigation ? playerSlots : placements
   const tracked = new Set()
@@ -617,9 +638,9 @@ function openHome(board, navigation) {
       post('measure')
       document.addEventListener('keydown', shortcut)
       document.addEventListener('click', findFromStandings)
+      if (navigation.view === 'event') teammates = tvEventTeammates(openPanel, clearCancellation)
     } else {
       if (needsNativeLayout()) {
-        if (board) return cleanup()
         dialog.show()
         fitHome()
       } else dialog.showModal()
@@ -627,6 +648,7 @@ function openHome(board, navigation) {
       frame.focus()
     }
     document.addEventListener('load', avatarReady, true)
+    window.addEventListener('pagehide', tvRememberMemberCard)
     teamObserver.observe(document.body, {
       subtree: true,
       childList: true,
@@ -664,7 +686,7 @@ function openHome(board, navigation) {
       homeParty.sync(event.data.watchParty)
     } else if (event.data?.playerSearch && dialog.open && samePage()) {
       findPlayers(event.data.playerSearch)
-    } else if (!navigation && !board && event.data?.homeSlotLayout) {
+    } else if (!navigation && event.data?.homeSlotLayout) {
       positionSlots(event.data.homeSlotLayout)
     } else if (navigation && event.data?.layout) {
       layout(event.data.layout)
@@ -705,6 +727,8 @@ function openHome(board, navigation) {
       button.focus({ preventScroll: true })
     } else if (board?.page && typeof event.data?.page === 'string' && samePage()) {
       board.page(event.data.page)
+    } else if (board?.visit && typeof event.data?.tournament === 'string' && samePage()) {
+      board.visit(event.data.tournament)
     } else if (board?.review && Number.isInteger(event.data?.review)) {
       board.review(event.data.review, cleanup)
     } else if (navigation && event.data === 'invite' && samePage()) {
@@ -733,7 +757,9 @@ function openHome(board, navigation) {
     teamObserver.disconnect()
     cancelAnimationFrame(chatFrame)
     clearCancellation()
+    teammates?.destroy()
     document.removeEventListener('load', avatarReady, true)
+    window.removeEventListener('pagehide', tvRememberMemberCard)
     clearTimeout(teamTimer)
     closePanel?.(false)
     stop?.()

@@ -308,25 +308,23 @@ function setHomeSpaces({ heights, sequence }) {
   for (const el of homeSpaces) el.remove()
   homeSpaces = []
   if (!heights.length) return
-  const shortcuts = $('.dashboard-shortcuts')
-  const community = $('.dashboard-bottom')
+  // Anchor to stable siblings. Filtering and paging replace the rows.
+  const listing = onBoard || onTours
+  const first = listing ? $('.page-heading') : $('.dashboard-shortcuts')
+  const last = listing ? null : $('.dashboard-bottom')
   for (const height of heights) {
     const space = document.createElement('div')
     space.setAttribute('aria-hidden', 'true')
     space.className = 'tv-placement-space'
     space.hidden = height === 0
     space.style.height = height + 'px'
-    if (homeSpaces.length && community) community.before(space)
-    else shortcuts.before(space)
+    if (!homeSpaces.length) first.before(space)
+    else if (last) last.before(space)
+    else $('#workspace').append(space)
     homeSpaces.push(space)
   }
   homeSizeObserver = new ResizeObserver(measureHomeSpaces)
-  for (const node of [
-    $('.masthead'),
-    $('.experience-dashboard'),
-    shortcuts,
-    $('.mobile-bottom-nav'),
-  ])
+  for (const node of [$('.masthead'), $('#workspace'), first, $('.mobile-bottom-nav')])
     homeSizeObserver.observe(node)
   homeOverlayObserver = new MutationObserver(measureHomeSpaces)
   homeOverlayObserver.observe(overlay, { childList: true })
@@ -342,8 +340,7 @@ function setHomeSpaces({ heights, sequence }) {
 }
 window.addEventListener('message', event => {
   if (event.origin !== host || event.source !== parent) return
-  if (event.data?.homeSlots && !nativeView && !onBoard && !onTours)
-    setHomeSpaces(event.data.homeSlots)
+  if (event.data?.homeSlots && !nativeView) setHomeSpaces(event.data.homeSlots)
   if (event.data?.panelClosed && panelOpener?.dataset.panel === event.data.panelClosed) {
     const target = panelOpener.isConnected
       ? panelOpener

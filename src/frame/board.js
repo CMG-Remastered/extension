@@ -249,14 +249,13 @@ function showBoard() {
     const node = document.createElement('article')
     node.className = 'match-offer ' + (xp ? 'is-xp' : 'is-cash')
     node.innerHTML = `<div class="match-offer-details"><header class="match-offer-heading">
-      <div class="match-offer-heading-meta"><span class="match-offer-format"></span><span class="available"><i class="status-dot"></i></span></div>
+      <div class="match-offer-heading-meta"><span class="match-offer-format"></span><span class="available"><i class="status-dot"></i><span></span> <small title="Estimated start in your local time"></small></span></div>
       <h2></h2></header><p class="match-offer-context"></p>
       <ul class="match-offer-rules" aria-label="Match rules"><li>${icon('shield')}<span></span></li><li>${icon(/^live/i.test(row.support) ? 'chat' : 'help')}<span></span></li></ul></div>
-      <footer><div class="match-offer-reward"><span class="match-offer-price-label"></span><strong></strong>${xp ? '<span>No cash entry</span>' : ''}</div>
+      <footer><div class="match-offer-reward"><span class="match-offer-price-label"></span><strong></strong></div>
       <div class="match-offer-actions"><button class="quiet-button">View match ${icon('arrow')}</button></div></footer>`
     const set = (selector, text) => node.querySelector(selector).append(text)
     set('.match-offer-format', row.size + ' · ' + row.series)
-    set('.available', row.start)
     set('h2', row.mode)
     set(
       '.match-offer-context',
@@ -266,12 +265,12 @@ function showBoard() {
     set('.match-offer-context', row.skill)
     set('.match-offer-rules li:first-child span', platform)
     set('.match-offer-rules li:last-child span', row.support)
-    set('.match-offer-price-label', xp ? 'Ladder' : 'Entry')
-    set('strong', row.entry)
+    set('.match-offer-price-label', xp ? 'XP ladder' : 'Entry')
+    set('strong', xp ? 'Free' : row.entry)
     const review = node.querySelector('button')
     review.setAttribute(
       'aria-label',
-      ['View match', row.size, row.mode, row.entry, row.region].join(', '),
+      ['View match', row.size, row.mode, xp ? 'Free XP match' : row.entry, row.region].join(', '),
     )
     review.onclick = () => send({ review: row.id })
     return node
@@ -303,8 +302,16 @@ function showBoard() {
     rows.forEach((row, i) => {
       if (!cardsById.has(row.id)) cardsById.set(row.id, card(row))
       const node = cardsById.get(row.id)
-      const stamp = node.querySelector('.available').lastChild
-      if (stamp.nodeType === Node.TEXT_NODE && stamp.data !== row.start) stamp.data = row.start
+      const stamp = node.querySelector('.available')
+      if (stamp.dataset.start !== row.start) {
+        stamp.dataset.start = row.start
+        stamp.querySelector('span').textContent = row.countdown
+          ? 'Starts in ' + row.countdown.label
+          : row.start
+        stamp.querySelector('small').textContent = row.countdown?.local
+          ? '(' + row.countdown.local + ')'
+          : ''
+      }
       if (list.children[i] !== node) list.insertBefore(node, list.children[i] || null)
     })
     current = rows

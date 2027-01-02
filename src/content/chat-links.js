@@ -46,7 +46,9 @@ function tvChatLinks() {
       (a.origin === 'https://youtu.be' && path.match(/^\/([\w-]{11})$/))
     if (video) return link('video', a.hostname.replace(/^www\./, ''), 'Video · ' + video[1])
     if (!cmg.test(a.origin)) return
-    const route = path.match(/^\/(team|profile)\/([1-9]\d{0,15})(?:\/([\w.-]{1,80}))?\/?$/)
+    // Keep the shared URL intact, but request the default language for stat labels.
+    const canonical = path.replace(/^\/[a-z]{2}\//, '/')
+    const route = canonical.match(/^\/(team|profile)\/([1-9]\d{0,15})(?:\/([\w.-]{1,80}))?\/?$/)
     if (route) {
       const [, type, id, slug] = route
       const kind = type === 'team' ? 'Team' : 'Player'
@@ -59,15 +61,15 @@ function tvChatLinks() {
         name,
         label: kind + ' · ' + name,
         caption: 'CMG ' + kind,
-        stats: location.origin + path,
+        stats: location.origin + canonical,
       }
     }
     const ladder = path.match(/^\/matches-ladder-(\d+)-match-view-(\d+)\/?$/)
     if (ladder) return link('match', 'CMG Ladder ' + ladder[1], 'Match #' + ladder[2])
     const room = path.match(/^\/cmg-arena\/matches\/([a-z0-9-]{6,64})\/?$/i)
     if (room) return link('match', 'CMG Arena', 'Match · ' + room[1].slice(0, 8))
-    const event = path.match(
-      /^\/tournament\/[\w-]+\/([\w-]+)\/([\w-]+)-(\d+)\/?(#rules|#bracket)?$/,
+    const event = canonical.match(
+      /^\/tournament\/[\w-]+\/([\w-]+)\/([\w-]+)-(\d+)\/?(#(?:info|rules|brackets?|free-agents|teams|admins))?$/,
     )
     if (event) {
       const section = event[4] ? humanize(event[4].slice(1)) : 'Tournament'
@@ -79,7 +81,7 @@ function tvChatLinks() {
         ),
         kind: 'Tournament',
         id: event[3],
-        stats: location.origin + a.pathname,
+        stats: location.origin + canonical.split('#')[0],
       }
     }
     if (/^\/store\/?$/.test(path)) return link('store', 'CheckMate Gaming', 'Store')

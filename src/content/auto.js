@@ -3,6 +3,37 @@ const originalPath = location.pathname
 const read = element => element.innerText.trim().replace(/\s+/g, ' ')
 const ids = new WeakMap()
 let sequence = 0
+
+// Only interpret clocks explicitly marked as a duration. Keep native offer
+// text intact for matching the row and let CMG supply every time update.
+function offerCountdown(start, previous, now = Date.now()) {
+  const duration = /^starts? in (.+)$/i.exec(start)?.[1]
+  if (!duration) return
+  const units = /^(\d+) (min|sec|hr)$/i.exec(duration)
+  let label = duration,
+    remaining
+  if (units) {
+    remaining = Number(units[1]) * { sec: 1, min: 60, hr: 3600 }[units[2].toLowerCase()]
+  } else {
+    if (!/^\d+(:[0-5]\d){1,2}$/.test(duration)) return
+    const [seconds, minutes, hours = 0] = duration.split(':').reverse().map(Number)
+    remaining = hours * 3600 + minutes * 60 + seconds
+    if (hours)
+      label = [hours + 'h', minutes && minutes + 'm', seconds && seconds + 's']
+        .filter(Boolean)
+        .join(' ')
+    else if (minutes && seconds) label = minutes + 'm ' + seconds + 's'
+    else label = minutes ? minutes + ' min' : seconds + ' sec'
+  }
+  if (!remaining || remaining >= 86400) return { label }
+  // CMG can round to minutes. Don't let a slightly delayed tick flip the
+  // estimated clock across a minute boundary, but follow a changed start.
+  const estimate = now + remaining * 1000
+  const at = Math.abs(previous?.at - estimate) < 2000 ? previous.at : estimate
+  const local = new Date(at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+  return { label, at, local }
+}
+
 // CMG's phone rows collapse the desktop columns, leaving only the mode and
 // price visible. Read the labelled cells of this specific component so the
 // expanded phone view, tooltip, countdown and duplicate actions cannot be
@@ -81,8 +112,14 @@ function snapshot() {
     // any competition terms is a new offer, invalidating a pending review.
     const key = JSON.stringify(/^starts? in\b/i.test(start) ? identity : fields)
     if (ids.get(row)?.key !== key) ids.set(row, { key, id: ++sequence })
-    const id = ids.get(row).id
-    rows.set(id, { row, fields: { id, ...fields } })
+    const offer = ids.get(row)
+    // Reopening details or a mutation elsewhere must not restart the clock.
+    if (offer.start !== start) {
+      offer.countdown = offerCountdown(start, offer.countdown)
+      offer.start = start
+    }
+    const { id, countdown } = offer
+    rows.set(id, { row, fields: { id, ...fields, countdown } })
   }
   for (const row of scope.querySelectorAll(
     '.live-wager-block > .live-wager-row:not(.live-wager-row-mobile)',
@@ -132,7 +169,7 @@ function board() {
         const matches = snapshot()
         if (review && !review.valid(matches)) review.dismiss()
         if (review) review.refresh(matches)
-        const rows = [...matches.values()].map(item => item.fields)
+        const rows = [...matches.values()].map(({ fields }) => fields)
         const canCreate = !!tvCreateControl()
         const pager = listingPager()?.state
         // A board-level Settings & Rules link may be outside the live feed.

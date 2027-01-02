@@ -18,6 +18,7 @@ DIST = ROOT / "dist"
 FRAME_SCRIPTS = (
     "board",
     "tournaments",
+    "schedule",
     "footer",
     "home-schedule",
     "display",
@@ -43,7 +44,7 @@ DESIGN = (
     "light",
     "focus",
 )
-CHAT = ("chat-event", "chat-details", "chat-auto", "chat-emblem", "chat-links", "mount")
+CHAT = ("chat-event", "chat-details", "chat-auto", "chat-emblem", "chat-links", "chat-friends", "mount")
 
 
 def read(name):
@@ -96,7 +97,7 @@ def assemble():
     games = json.loads(read("games.json"))
     glyphs = json.loads(read("glyphs.json"))
     listings = routes.listings_for(games)
-    manifest["content_scripts"] = routes.content_scripts(listings)
+    manifest["content_scripts"] = routes.content_scripts(listings, games)
     html = read("frame/home.html")
     files = {
         "manifest.json": json.dumps(manifest, indent=2),
@@ -105,7 +106,7 @@ def assemble():
         + r"[location.pathname.replace(/\/$/,'').split('/').slice(0,4).join('/')] || null",
         "worker.js": read("content/worker.js"),
         "review.js": "const briefingCSS = "
-        + json.dumps(styles.briefing())
+        + json.dumps(styles.briefing(glyphs))
         + ";\n"
         + read("content/review.js"),
         **styles.bundles(glyphs),
@@ -113,18 +114,18 @@ def assemble():
         "native.js": read("content/native.js"),
         "mount.js": scripts("content", *CHAT),
         "party.js": scripts("content", "arena-ready", "party"),
+        "rankings.js": scripts("content", "schedule-query", "rankings"),
+        "tournament-data.js": scripts("content", "schedule-query", "tournament-data"),
+        "event.js": scripts("content", "event-people", "event"),
     }
     for name in (
         *routes.MODULES,
         "ready-audio",
-        "event",
-        "rankings",
         "home-events",
         "home-party",
         "account",
         "promotions",
         "auto",
-        "tournament-data",
         "arrival",
     ):
         files[f"{name}.js"] = read(f"content/{name}.js")

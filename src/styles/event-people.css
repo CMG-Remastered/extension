@@ -1,0 +1,479 @@
+/* Keep Vue's original tabs, table bodies and dialog triggers. Use the
+   panel width, since the signup rail takes a third of a laptop viewport. */
+html[data-tv-view='native']
+  [data-tv-surface='event']
+  #tournament-details-page-container
+  :is(#tournament_details_support, #tournament_details_teams, #tournament_details_free_agents) {
+  container: event-people / inline-size;
+  --cell: clamp(8px, 1.15vw, 16px);
+  &,
+  &
+    :is(
+      .default-main-block,
+      .tournament-details-tab-rules-content,
+      .tournament-details-tab-free-agents-content,
+      .row,
+      .tournament-teams-block
+    ) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    float: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: var(--tv-ink);
+    border: 0;
+    box-shadow: none;
+  }
+  & :is(a, button, select, [role='button']):focus-visible {
+    outline: 2px solid var(--tv-focus);
+    outline-offset: 2px;
+  }
+  & .tournament-details-support-paragraph {
+    background: none;
+    margin: 0 0 12px;
+    padding: 0 0 20px;
+    border-bottom: var(--tv-border);
+    & ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 26px;
+      @container event-people (width < 700px) {
+        grid-template-columns: 1fr;
+      }
+    }
+    & ul li {
+      position: relative;
+      margin: 0;
+      padding: 0 0 0 30px;
+      font: 400 14px/1.6 var(--tv-font);
+      color: var(--tv-muted);
+      text-wrap: pretty;
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 2px;
+        width: 19px;
+        height: 19px;
+        background: var(--tv-accent);
+        mask: url('tv-icon:chat') center/contain no-repeat;
+      }
+      & + li::before {
+        mask-image: url('tv-icon:account');
+      }
+    }
+  }
+
+  & .pagination-component {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    float: none;
+    padding: 8px 2px 12px;
+    gap: 6px 10px;
+    color: var(--tv-muted);
+    font: 500 13px/1.4 var(--tv-font);
+    font-variant-numeric: tabular-nums;
+    & :is(.rows-per-page, .pagination-count, .pagination-arrows) {
+      margin: 0;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+    }
+    & .pagination-count {
+      margin-inline-start: 8px;
+      color: var(--tv-ink);
+      white-space: nowrap;
+    }
+    & select.pagination-select {
+      display: block;
+      box-sizing: border-box;
+      height: 36px;
+      width: 78px;
+      margin: 0;
+      padding: 0 8px;
+      color: var(--tv-ink);
+      font: inherit;
+      background: var(--tv-panel);
+      border: 1px solid var(--tv-control-line);
+      & option {
+        color: var(--tv-ink);
+        background: var(--tv-panel);
+      }
+    }
+    & .pagination-arrows {
+      position: static;
+      display: flex;
+      gap: 4px;
+    }
+    & .pagination-arrows i {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      padding: 0;
+      color: var(--tv-ink);
+      font-size: 0;
+      cursor: pointer;
+      &::before {
+        content: '';
+        width: 16px;
+        height: 16px;
+        background: currentColor;
+        mask: url('tv-icon:back') center/contain no-repeat;
+      }
+      &[mi-name='chevron_right']::before {
+        rotate: 180deg;
+      }
+      &:is(.disabled, [aria-disabled='true']) {
+        color: var(--tv-muted);
+        opacity: 0.48;
+        cursor: default;
+      }
+      &:hover:not(.disabled, [aria-disabled='true']) {
+        background: var(--tv-menu-hover);
+      }
+    }
+    @container event-people (width < 420px) {
+      justify-content: space-between;
+      gap: 4px;
+      & .rows-per-page {
+        display: none;
+      }
+    }
+  }
+  & table.mdl-data-table {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    border-collapse: collapse;
+    background: none;
+    box-shadow: none;
+    white-space: normal;
+    text-align: left;
+    font: 500 14px/1.45 var(--tv-font);
+    color: var(--tv-ink);
+    & :is(thead, tbody, tr, th, td) {
+      width: auto;
+      height: auto;
+      min-width: 0;
+      border: 0;
+      color: inherit;
+      background: none;
+      font: inherit;
+      text-align: start;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    & tr {
+      border-bottom: var(--tv-border);
+    }
+    & tr > :is(th, td) {
+      padding: 13px var(--cell);
+      vertical-align: middle;
+    }
+    & thead tr > th {
+      color: var(--tv-muted);
+      font: 600 12px/1.4 var(--tv-font);
+      background: var(--tv-soft);
+      text-transform: none;
+      padding-block: 11px;
+      overflow-wrap: normal;
+      &:first-child {
+        border-radius: 7px 0 0 0;
+      }
+      &:last-child {
+        border-radius: 0 7px 0 0;
+      }
+    }
+    & tbody tr:has(td + td):is(:hover, :focus-within) {
+      background: color-mix(in srgb, var(--tv-ink) 4%, transparent);
+    }
+    & a:not(.network-icon, .social-network-icon) {
+      color: var(--tv-ink);
+      &:hover {
+        color: var(--tv-accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
+    & tr:is(.tournament-team-info, :has(.staff-details-col)) > td:last-child {
+      text-align: end;
+    }
+    & :is(.network-icon, .social-network-icon) {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin: 0;
+      border-radius: 50%;
+      color: var(--tv-muted);
+      background: none;
+      & i {
+        color: inherit;
+        font-size: 17px;
+      }
+      &:hover {
+        background: var(--tv-selected);
+        color: var(--tv-accent);
+      }
+    }
+    & .staff-details-col,
+    & .roster-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    & :is(.staff-details-col img, .team-logo, .member-logo, .profile-img) {
+      width: 36px;
+      height: 36px;
+      margin: 0;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--tv-soft);
+    }
+    & .team-logo {
+      vertical-align: middle;
+      margin-right: 12px;
+    }
+    & .staff-member-details {
+      display: grid;
+      gap: 2px;
+      margin: 0;
+      min-width: 0;
+      & br {
+        display: none;
+      }
+    }
+    & :is(.staff-details-col .name, .team-name, .member-name, .profile-table-item span) {
+      color: var(--tv-ink);
+      font: 600 14px/1.4 var(--tv-font);
+      padding: 0;
+    }
+    &
+      :is(
+        .staff-details-col .position,
+        .member-gamertag,
+        .member-gamertag-value,
+        .gamertags-row .information,
+        .no-links
+      ) {
+      color: var(--tv-muted);
+      font: 450 13px/1.45 var(--tv-font);
+      position: static;
+    }
+    & .expanded-row {
+      background: color-mix(in srgb, var(--tv-ink) 3%, transparent);
+    }
+    & .expanded-row > td {
+      padding-block: 10px;
+    }
+    & .expanded-row .roster-user {
+      margin-left: clamp(0px, 3vw, 34px);
+    }
+    & .tournament-team-info td:last-child,
+    & tr:has(.staff-details-col) > td:last-child {
+      width: 1%;
+      white-space: nowrap;
+    }
+    & tr:has(.staff-details-col) > td:nth-child(2) {
+      white-space: nowrap;
+    }
+    & :is(.expand-container, button[id^='activate-gamertags-button-']) {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      width: auto !important;
+      height: auto;
+      min-height: 36px;
+      min-width: 0;
+      padding: 7px 12px;
+      margin: 0;
+      background: var(--tv-panel);
+      border: 1px solid var(--tv-control-line);
+      border-radius: 7px;
+      color: var(--tv-ink);
+      font: 600 13px/1.45 var(--tv-font);
+      white-space: nowrap;
+      text-transform: none;
+      box-shadow: none;
+      cursor: pointer;
+      &:is(:hover, :focus-visible, [aria-expanded='true']) {
+        color: var(--tv-accent);
+        background: var(--tv-selected);
+        border-color: transparent;
+      }
+    }
+    & .expand-container span {
+      display: inline !important;
+    }
+    & .expand-container i {
+      margin-left: 6px;
+      width: 14px;
+      height: 14px;
+      background: currentColor;
+      mask: url('tv-icon:back') center/contain no-repeat;
+      rotate: -90deg;
+      &::before {
+        display: none;
+      }
+      &.cmgico-expand-less {
+        rotate: 90deg;
+      }
+    }
+    & i[id^='activate-gamertags-button-'] {
+      display: none !important;
+    }
+    @container event-people (width < 480px) {
+      & :is(.staff-details-col img, .team-logo, .member-logo) {
+        display: none !important;
+      }
+      & tr > :is(td, th) {
+        padding-inline: 5px;
+      }
+      & :is(button[id^='activate-gamertags-button-'], .expand-container) {
+        padding-inline: 8px;
+      }
+    }
+  }
+  & .tournament-details-tab-free-agents-content .row .action-button-block {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    padding: 0;
+  }
+  &
+    :is(
+      .action-button-block .free-agent-assign-button-tournament,
+      .free-agents-contact-buttons .dark-button-primary
+    ) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 10px 15px;
+    border-radius: 7px;
+    border: 0;
+    min-height: 40px;
+    height: auto;
+    white-space: normal;
+    background: var(--tv-accent);
+    color: var(--tv-on-accent);
+    font: 600 14px/1.4 var(--tv-font);
+    text-transform: none;
+    box-shadow: none;
+    &:is(.button-gray, .button-danger) {
+      color: var(--tv-ink);
+      background: var(--tv-soft);
+    }
+    &:enabled:hover {
+      background: color-mix(in srgb, var(--tv-accent) 88%, var(--tv-ink));
+      color: var(--tv-on-accent);
+    }
+  }
+  & .tournament-teams-block .mdl-data-table tbody td {
+    & > div:not(.roster-user) {
+      float: none;
+      margin: 0;
+      flex-wrap: wrap;
+      justify-content: start;
+      gap: 6px;
+    }
+    & :is(.profile-img, .profile-img-text) {
+      float: none;
+      padding: 0;
+    }
+    & :is(.free-agent-trophies div, .free-agent-trophies span) {
+      color: var(--tv-ink);
+    }
+  }
+  &
+    .tournament-details-tab-free-agents-content:has(
+      tbody > tr:only-child > td:only-child:is(.no-data, [colspan])
+    ) {
+    display: flex;
+    flex-direction: column;
+    background: color-mix(in srgb, var(--tv-ink) 4%, transparent);
+    border-radius: 10px;
+    padding: 34px 16px;
+    & .row:has(.action-button-block) {
+      order: 1;
+    }
+    & .row .action-button-block {
+      justify-content: center;
+      margin: 18px 0 0;
+    }
+    & .row .tournament-teams-block table tbody tr td {
+      padding: 0;
+      background: none;
+    }
+  }
+  & .tournament-teams-block:has(tbody > tr:only-child > td:only-child:is(.no-data, [colspan])) {
+    & :is(thead, .pagination-component) {
+      display: none;
+    }
+    & table tbody tr {
+      border: 0;
+    }
+    & table tbody tr td {
+      padding: 36px 18px;
+      text-align: center;
+      text-wrap: balance;
+      color: var(--tv-muted);
+      font: 500 15px/1.55 var(--tv-font);
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--tv-ink) 4%, transparent);
+      &::before {
+        content: '';
+        display: block;
+        width: 32px;
+        height: 32px;
+        margin: 0 auto 12px;
+        background: var(--tv-accent);
+        mask: url('tv-icon:people') center/contain no-repeat;
+      }
+    }
+  }
+  /* Free agents have more columns than the other rosters. Keep their
+     real column labels next to the data on narrow panels. */
+  @container event-people (width < 780px) {
+    & .tournament-teams-block table:has([data-tv-column]) {
+      &,
+      & tbody {
+        display: block;
+      }
+      & thead {
+        display: none;
+      }
+      & tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 16px 0;
+      }
+      & tbody tr td[data-tv-column] {
+        display: grid;
+        align-content: start;
+        gap: 4px;
+        padding: 0;
+        text-align: start;
+        &:not(:first-child, :has(.free-agents-contact-buttons button))::before {
+          content: attr(data-tv-column);
+          color: var(--tv-muted);
+          font: 550 12px/1.4 var(--tv-font);
+        }
+      }
+    }
+  }
+}

@@ -191,7 +191,7 @@ function closePicker() {
 }
 function select(next) {
   if (nativeView) {
-    if (nativeView === 'event' && next.sourceLinks.tournaments.length)
+    if (['event', 'gameRankings'].includes(nativeView) && next.sourceLinks.tournaments.length)
       return chooseDestination(next, 'tournaments', false)
     remember(next)
     return go('/')

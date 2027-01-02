@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="656" height="100" viewBox="0 0 656 100">
+  <defs>
+    <path id="curve" d="M60 149C190 70 250 148 322 112S370 32 446 30 530 94 608 57 660 26 710 31"/>
+    <g id="band">
+      <use href="#curve"/>
+      <use href="#curve" y="8"/>
+      <use href="#curve" y="16"/>
+      <use href="#curve" y="24"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="black" stroke-width=".8">
+    <use href="#band" y="-160"/>
+    <use href="#band" y="-128"/>
+    <use href="#band" y="-96"/>
+    <use href="#band" y="-64"/>
+    <use href="#band" y="-32"/>
+    <use href="#band"/>
+    <use href="#band" y="32"/>
+    <use href="#band" y="64"/>
+  </g>
+</svg>

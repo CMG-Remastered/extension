@@ -281,7 +281,7 @@
       node.innerHTML = `<div><span class="tv-mode">Competitions / Event hub</span><h1>Tournament<span>.</span></h1></div>
         <nav aria-label="Tournament"><a class="tv-back" href=""><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Tournaments</a></nav>`
       const back = node.querySelector('.tv-back')
-      back.href = path.slice(0, path.lastIndexOf('/'))
+      back.href = tvTournamentReturn(path.slice(0, path.lastIndexOf('/')))
       back.title = currentListing.name + ' · ' + currentListing.platform
       if (document.querySelector('a[href="/faq"] #header-support')) {
         const help = document.createElement('a')

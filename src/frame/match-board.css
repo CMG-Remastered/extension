@@ -9,6 +9,14 @@
 .tv-matches .match-offer-actions button {
   scroll-margin-block: 90px;
 }
+.tv-matches .available small {
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--tv-muted);
+}
+.tv-matches .available small:empty {
+  display: none;
+}
 .tv-matches .tv-list-pages {
   flex-wrap: wrap;
 }
